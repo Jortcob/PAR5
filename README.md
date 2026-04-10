@@ -1,20 +1,57 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+PAR 5 Sevilla - Golf Indoor & Simuladores
 
-# Run and deploy your AI Studio app
+Este proyecto es una plataforma web premium diseñada para PAR 5 Sevilla, un centro de golf indoor de élite. La web combina un diseño sofisticado con tecnología de vanguardia para ofrecer reservas, información técnica y contenido exclusivo.
 
-This contains everything you need to run your app locally.
+🛠 Tecnologías Utilizadas
 
-View your app in AI Studio: https://ai.studio/apps/4c700e9c-3466-4f53-ada0-16424caac359
+El proyecto utiliza un stack tecnológico moderno centrado en el rendimiento y la experiencia de usuario:
 
-## Run Locally
+    React 19: Biblioteca principal para la interfaz de usuario.
 
-**Prerequisites:**  Node.js
+    TypeScript: Para un desarrollo seguro y escalable con tipado estático.
 
+    Vite: Herramienta de construcción (build tool) de última generación para un desarrollo ultra rápido.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+    Tailwind CSS: Framework de diseño para estilos modernos, responsive y personalizados.
+
+    Motion (Framer Motion): Para animaciones fluidas, transiciones elegantes y micro-interacciones premium.
+
+    Lucide React: Iconografía vectorial minimalista y consistente.
+
+    React Router 7: Gestión avanzada de navegación y rutas SPA (Single Page Application).
+
+🚀 Cómo Ejecutar el Proyecto
+
+Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local:
+
+1. Requisitos Previos
+
+Es necesario tener instalado Node.js (versión 18 o superior recomendada).
+
+2. Instalación
+
+Clona el repositorio o descarga los archivos, entra en la carpeta del proyecto y ejecuta:
+
+npm install
+
+3. Desarrollo
+
+Para iniciar el servidor de desarrollo con recarga en tiempo real:
+
+npm run dev
+
+La aplicación se abrirá en http://localhost:3000.
+
+4. Construcción (Build)
+
+Para generar los archivos optimizados listos para subir a Hos:
+
+npm run build
+
+Este comando generará la carpeta dist/, que contiene el código final para producción.
+
+5. Previsualización
+
+Para probar localmente la versión de producción antes de subirla al servidor:
+
+npm run preview
