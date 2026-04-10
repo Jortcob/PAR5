@@ -1,9 +1,11 @@
-import { motion } from 'motion/react';
-import { ExternalLink, ShieldCheck } from 'lucide-react';
-import Logo from '../components/Logo';
+import { motion } from "motion/react";
+import { ExternalLink, ShieldCheck } from "lucide-react";
+import Logo from "../components/Logo";
 
 export default function Booking() {
-  const golfManagerUrl = import.meta.env.VITE_GOLF_MANAGER_URL || 'https://par5.golfmanager.com/bookings';
+  const golfManagerUrl =
+    import.meta.env.VITE_GOLF_MANAGER_URL ||
+    "https://par5.golfmanager.com/bookings";
 
   return (
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
@@ -13,10 +15,14 @@ export default function Booking() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-extrabold mb-4 block">Reserva en Tiempo Real</span>
+            <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-extrabold mb-4 block">
+              Reserva en Tiempo Real
+            </span>
             <h1 className="section-title mb-6">Portal de Reservas PAR 5</h1>
             <p className="text-mate/60 text-sm max-w-2xl mx-auto leading-relaxed font-light">
-              Gestiona tu reserva de forma segura a través de nuestro portal oficial de <span className="text-forest font-bold">GolfManager</span>.
+              Gestiona tu reserva de forma segura a través de nuestro portal
+              oficial de{" "}
+              <span className="text-forest font-bold">GolfManager</span>.
             </p>
           </motion.div>
         </div>
@@ -24,14 +30,18 @@ export default function Booking() {
         <div className="bg-white rounded-[3rem] shadow-2xl border border-forest/5 overflow-hidden relative">
           <div className="p-12 md:p-24 text-center space-y-12">
             <div className="space-y-6">
-              <h2 className="text-4xl md:text-5xl font-serif text-forest tracking-tight">Reserva tu simulador</h2>
+              <h2 className="text-4xl md:text-5xl font-serif text-forest tracking-tight">
+                Reserva tu simulador
+              </h2>
               <p className="text-mate/40 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-                Haz clic en el botón inferior para abrir nuestra plataforma oficial de reservas. Podrás elegir fecha, hora y simulador en tiempo real de forma segura.
+                Haz clic en el botón inferior para abrir nuestra plataforma
+                oficial de reservas. Podrás elegir fecha, hora y simulador en
+                tiempo real de forma segura.
               </p>
             </div>
 
             <div className="flex flex-col items-center gap-8">
-              <motion.a 
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 href={golfManagerUrl}
@@ -51,15 +61,21 @@ export default function Booking() {
             <div className="pt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto opacity-40">
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">01</div>
-                <div className="text-[9px] uppercase tracking-widest font-black">Elige tu hora</div>
+                <div className="text-[9px] uppercase tracking-widest font-black">
+                  Elige tu hora
+                </div>
               </div>
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">02</div>
-                <div className="text-[9px] uppercase tracking-widest font-black">Confirma datos</div>
+                <div className="text-[9px] uppercase tracking-widest font-black">
+                  Confirma datos
+                </div>
               </div>
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">03</div>
-                <div className="text-[9px] uppercase tracking-widest font-black">Pago seguro</div>
+                <div className="text-[9px] uppercase tracking-widest font-black">
+                  Pago seguro
+                </div>
               </div>
             </div>
           </div>
@@ -71,13 +87,21 @@ export default function Booking() {
                 <ShieldCheck size={24} />
               </div>
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest mb-1">Reserva 100% Segura</h4>
-                <p className="text-[10px] text-white/40">Encriptación de grado bancario gestionada por GolfManager.</p>
+                <h4 className="text-xs font-bold uppercase tracking-widest mb-1">
+                  Reserva 100% Segura
+                </h4>
+                <p className="text-[10px] text-white/40">
+                  Encriptación de grado bancario gestionada por GolfManager.
+                </p>
               </div>
             </div>
             <div className="text-center md:text-right">
-              <p className="text-[10px] text-white/40 mb-2 uppercase tracking-widest">¿Necesitas ayuda?</p>
-              <p className="text-sm font-serif text-gold">Soporte directo: +34 600 000 000</p>
+              <p className="text-[10px] text-white/40 mb-2 uppercase tracking-widest">
+                ¿Necesitas ayuda?
+              </p>
+              <p className="text-sm font-serif text-gold">
+                Soporte directo: +34 600 000 000
+              </p>
             </div>
           </div>
         </div>

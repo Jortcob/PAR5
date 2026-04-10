@@ -1,15 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #1E3523;
+  --color-forest: #1e3523;
   --color-offwhite: #fdfcfb;
   --color-gold: #d4af37;
   --color-gold-hover: #b8962e;
   --color-mate: #121212;
-  
+
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif:
+    "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times,
+    serif;
 }
 
 @layer base {
@@ -17,7 +19,12 @@
     @apply bg-offwhite text-mate antialiased font-sans;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-serif tracking-tight;
   }
 }
@@ -27,15 +34,26 @@
 }
 
 .kinetic-gradient {
-  background: linear-gradient(135deg, var(--color-gold) 0%, #f3d06c 50%, var(--color-gold) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold) 0%,
+    #f3d06c 50%,
+    var(--color-gold) 100%
+  );
   background-size: 200% 200%;
   animation: kinetic 3s ease infinite;
 }
 
 @keyframes kinetic {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .btn-primary {

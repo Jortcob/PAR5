@@ -1,15 +1,25 @@
-import { useParams, Link } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'motion/react';
-import { ArrowLeft, Clock, User, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
-import Logo from '../components/Logo';
+import { useParams, Link } from "react-router-dom";
+import { motion, useScroll, useSpring } from "motion/react";
+import {
+  ArrowLeft,
+  Clock,
+  User,
+  Share2,
+  Facebook,
+  Twitter,
+  Linkedin,
+} from "lucide-react";
+import Logo from "../components/Logo";
 
 const articlesContent = {
-  'trackman-4-tecnologia-pga': {
-    title: 'Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología',
-    image: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop',
-    date: '28 Mar, 2026',
-    author: 'Equipo PAR 5',
-    category: 'Tecnología',
+  "trackman-4-tecnologia-pga": {
+    title:
+      "Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología",
+    image:
+      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
+    date: "28 Mar, 2026",
+    author: "Equipo PAR 5",
+    category: "Tecnología",
     content: `
       <p>El golf indoor ha dejado de ser una alternativa para los días de lluvia para convertirse en el estándar de oro del entrenamiento profesional. En el corazón de esta revolución se encuentra el <strong>Trackman 4</strong>, el radar de doble tecnología que ha cambiado las reglas del juego.</p>
       
@@ -28,14 +38,16 @@ const articlesContent = {
       </ul>
       
       <p>Ven a PAR 5 y experimenta por qué somos el referente nacional en tecnología de golf indoor. Tu swing te lo agradecerá.</p>
-    `
+    `,
   },
-  'beneficios-golf-indoor': {
-    title: '5 Beneficios del Golf Indoor que no conocías (y por qué Sevilla es el lugar ideal)',
-    image: 'https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop',
-    date: '24 Mar, 2026',
-    author: 'Equipo PAR 5',
-    category: 'Entrenamiento',
+  "beneficios-golf-indoor": {
+    title:
+      "5 Beneficios del Golf Indoor que no conocías (y por qué Sevilla es el lugar ideal)",
+    image:
+      "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop",
+    date: "24 Mar, 2026",
+    author: "Equipo PAR 5",
+    category: "Entrenamiento",
     content: `
       <p>Sevilla es conocida por su sol, pero también por sus veranos intensos y cambios bruscos de temperatura. El golf indoor en PAR 5 ofrece un refugio de alto rendimiento donde el clima nunca es un obstáculo.</p>
       
@@ -55,14 +67,16 @@ const articlesContent = {
       
       <h2>5. Acceso a campos legendarios</h2>
       <p>¿Quieres jugar en St Andrews o Pebble Beach sin salir de Sevilla? Trackman 4 te permite viajar por el mundo desde nuestras instalaciones en Camas.</p>
-    `
+    `,
   },
-  'mejorar-swing-en-casa': {
-    title: 'Cómo mejorar tu swing este invierno: Guía definitiva para golfistas en Sevilla',
-    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop',
-    date: '15 Mar, 2026',
-    author: 'Equipo PAR 5',
-    category: 'Consejos',
+  "mejorar-swing-en-casa": {
+    title:
+      "Cómo mejorar tu swing este invierno: Guía definitiva para golfistas en Sevilla",
+    image:
+      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
+    date: "15 Mar, 2026",
+    author: "Equipo PAR 5",
+    category: "Consejos",
     content: `
       <p>Mantener el ritmo de juego durante los meses de invierno es el mayor desafío para cualquier golfista. En Sevilla, aunque el invierno es suave, la falta de luz y la humedad pueden afectar tu práctica. Aquí tienes nuestra guía para no perder el toque.</p>
       
@@ -75,8 +89,8 @@ const articlesContent = {
       <p>Practica el "half-swing" para asegurar un contacto sólido. Los datos de impacto te dirán si estás golpeando el centro de la cara de forma consistente.</p>
       
       <p>Recuerda que en PAR 5 Sevilla estamos abiertos todos los días para ayudarte a que tu hándicap no suba con las temperaturas bajas. ¡Te esperamos!</p>
-    `
-  }
+    `,
+  },
 };
 
 export default function Article() {
@@ -86,14 +100,19 @@ export default function Article() {
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   if (!article) {
     return (
       <div className="pt-48 pb-24 px-6 text-center">
-        <h1 className="text-4xl font-serif text-forest mb-8">Artículo no encontrado</h1>
-        <Link to="/magazine" className="text-gold uppercase tracking-widest font-bold flex items-center justify-center gap-4">
+        <h1 className="text-4xl font-serif text-forest mb-8">
+          Artículo no encontrado
+        </h1>
+        <Link
+          to="/magazine"
+          className="text-gold uppercase tracking-widest font-bold flex items-center justify-center gap-4"
+        >
           <ArrowLeft size={18} /> Volver al Magazine
         </Link>
       </div>
@@ -111,15 +130,15 @@ export default function Article() {
       {/* Sección Hero */}
       <section className="relative h-[90vh] min-h-[700px] flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <motion.div 
+          <motion.div
             initial={{ scale: 1.15 }}
             animate={{ scale: 1 }}
             transition={{ duration: 3, ease: [0.22, 1, 0.36, 1] }}
             className="w-full h-full"
           >
-            <img 
-              src={article.image} 
-              alt={article.title} 
+            <img
+              src={article.image}
+              alt={article.title}
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
             />
@@ -131,17 +150,28 @@ export default function Article() {
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10 h-full flex flex-col justify-center">
           {/* Meta superior izquierda (Escritorio) */}
           <div className="hidden lg:flex absolute left-6 top-32 flex-col gap-10 items-start">
-            <Link to="/magazine" className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black hover:text-gold transition-all group">
-              <ArrowLeft size={14} className="group-hover:-translate-x-2 transition-transform" /> Volver al Magazine
+            <Link
+              to="/magazine"
+              className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black hover:text-gold transition-all group"
+            >
+              <ArrowLeft
+                size={14}
+                className="group-hover:-translate-x-2 transition-transform"
+              />{" "}
+              Volver al Magazine
             </Link>
             <div className="space-y-4">
-              <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black">Categoría</p>
+              <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black">
+                Categoría
+              </p>
               <span className="inline-block bg-gold text-white px-6 py-2 rounded-full text-[9px] uppercase tracking-widest font-black shadow-xl shadow-gold/20">
                 {article.category}
               </span>
             </div>
             <div className="space-y-2">
-              <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black">Publicado el</p>
+              <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black">
+                Publicado el
+              </p>
               <p className="text-white/60 text-sm font-serif">{article.date}</p>
             </div>
           </div>
@@ -154,15 +184,22 @@ export default function Article() {
           >
             {/* Meta solo para móviles */}
             <div className="lg:hidden flex flex-col items-center gap-8 mb-12">
-              <Link to="/magazine" className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black">
+              <Link
+                to="/magazine"
+                className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black"
+              >
                 <ArrowLeft size={14} /> Volver al Magazine
               </Link>
               <div className="flex items-center gap-6">
-                <span className="bg-gold text-white px-6 py-1.5 rounded-full text-[9px] uppercase tracking-widest font-black shadow-xl shadow-gold/20">{article.category}</span>
-                <span className="text-white/40 text-[9px] uppercase tracking-widest font-black">{article.date}</span>
+                <span className="bg-gold text-white px-6 py-1.5 rounded-full text-[9px] uppercase tracking-widest font-black shadow-xl shadow-gold/20">
+                  {article.category}
+                </span>
+                <span className="text-white/40 text-[9px] uppercase tracking-widest font-black">
+                  {article.date}
+                </span>
               </div>
             </div>
-            
+
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] tracking-tighter mb-16 break-words px-4">
               {article.title}
             </h1>
@@ -175,22 +212,29 @@ export default function Article() {
                     <User size={20} />
                   </div>
                   <div className="text-left">
-                    <p className="text-[9px] uppercase tracking-[0.3em] font-black text-white/50">Escrito por</p>
+                    <p className="text-[9px] uppercase tracking-[0.3em] font-black text-white/50">
+                      Escrito por
+                    </p>
                     <p className="text-lg font-serif text-gold truncate max-w-[150px] flex items-center gap-2">
                       {article.author}
                     </p>
                   </div>
                 </div>
-                
+
                 {/* Divisor */}
                 <div className="h-8 w-px bg-white/10 hidden md:block"></div>
-                
+
                 {/* Compartir */}
                 <div className="flex items-center justify-center md:justify-start gap-6">
-                  <p className="text-[9px] uppercase tracking-[0.3em] font-black text-white/30">Compartir</p>
+                  <p className="text-[9px] uppercase tracking-[0.3em] font-black text-white/30">
+                    Compartir
+                  </p>
                   <div className="flex gap-3">
                     {[Facebook, Twitter, Linkedin].map((Icon, i) => (
-                      <button key={i} className="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-white border border-white/10 flex items-center justify-center text-white/60 transition-all">
+                      <button
+                        key={i}
+                        className="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-white border border-white/10 flex items-center justify-center text-white/60 transition-all"
+                      >
                         <Icon size={16} />
                       </button>
                     ))}
@@ -209,7 +253,9 @@ export default function Article() {
           <div className="absolute top-[20%] -left-20 text-[20vw] font-serif text-forest/5 leading-none select-none -rotate-12 flex items-center gap-4">
             <Logo className="h-[15vw]" variant="dark" />
           </div>
-          <div className="absolute bottom-[20%] -right-20 text-[20vw] font-serif text-forest/5 leading-none select-none rotate-12">SEVILLA</div>
+          <div className="absolute bottom-[20%] -right-20 text-[20vw] font-serif text-forest/5 leading-none select-none rotate-12">
+            SEVILLA
+          </div>
         </div>
 
         <div className="max-w-4xl mx-auto relative z-10">
@@ -219,27 +265,43 @@ export default function Article() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div 
+            <div
               className="article-content"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 
             <div className="mt-32 pt-20 border-t border-forest/10 flex flex-col md:flex-row items-center justify-between gap-16">
               <div className="space-y-6">
-                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">Temas relacionados</p>
+                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">
+                  Temas relacionados
+                </p>
                 <div className="flex flex-wrap gap-3">
-                  {['GolfIndoor', 'Tecnología', 'Sevilla', 'Trackman4', 'EliteTraining'].map(tag => (
-                    <span key={tag} className="text-[10px] uppercase tracking-widest font-bold text-forest bg-forest/5 px-6 py-3 rounded-full hover:bg-gold hover:text-white transition-all cursor-pointer">
+                  {[
+                    "GolfIndoor",
+                    "Tecnología",
+                    "Sevilla",
+                    "Trackman4",
+                    "EliteTraining",
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] uppercase tracking-widest font-bold text-forest bg-forest/5 px-6 py-3 rounded-full hover:bg-gold hover:text-white transition-all cursor-pointer"
+                    >
                       #{tag}
                     </span>
                   ))}
                 </div>
               </div>
               <div className="flex flex-col items-center md:items-end gap-6">
-                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">¿Te ha gustado?</p>
+                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">
+                  ¿Te ha gustado?
+                </p>
                 <div className="flex gap-4">
                   {[Facebook, Twitter, Linkedin].map((Icon, i) => (
-                    <button key={i} className="w-14 h-14 rounded-full border border-forest/10 flex items-center justify-center text-forest hover:bg-forest hover:text-white transition-all shadow-xl shadow-forest/5">
+                    <button
+                      key={i}
+                      className="w-14 h-14 rounded-full border border-forest/10 flex items-center justify-center text-forest hover:bg-forest hover:text-white transition-all shadow-xl shadow-forest/5"
+                    >
                       <Icon size={20} />
                     </button>
                   ))}
@@ -247,9 +309,9 @@ export default function Article() {
               </div>
             </div>
           </motion.div>
-          
+
           {/* Tarjeta de llamada a la acción (CTA) */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -257,17 +319,25 @@ export default function Article() {
           >
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[150px]"></div>
             <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-white/5 rounded-full blur-[100px]"></div>
-            
+
             <div className="relative z-10 space-y-10">
-              <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">Únete a la élite</span>
+              <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
+                Únete a la élite
+              </span>
               <h3 className="text-5xl md:text-8xl font-serif leading-[0.9] tracking-tighter">
-                Tu mejor <br /> <span className="text-gold italic">swing</span> <br /> empieza aquí.
+                Tu mejor <br /> <span className="text-gold italic">swing</span>{" "}
+                <br /> empieza aquí.
               </h3>
               <p className="text-white/40 max-w-2xl mx-auto text-xl font-light leading-relaxed">
-                No dejes que tu juego se detenga. Reserva hoy mismo tu sesión con Trackman 4 y experimenta el futuro del golf en el corazón de Sevilla.
+                No dejes que tu juego se detenga. Reserva hoy mismo tu sesión
+                con Trackman 4 y experimenta el futuro del golf en el corazón de
+                Sevilla.
               </p>
               <div className="pt-10">
-                <Link to="/reserva" className="inline-block bg-gold text-white px-20 py-8 rounded-full text-xs font-black uppercase tracking-[0.4em] hover:bg-white hover:text-forest transition-all duration-500 shadow-2xl shadow-gold/20 active:scale-95">
+                <Link
+                  to="/reserva"
+                  className="inline-block bg-gold text-white px-20 py-8 rounded-full text-xs font-black uppercase tracking-[0.4em] hover:bg-white hover:text-forest transition-all duration-500 shadow-2xl shadow-gold/20 active:scale-95"
+                >
                   Reservar mi sesión
                 </Link>
               </div>
