@@ -3,26 +3,31 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect, Suspense, lazy } from 'react';
-import ComingSoon from './pages/ComingSoon';
-import { Loader2 } from 'lucide-react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import { useEffect, Suspense, lazy } from "react";
+import ComingSoon from "./pages/ComingSoon";
+import { Loader2 } from "lucide-react";
 
 // --- CONFIGURACIÓN DE SEGURIDAD TOTAL ---
 // true  => La web generada SOLO contiene "Próximamente". Imposible acceder al resto.
 // false => Web completa activa (para trabajar en local).
-const MODO_MANTENIMIENTO_ESTRICTO = true;
+const MODO_MANTENIMIENTO_ESTRICTO = false;
 
 // Carga diferida (Solo se activan si el modo estricto es false)
-const Layout = lazy(() => import('./components/Layout'));
-const Home = lazy(() => import('./pages/Home'));
-const Events = lazy(() => import('./pages/Events'));
-const Rates = lazy(() => import('./pages/Rates'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Booking = lazy(() => import('./pages/Booking'));
-const About = lazy(() => import('./pages/About'));
-const Magazine = lazy(() => import('./pages/Magazine'));
-const Article = lazy(() => import('./pages/Article'));
+const Layout = lazy(() => import("./components/Layout"));
+const Home = lazy(() => import("./pages/Home"));
+const Events = lazy(() => import("./pages/Events"));
+const Rates = lazy(() => import("./pages/Rates"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Booking = lazy(() => import("./pages/Booking"));
+const About = lazy(() => import("./pages/About"));
+const Magazine = lazy(() => import("./pages/Magazine"));
+const Article = lazy(() => import("./pages/Article"));
 
 function PageLoader() {
   return (
