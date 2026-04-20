@@ -16,7 +16,7 @@ import { Loader2 } from "lucide-react";
 // --- CONFIGURACIÓN DE SEGURIDAD TOTAL ---
 // true  => La web generada SOLO contiene "Próximamente". Imposible acceder al resto.
 // false => Web completa activa (para trabajar en local).
-const MODO_MANTENIMIENTO_ESTRICTO = false;
+const MODO_MANTENIMIENTO_ESTRICTO = true;
 
 // Carga diferida (Solo se activan si el modo estricto es false)
 const Layout = lazy(() => import("./components/Layout"));

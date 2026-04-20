@@ -7,7 +7,7 @@ import {
   ChevronRight,
   Instagram,
   Mail,
-  HardHat,
+  Hammer,
   MapPin,
   CheckCircle2,
   Loader2,
@@ -41,11 +41,7 @@ export default function ComingSoon() {
 
   return (
     <div className="min-h-screen bg-forest flex flex-col items-center p-6 relative overflow-hidden">
-      {/* Elementos decorativos de fondo */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-gold/10 blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-gold/5 blur-[120px] animate-pulse delay-1000" />
-      </div>
+      {/* Elementos decorativos de fondo eliminados para un look más limpio */}
 
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-4xl z-10 py-20">
         <motion.div
@@ -56,8 +52,8 @@ export default function ComingSoon() {
         >
           <div className="flex justify-center mb-12">
             <div className="relative">
-              <div className="bg-white/5 p-10 rounded-full border border-white/10 backdrop-blur-sm">
-                <HardHat className="w-16 h-16 text-gold" />
+              <div className="bg-white/5 p-10 rounded-full border border-white/10 backdrop-blur-sm group flex items-center justify-center">
+                <Hammer className="w-16 h-16 text-gold group-hover:-rotate-12 transition-transform duration-500 ease-out" />
               </div>
               <div className="absolute -top-2 -right-2 w-10 h-10 bg-gold rounded-full border-4 border-forest shadow-lg flex items-center justify-center">
                 <Flag className="w-4 h-4 text-white" />
