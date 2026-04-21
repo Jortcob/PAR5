@@ -53,6 +53,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navLinks = [
     { name: "Home", path: "/" },
+    { name: "Academia", path: "/academia" },
     { name: "Eventos", path: "/eventos" },
     { name: "Tarifas", path: "/tarifas" },
     { name: "Magazine", path: "/magazine" },
@@ -61,7 +62,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   const isHome = location.pathname === "/";
+  const isAcademy = location.pathname === "/academia";
   const isArticle = location.pathname.startsWith("/magazine/");
+
+  const useTransparentNav = isHome || isAcademy || isArticle;
 
   return (
     <div className="min-h-screen font-sans bg-offwhite text-mate">
@@ -77,7 +81,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Link to="/" className="flex items-center gap-1 group">
             <Logo
               className="h-8 md:h-10 w-auto"
-              variant={scrolled || (!isHome && !isArticle) ? "dark" : "light"}
+              variant={scrolled || !useTransparentNav ? "dark" : "light"}
             />
           </Link>
 
@@ -90,7 +94,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 className={`relative py-1 text-[10px] uppercase tracking-[0.3em] font-black transition-all duration-500 ${
                   location.pathname === link.path
                     ? "text-gold"
-                    : scrolled || (!isHome && !isArticle)
+                    : scrolled || !useTransparentNav
                       ? "text-forest/60 hover:text-forest"
                       : "text-white/70 hover:text-white"
                 }`}
@@ -114,7 +118,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               Reservar Ahora
             </Link>
             <button
-              className={`md:hidden transition-colors duration-500 ${scrolled || (!isHome && !isArticle) ? "text-forest" : "text-white"}`}
+              className={`md:hidden transition-colors duration-500 ${scrolled || !useTransparentNav ? "text-forest" : "text-white"}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -160,7 +164,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </nav>
 
-      <main className={isHome || isArticle ? "" : "pt-32"}>{children}</main>
+      <main className={useTransparentNav ? "" : "pt-32"}>{children}</main>
 
       {/* Pie de página */}
       <footer className="bg-mate text-white py-20 px-6">
