@@ -1,9 +1,23 @@
 import { motion } from "motion/react";
 import { Calendar, Users, Briefcase, Trophy } from "lucide-react";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 export default function Events() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const element = document.getElementById(hash.slice(1));
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [hash]);
+
   const events = [
     {
+      id: "torneos",
       title: "Torneos Mensuales",
       icon: Trophy,
       desc: "Compite con los mejores golfistas de la ciudad en nuestros torneos mensuales con premios exclusivos.",
@@ -11,6 +25,7 @@ export default function Events() {
         "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop",
     },
     {
+      id: "empresas",
       title: "Eventos Corporativos",
       icon: Briefcase,
       desc: "Transforma tu team building con una experiencia de golf indoor, catering premium y salas de reuniones.",
@@ -18,6 +33,7 @@ export default function Events() {
         "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
     },
     {
+      id: "privados",
       title: "Celebraciones Privadas",
       icon: Users,
       desc: "Cumpleaños, despedidas o simplemente una reunión de amigos con simuladores exclusivos y servicio de bar.",
@@ -41,6 +57,7 @@ export default function Events() {
           {events.map((event, idx) => (
             <motion.div
               key={event.title}
+              id={event.id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

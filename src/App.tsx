@@ -19,13 +19,15 @@ import { Loader2 } from "lucide-react";
 const MODO_MANTENIMIENTO_ESTRICTO = false;
 
 // Carga diferida (Solo se activan si el modo estricto es false)
-const Layout = lazy(() => import("./components/Layout"));
-const Home = lazy(() => import("./pages/Home"));
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Academy from "./pages/Academy";
 const Events = lazy(() => import("./pages/Events"));
 const Rates = lazy(() => import("./pages/Rates"));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Booking = lazy(() => import("./pages/Booking"));
 const About = lazy(() => import("./pages/About"));
+const Hospitality = lazy(() => import("./pages/Hospitality"));
 const Magazine = lazy(() => import("./pages/Magazine"));
 const Article = lazy(() => import("./pages/Article"));
 
@@ -64,11 +66,13 @@ export default function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/academia" element={<Academy />} />
             <Route path="/eventos" element={<Events />} />
             <Route path="/tarifas" element={<Rates />} />
             <Route path="/galeria" element={<Gallery />} />
             <Route path="/reserva" element={<Booking />} />
             <Route path="/sobre-nosotros" element={<About />} />
+            <Route path="/huespedes" element={<Hospitality />} />
             <Route path="/magazine" element={<Magazine />} />
             <Route path="/magazine/:id" element={<Article />} />
           </Routes>

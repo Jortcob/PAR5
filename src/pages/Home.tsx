@@ -145,21 +145,25 @@ export default function Home() {
                 title: "Golfistas",
                 icon: Trophy,
                 desc: "Análisis de datos y práctica profesional con Trackman 4.",
+                to: "/academia",
               },
               {
                 title: "Amigos",
                 icon: Users,
                 desc: "Competición social, juegos interactivos y bar premium.",
+                to: "/eventos#privados",
               },
               {
                 title: "Empresas",
                 icon: Briefcase,
                 desc: "Networking, team building y eventos corporativos.",
+                to: "/eventos#empresas",
               },
               {
                 title: "Huéspedes",
                 icon: Hotel,
                 desc: "Servicio exclusivo para clientes del Hotel Iberflat.",
+                to: "/huespedes",
               },
             ].map((card, idx) => (
               <motion.div
@@ -168,23 +172,28 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-offwhite p-12 rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-700 cursor-pointer group flex flex-col"
+                className="group"
               >
-                <div className="w-20 h-20 bg-forest/10 rounded-[2rem] flex items-center justify-center mb-12 group-hover:bg-forest group-hover:text-white transition-all duration-500">
-                  <card.icon
-                    className="text-forest group-hover:text-white transition-colors"
-                    size={32}
-                  />
-                </div>
-                <h3 className="text-2xl font-serif mb-6 text-forest">
-                  {card.title}
-                </h3>
-                <p className="text-mate/50 text-sm leading-relaxed mb-12 font-light">
-                  {card.desc}
-                </p>
-                <div className="mt-auto flex items-center text-gold font-extrabold text-[9px] uppercase tracking-[0.2em] group-hover:translate-x-4 transition-all duration-500">
-                  Explorar <ChevronRight size={14} className="ml-2" />
-                </div>
+                <Link
+                  to={card.to}
+                  className="bg-offwhite p-12 rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-700 cursor-pointer flex flex-col h-full"
+                >
+                  <div className="w-20 h-20 bg-forest/10 rounded-[2rem] flex items-center justify-center mb-12 group-hover:bg-forest group-hover:text-white transition-all duration-500">
+                    <card.icon
+                      className="text-forest group-hover:text-white transition-colors"
+                      size={32}
+                    />
+                  </div>
+                  <h3 className="text-2xl font-serif mb-6 text-forest">
+                    {card.title}
+                  </h3>
+                  <p className="text-mate/50 text-sm leading-relaxed mb-12 font-light">
+                    {card.desc}
+                  </p>
+                  <div className="mt-auto flex items-center text-gold font-extrabold text-[9px] uppercase tracking-[0.2em] group-hover:translate-x-4 transition-all duration-500">
+                    Explorar <ChevronRight size={14} className="ml-2" />
+                  </div>
+                </Link>
               </motion.div>
             ))}
           </div>
