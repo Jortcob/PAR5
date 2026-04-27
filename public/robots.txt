@@ -1,0 +1,9 @@
+# Robots.txt para PAR 5 Sevilla
+User-agent: *
+Allow: /
+
+# No indexar páginas de carga o internas si existieran
+Disallow: /static/
+
+# Enlace al Sitemap para que Google lo encuentre automáticamente
+Sitemap: https://par5.es/sitemap.xml

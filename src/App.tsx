@@ -10,13 +10,14 @@ import {
   useLocation,
 } from "react-router-dom";
 import { useEffect, Suspense, lazy } from "react";
+import { HelmetProvider } from "react-helmet-async";
 import ComingSoon from "./pages/ComingSoon";
 import { Loader2 } from "lucide-react";
 
 // --- CONFIGURACIÓN DE SEGURIDAD TOTAL ---
 // true  => La web generada SOLO contiene "Próximamente". Imposible acceder al resto.
 // false => Web completa activa (para trabajar en local).
-const MODO_MANTENIMIENTO_ESTRICTO = false;
+const MODO_MANTENIMIENTO_ESTRICTO = true;
 
 // Carga diferida (Solo se activan si el modo estricto es false)
 import Layout from "./components/Layout";
@@ -60,24 +61,26 @@ export default function App() {
 
   // Si el modo estricto está en false (trabajo local), cargamos la web completa
   return (
-    <Router>
-      <ScrollToTop />
-      <Suspense fallback={<PageLoader />}>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/academia" element={<Academy />} />
-            <Route path="/eventos" element={<Events />} />
-            <Route path="/tarifas" element={<Rates />} />
-            <Route path="/galeria" element={<Gallery />} />
-            <Route path="/reserva" element={<Booking />} />
-            <Route path="/sobre-nosotros" element={<About />} />
-            <Route path="/huespedes" element={<Hospitality />} />
-            <Route path="/magazine" element={<Magazine />} />
-            <Route path="/magazine/:id" element={<Article />} />
-          </Routes>
-        </Layout>
-      </Suspense>
-    </Router>
+    <HelmetProvider>
+      <Router>
+        <ScrollToTop />
+        <Suspense fallback={<PageLoader />}>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/academia" element={<Academy />} />
+              <Route path="/eventos" element={<Events />} />
+              <Route path="/tarifas" element={<Rates />} />
+              <Route path="/galeria" element={<Gallery />} />
+              <Route path="/reserva" element={<Booking />} />
+              <Route path="/sobre-nosotros" element={<About />} />
+              <Route path="/huespedes" element={<Hospitality />} />
+              <Route path="/magazine" element={<Magazine />} />
+              <Route path="/magazine/:id" element={<Article />} />
+            </Routes>
+          </Layout>
+        </Suspense>
+      </Router>
+    </HelmetProvider>
   );
 }

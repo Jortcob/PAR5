@@ -12,6 +12,7 @@ import {
   BarChart3,
   GraduationCap,
 } from "lucide-react";
+import SEO from "../components/SEO";
 
 const programs = [
   {
@@ -78,6 +79,11 @@ const technologies = [
 export default function Academy() {
   return (
     <div className="bg-offwhite">
+      <SEO
+        title="Academia de Golf Indoor"
+        description="Mejora tu swing con instructores profesionales y tecnología Trackman 4. Clases individuales y grupales en Sevilla."
+        canonical="/academia"
+      />
       {/* Hero Section - Elite Professional Focus */}
       <section className="relative min-h-screen flex items-center bg-forest py-20">
         <div className="absolute inset-0 z-0 overflow-hidden">
@@ -203,7 +209,7 @@ export default function Academy() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative grid grid-cols-2 gap-6 h-[600px]">
+            <div className="relative grid grid-cols-2 gap-6 h-150">
               <div className="bg-forest rounded-[3rem] overflow-hidden group shadow-2xl relative">
                 <img
                   src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80"
@@ -265,7 +271,7 @@ export default function Academy() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-[800px]">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-200">
             {/* Group Classes - Large Card Link */}
             <Link
               to="/tarifas"
