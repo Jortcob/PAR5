@@ -52,20 +52,38 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [location]);
 
   const navLinks = [
-    { name: "Home", path: "/" },
+    { name: "Inicio", path: "/" },
     { name: "Academia", path: "/academia" },
-    { name: "Eventos", path: "/eventos" },
-    { name: "Tarifas", path: "/tarifas" },
+    { name: "Empresas&nbsp;y<br/>Eventos", path: "/eventos" },
+    { name: "Executive<br/>Golf", path: "/executive-golf" },
+    { name: "Tarifas&nbsp;y<br/>Membresías", path: "/tarifas" },
+    { name: "Tecnología", path: "/tecnologia" },
+    { name: "Bar&nbsp;&<br/>Shop", path: "/bar-shop" },
     { name: "Magazine", path: "/magazine" },
-    { name: "Galería", path: "/galeria" },
-    { name: "Sobre Nosotros", path: "/sobre-nosotros" },
+    { name: "Sobre<br/>Nosotros", path: "/sobre-nosotros" },
+    { name: "Contacto", path: "/contacto" },
   ];
 
   const isHome = location.pathname === "/";
   const isAcademy = location.pathname === "/academia";
   const isArticle = location.pathname.startsWith("/magazine/");
+  const isExecutiveGolf = location.pathname === "/executive-golf";
+  const isBarShop = location.pathname === "/bar-shop";
+  const isEvents = location.pathname === "/eventos";
+  const isFees = location.pathname === "/tarifas";
+  const isTech = location.pathname === "/tecnologia";
+  const isAbout = location.pathname === "/sobre-nosotros";
 
-  const useTransparentNav = isHome || isAcademy || isArticle;
+  // Solo usar nav transparente si estamos arriba de la página en rutas específicas
+  const useTransparentNav =
+    (isHome ||
+      isAcademy ||
+      isArticle ||
+      isExecutiveGolf ||
+      isBarShop ||
+      isEvents ||
+      isTech) &&
+    !scrolled;
 
   return (
     <div className="min-h-screen font-sans bg-offwhite text-mate">
@@ -73,33 +91,41 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <nav
         className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-xl py-3 shadow-2xl border-b border-forest/5"
-            : "bg-transparent py-6"
+            ? "bg-white/95 backdrop-blur-xl py-3 shadow-2xl border-b border-forest/5"
+            : useTransparentNav
+              ? "bg-transparent py-4 lg:py-8"
+              : "bg-white py-4 shadow-md"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-1 group">
+        <div className="max-w-[1700px] mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+          <Link
+            to="/"
+            className="flex items-center gap-1 group shrink-0 lg:mr-4 xl:mr-8"
+          >
             <Logo
-              className="h-8 md:h-10 w-auto"
+              className="h-9 md:h-11 w-auto"
               variant={scrolled || !useTransparentNav ? "dark" : "light"}
             />
           </Link>
 
           {/* Enlaces de escritorio */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-6 flex-1 justify-center px-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative py-1 text-[10px] uppercase tracking-[0.3em] font-black transition-all duration-500 ${
+                className={`relative py-1 text-[8.5px] xl:text-[9.5px] uppercase tracking-[0.1em] xl:tracking-[0.2em] font-black transition-all duration-500 text-center leading-[1.2] flex flex-col items-center justify-center min-h-[40px] whitespace-nowrap ${
                   location.pathname === link.path
                     ? "text-gold"
                     : scrolled || !useTransparentNav
-                      ? "text-forest/60 hover:text-forest"
-                      : "text-white/70 hover:text-white"
+                      ? "text-forest/70 hover:text-forest"
+                      : "text-white/80 hover:text-white"
                 }`}
               >
-                {link.name}
+                <span
+                  className="block"
+                  dangerouslySetInnerHTML={{ __html: link.name }}
+                />
                 {location.pathname === link.path && (
                   <motion.div
                     layoutId="navUnderline"
@@ -110,16 +136,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 md:gap-4 shrink-0 lg:ml-4 xl:ml-8">
             <Link
               to="/reserva"
-              className="kinetic-gradient text-white px-8 py-3 rounded-full text-[10px] uppercase tracking-[0.2em] font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-gold/20"
+              className="kinetic-gradient text-white inline-flex items-center justify-center px-5 md:px-8 xl:px-10 py-2.5 md:py-3.5 xl:py-4 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-gold/20"
             >
-              Reservar Ahora
+              Reservar
             </Link>
             <button
-              className={`md:hidden transition-colors duration-500 ${scrolled || !useTransparentNav ? "text-forest" : "text-white"}`}
+              className={`lg:hidden p-2 rounded-full border transition-all duration-500 ${
+                scrolled || !useTransparentNav
+                  ? "text-forest border-forest/10 hover:bg-forest/5"
+                  : "text-white border-white/20 hover:bg-white/10"
+              }`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Menú"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -133,7 +164,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="absolute top-full left-0 w-full bg-white border-b border-forest/5 p-8 md:hidden shadow-2xl"
+              className="absolute top-full left-0 w-full bg-white border-b border-forest/5 p-8 lg:hidden shadow-2xl"
             >
               <div className="flex flex-col gap-6">
                 {navLinks.map((link) => (
@@ -147,7 +178,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         : "text-forest"
                     }`}
                   >
-                    {link.name}
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: link.name.replace("<br/>", " "),
+                      }}
+                    />
                   </Link>
                 ))}
                 <hr className="border-forest/5" />
@@ -164,7 +199,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </nav>
 
-      <main className={useTransparentNav ? "" : "pt-32"}>{children}</main>
+      <main className={useTransparentNav || scrolled ? "" : "pt-20 lg:pt-32"}>
+        {children}
+      </main>
 
       {/* Pie de página */}
       <footer className="bg-mate text-white py-20 px-6">

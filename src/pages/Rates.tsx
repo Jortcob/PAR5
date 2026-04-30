@@ -2,64 +2,83 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { Check, Info } from "lucide-react";
 import Logo from "../components/Logo";
+import SEO from "../components/SEO";
 
 export default function Rates() {
   const memberships = [
     {
-      name: "PAR 5",
+      name: "SOCIO PAR5",
       price: "49€",
-      detail: "Socio Estándar",
+      detail: "Socio Entrenamiento",
       features: [
         "2 Horas Trackman / mes",
-        "Precio Socio en servicios",
-        "Reserva de hora fija",
-        "Parking privado",
+        "Tarifa Socio en horas extra",
+        "Descuento en Academia",
+        "Parking privado gratuito",
+        "Acceso a Torneos Sociales",
       ],
     },
     {
-      name: "PAR 5 +",
+      name: "SOCIO PREMIUM",
       price: "139€",
-      detail: "Socio Premium",
+      detail: "Socio de Alto Rendimiento",
       features: [
         "8 Horas Trackman / mes",
-        "Precio Socio en servicios",
-        "Reserva de hora fija",
-        "Parking privado",
+        "Tarifa Socio en horas extra",
+        "Análisis biomecánico semestral",
+        "Reserva prioritaria de simulador",
+        "Taquilla privada incluida",
       ],
     },
     {
-      name: "PAR 5 Familiar",
+      name: "SOCIO FAMILIAR",
       price: "79€",
-      detail: "Socio Familiar",
+      detail: "Hasta 3 miembros",
       features: [
-        "2 Horas Trackman / mes",
-        "Precio Socio en servicios",
-        "Reserva de hora fija",
-        "Parking privado",
+        "4 Horas Trackman / mes total",
+        "Tarifa Socio para la familia",
+        "Escuela Junior incluida",
+        "Parking privado gratuito",
+        "Eventos familiares exclusivos",
       ],
     },
   ];
 
-  const academy = [
-    { name: "Clase (30 min)", member: "30€", nonMember: "35€" },
-    { name: "Clase (55 min)", member: "55€", nonMember: "65€" },
-    { name: "Bono 10 (30 min)", member: "280€", nonMember: "320€" },
-    { name: "Bono 10 (55 min)", member: "500€", nonMember: "600€" },
+  const greenFees = [
+    { name: "1 Hora (Mañanas)", price: "25€", detail: "L-V hasta las 14:00" },
+    { name: "1 Hora (Tardes)", price: "35€", detail: "L-V desde las 14:00" },
+    {
+      name: "Fin de Semana",
+      price: "40€",
+      detail: "Sábados, Domingos y Festivos",
+    },
   ];
 
-  const headCoach = [
-    { name: "Clase (55 min)", member: "65€", nonMember: "100€" },
-    { name: "Bono 10 (55 min)", member: "600€", nonMember: "750€" },
+  const bonos = [
+    { name: "Bono 5 Horas", price: "150€", detail: "30€ / hora" },
+    { name: "Bono 10 Horas", price: "280€", detail: "28€ / hora" },
+    { name: "Bono 20 Horas", price: "500€", detail: "25€ / hora" },
   ];
 
   return (
     <div className="pt-32 pb-40 px-6 bg-offwhite min-h-screen">
+      <SEO
+        title="Tarifas y Membresías | PAR5 Sevilla"
+        description="Consulta nuestras tarifas de green fee indoor, bonos de entrenamiento y planes de membresía. Únete al club de golf más exclusivo de Sevilla."
+        canonical="/tarifas"
+      />
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24">
-          <h1 className="section-title mb-6">Membresía & Academia</h1>
+          <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-6 block">
+            Planes & Membresías
+          </span>
+          <h1 className="text-5xl md:text-8xl font-serif text-forest mb-6 tracking-tighter">
+            Inversión en <br />
+            <span className="text-gold italic font-light">tu pasión</span>
+          </h1>
           <p className="text-mate/60 max-w-2xl mx-auto font-light text-lg">
-            Únete a la comunidad PAR 5 y accede a beneficios exclusivos,
-            tecnología de vanguardia y formación de élite.
+            Selecciona el plan que mejor se adapte a tus objetivos. Desde
+            sesiones esporádicas hasta membresías de alto rendimiento.
           </p>
         </div>
 
@@ -67,12 +86,12 @@ export default function Rates() {
         <div className="mb-40">
           <div className="flex items-center gap-6 mb-12">
             <div className="h-px flex-grow bg-forest/10"></div>
-            <h2 className="text-sm uppercase tracking-[0.5em] font-black text-gold">
-              Membership
+            <h2 className="text-sm uppercase tracking-[0.5em] font-black text-forest">
+              Membresías de Club
             </h2>
             <div className="h-px flex-grow bg-forest/10"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
             {memberships.map((plan, idx) => (
               <motion.div
                 key={plan.name}
@@ -80,23 +99,12 @@ export default function Rates() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white p-12 rounded-[3rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all flex flex-col relative overflow-hidden group"
+                className="bg-white p-12 rounded-[4rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all flex flex-col relative overflow-hidden group"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-700"></div>
                 <div className="mb-10 relative z-10">
-                  <h3 className="text-3xl font-serif text-forest mb-2 flex items-center gap-2">
-                    {plan.name.includes("PAR 5") ? (
-                      <>
-                        <Logo className="h-7" variant="dark" />
-                        {plan.name.replace("PAR 5", "").trim() && (
-                          <span className="ml-1">
-                            {plan.name.replace("PAR 5", "").trim()}
-                          </span>
-                        )}
-                      </>
-                    ) : (
-                      plan.name
-                    )}
+                  <h3 className="text-3xl font-serif text-forest mb-4">
+                    {plan.name}
                   </h3>
                   <p className="text-mate/40 text-[10px] uppercase tracking-[0.2em] font-extrabold">
                     {plan.detail}
@@ -125,8 +133,8 @@ export default function Rates() {
                 </ul>
 
                 <Link
-                  to="/reserva"
-                  className="btn-primary w-full !text-[9px] text-center relative z-10 border-2 border-white/20 hover:border-gold transition-all"
+                  to="/contacto"
+                  className="kinetic-gradient text-white !text-[10px] text-center py-4 rounded-full font-black uppercase tracking-widest transition-all"
                 >
                   Solicitar Alta
                 </Link>
@@ -134,11 +142,11 @@ export default function Rates() {
             ))}
           </div>
           <p className="mt-12 text-center text-mate/40 text-[10px] uppercase tracking-widest font-bold">
-            * FEE DE ENTRADA: 40€ (Ahorro del FEE con pago semestral)
+            * CUOTA DE ALTA: 40€ (Exenta con pago semestral)
           </p>
         </div>
 
-        {/* Sección de Academia */}
+        {/* Green Fees & Bonos */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -148,48 +156,33 @@ export default function Rates() {
           >
             <div className="space-y-6">
               <h2 className="text-4xl font-serif text-forest">
-                Academia de Golf
+                Green Fee Indoor
               </h2>
-              <p className="text-mate/60 font-light leading-relaxed">
-                Aprende en un entorno controlado con todos los datos de tu juego
-                a tu alcance. Sesiones personalizadas con tecnología Trackman 4.
+              <p className="text-mate/60 font-light leading-relaxed italic">
+                "Reserva tu hora de simulación y entrena con los mismos datos
+                que los profesionales."
               </p>
             </div>
 
-            <div className="bg-white rounded-[3rem] overflow-hidden border border-forest/5 shadow-xl">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-forest text-white">
-                    <th className="p-8 text-[10px] uppercase tracking-widest font-black">
-                      Servicio
-                    </th>
-                    <th className="p-8 text-[10px] uppercase tracking-widest font-black text-center">
-                      Socio
-                    </th>
-                    <th className="p-8 text-[10px] uppercase tracking-widest font-black text-center">
-                      No Socio
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-forest/5">
-                  {academy.map((item) => (
-                    <tr
-                      key={item.name}
-                      className="hover:bg-offwhite transition-colors"
-                    >
-                      <td className="p-8 text-forest font-serif text-lg">
-                        {item.name}
-                      </td>
-                      <td className="p-8 text-gold font-bold text-center">
-                        {item.member}
-                      </td>
-                      <td className="p-8 text-mate/40 font-medium text-center">
-                        {item.nonMember}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-6">
+              {greenFees.map((item) => (
+                <div
+                  key={item.name}
+                  className="bg-white p-8 rounded-[2.5rem] flex items-center justify-between border border-forest/5 hover:shadow-xl transition-all"
+                >
+                  <div>
+                    <h4 className="text-xl font-serif text-forest mb-1">
+                      {item.name}
+                    </h4>
+                    <p className="text-mate/30 text-[10px] uppercase font-bold tracking-widest">
+                      {item.detail}
+                    </p>
+                  </div>
+                  <div className="text-3xl font-serif text-gold">
+                    {item.price}
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
 
@@ -200,79 +193,58 @@ export default function Rates() {
             className="space-y-12"
           >
             <div className="space-y-6">
-              <h2 className="text-4xl font-serif text-forest">Head Coach</h2>
-              <p className="text-mate/60 font-light leading-relaxed">
-                Instrucción de alto nivel para jugadores que buscan la máxima
-                precisión y un análisis técnico profundo de su swing.
+              <h2 className="text-4xl font-serif text-forest">
+                Bonos Entrenamiento
+              </h2>
+              <p className="text-mate/60 font-light leading-relaxed italic">
+                "Ahorra en tus sesiones comprando packs de horas. Sin caducidad
+                y totalmente transferibles."
               </p>
             </div>
 
-            <div className="bg-white rounded-[3rem] overflow-hidden border border-forest/5 shadow-xl">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-gold text-white">
-                    <th className="p-8 text-[10px] uppercase tracking-widest font-black">
-                      Servicio
-                    </th>
-                    <th className="p-8 text-[10px] uppercase tracking-widest font-black text-center">
-                      Socio
-                    </th>
-                    <th className="p-8 text-[10px] uppercase tracking-widest font-black text-center">
-                      No Socio
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-forest/5">
-                  {headCoach.map((item) => (
-                    <tr
-                      key={item.name}
-                      className="hover:bg-offwhite transition-colors"
-                    >
-                      <td className="p-8 text-forest font-serif text-lg">
-                        {item.name}
-                      </td>
-                      <td className="p-8 text-gold font-bold text-center">
-                        {item.member}
-                      </td>
-                      <td className="p-8 text-mate/40 font-medium text-center">
-                        {item.nonMember}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="p-10 bg-gold/5 rounded-[2.5rem] border border-gold/10">
-              <p className="text-mate/60 text-sm italic font-light">
-                Para formalizar la inscripción como socio o reservar clases de
-                academia, es necesario acudir presencialmente a nuestras
-                instalaciones en PAR 5 Sevilla.
-              </p>
+            <div className="space-y-6">
+              {bonos.map((item) => (
+                <div
+                  key={item.name}
+                  className="bg-gold p-8 rounded-[2.5rem] flex items-center justify-between text-forest hover:bg-[#c5a02d] transition-all shadow-lg"
+                >
+                  <div>
+                    <h4 className="text-xl font-serif mb-1">{item.name}</h4>
+                    <p className="text-forest/60 text-[10px] uppercase font-bold tracking-widest">
+                      {item.detail}
+                    </p>
+                  </div>
+                  <div className="text-3xl font-serif">{item.price}</div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
 
-        {/* Información de Huéspedes */}
-        <div className="mt-40 p-16 bg-forest text-white rounded-[4rem] flex flex-col lg:flex-row items-center justify-between gap-12 shadow-2xl relative overflow-hidden">
+        {/* CTA Final */}
+        <div className="mt-40 p-16 bg-forest text-white rounded-[4rem] flex flex-col lg:flex-row items-center justify-between gap-12 shadow-2xl relative overflow-hidden text-center md:text-left">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
-          <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
-            <div className="w-24 h-24 bg-white/5 flex items-center justify-center rounded-[2rem] border border-white/10">
+          <div className="flex flex-col md:flex-row items-center gap-10 relative z-10 w-full lg:w-auto">
+            <div className="w-24 h-24 bg-white/5 flex items-center justify-center rounded-[2rem] border border-white/10 shrink-0">
               <Info size={40} className="text-gold" />
             </div>
-            <div className="text-center md:text-left">
-              <h4 className="text-3xl font-serif mb-3">¿Vienes en grupo?</h4>
+            <div>
+              <h4 className="text-3xl font-serif mb-3">
+                ¿Buscas algo a medida?
+              </h4>
               <p className="text-white/50 text-lg font-light">
-                Consulta nuestras tarifas especiales para{" "}
-                <span className="text-gold font-bold">
-                  colectivos y empresas
-                </span>
-                .
+                Para grupos de{" "}
+                <span className="text-gold font-bold">más de 4 jugadores</span>,
+                contacta con nosotros para tarifas especiales.
               </p>
             </div>
           </div>
-          <button className="btn-outline !border-white !text-white hover:!bg-white hover:!text-forest !px-16 relative z-10">
-            Más información
-          </button>
+          <Link
+            to="/contacto"
+            className="btn-outline !border-white !text-white hover:!bg-white hover:!text-forest !px-16 relative z-10 shrink-0"
+          >
+            Consultar Grupos
+          </Link>
         </div>
       </div>
     </div>

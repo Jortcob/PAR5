@@ -58,7 +58,7 @@ export default function About() {
           </div>
           <div className="relative">
             <div className="absolute -inset-4 border border-gold/10 rounded-[4rem] -z-10"></div>
-            <div className="aspect-[4/5] overflow-hidden rounded-[3.5rem] shadow-2xl">
+            <div className="aspect-4/5 overflow-hidden rounded-[3.5rem] shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop"
                 alt="Excelencia en Golf Indoor"
@@ -100,7 +100,7 @@ export default function About() {
               viewport={{ once: true }}
               className="group text-center space-y-8 p-12 bg-white rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-500"
             >
-              <div className="w-20 h-20 bg-forest/5 flex items-center justify-center mx-auto text-forest rounded-[2rem] group-hover:bg-forest group-hover:text-white transition-all duration-500">
+              <div className="w-20 h-20 bg-forest/5 flex items-center justify-center mx-auto text-forest rounded-4xl group-hover:bg-forest group-hover:text-white transition-all duration-500">
                 <item.icon size={32} />
               </div>
               <div className="space-y-4">
@@ -115,7 +115,7 @@ export default function About() {
 
         {/* Sección de Autoridad SEO */}
         <div className="bg-forest p-16 md:p-32 rounded-[5rem] text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[150px] -z-0"></div>
+          <div className="absolute top-0 right-0 w-150 h-150 bg-gold/10 rounded-full blur-[150px] z-0"></div>
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-12">
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
               Referente Nacional

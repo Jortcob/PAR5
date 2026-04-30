@@ -9,17 +9,11 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import { useEffect, Suspense, lazy } from "react";
+import { useEffect, Suspense, lazy, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import ComingSoon from "./pages/ComingSoon";
 import { Loader2 } from "lucide-react";
 
-// --- CONFIGURACIÓN DE SEGURIDAD TOTAL ---
-// true  => La web generada SOLO contiene "Próximamente". Imposible acceder al resto.
-// false => Web completa activa (para trabajar en local).
-const MODO_MANTENIMIENTO_ESTRICTO = true;
-
-// Carga diferida (Solo se activan si el modo estricto es false)
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Academy from "./pages/Academy";
@@ -31,6 +25,10 @@ const About = lazy(() => import("./pages/About"));
 const Hospitality = lazy(() => import("./pages/Hospitality"));
 const Magazine = lazy(() => import("./pages/Magazine"));
 const Article = lazy(() => import("./pages/Article"));
+const ExecutiveGolf = lazy(() => import("./pages/ExecutiveGolf"));
+const Tech = lazy(() => import("./pages/Tech"));
+const BarShop = lazy(() => import("./pages/BarShop"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 function PageLoader() {
   return (
@@ -49,9 +47,21 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  // Si el modo estricto está activo, devolvemos ÚNICAMENTE la página de construcción
-  // Esto hace que el resto del código no sea accesible ni rastreable en el navegador
-  if (MODO_MANTENIMIENTO_ESTRICTO) {
+  const [maintenance, setMaintenance] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    // Leemos la configuración desde el archivo externo
+    fetch("/config.json")
+      .then((res) => res.json())
+      .then((data) => setMaintenance(!!data.maintenance))
+      .catch(() => setMaintenance(false)); // Si falla el archivo, la web se muestra normal
+  }, []);
+
+  // Mientras carga la configuración, mostramos un loader limpio
+  if (maintenance === null) return <PageLoader />;
+
+  // Si el modo mantenimiento está activo (config.json => true)
+  if (maintenance) {
     return (
       <Router>
         <ComingSoon />
@@ -59,7 +69,7 @@ export default function App() {
     );
   }
 
-  // Si el modo estricto está en false (trabajo local), cargamos la web completa
+  // Web completa activa
   return (
     <HelmetProvider>
       <Router>
@@ -77,6 +87,10 @@ export default function App() {
               <Route path="/huespedes" element={<Hospitality />} />
               <Route path="/magazine" element={<Magazine />} />
               <Route path="/magazine/:id" element={<Article />} />
+              <Route path="/executive-golf" element={<ExecutiveGolf />} />
+              <Route path="/tecnologia" element={<Tech />} />
+              <Route path="/bar-shop" element={<BarShop />} />
+              <Route path="/contacto" element={<Contact />} />
             </Routes>
           </Layout>
         </Suspense>

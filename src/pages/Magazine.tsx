@@ -10,8 +10,7 @@ const articles = [
       "Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología",
     excerpt:
       "Descubre cómo los datos de impacto y vuelo de bola en tiempo real pueden transformar tu juego de forma radical.",
-    image:
-      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
+    image: "/c3d6d873-5691-4760-9459-b8825eec22fd.png",
     date: "28 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Tecnología",
@@ -35,7 +34,7 @@ const articles = [
     excerpt:
       "No dejes que la temporada baja afecte tu hándicap. Te mostramos los mejores ejercicios para mantenerte en forma.",
     image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
     date: "15 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Consejos",

@@ -15,8 +15,7 @@ const articlesContent = {
   "trackman-4-tecnologia-pga": {
     title:
       "Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología",
-    image:
-      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
+    image: "/c3d6d873-5691-4760-9459-b8825eec22fd.png",
     date: "28 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Tecnología",
@@ -73,7 +72,7 @@ const articlesContent = {
     title:
       "Cómo mejorar tu swing este invierno: Guía definitiva para golfistas en Sevilla",
     image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
     date: "15 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Consejos",

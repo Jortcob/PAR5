@@ -7,6 +7,7 @@ import {
   ChevronRight,
   ArrowRight,
   MapPin,
+  GraduationCap,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
@@ -21,155 +22,90 @@ export default function Home() {
         canonical="/"
       />
       {/* Sección Hero con fondo de vídeo */}
-      <header className="relative h-screen flex items-center justify-center overflow-hidden bg-forest">
+      <header className="relative min-h-[90vh] md:h-screen flex items-center justify-center overflow-hidden bg-forest pt-32 pb-24 lg:pt-40">
         <div className="relative z-10 text-center px-6 max-w-5xl">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-bold mb-8 block">
-              Elite Golf Experience
+            <span className="text-gold text-[10px] md:text-sm uppercase tracking-[0.5em] md:tracking-[0.8em] font-black mb-10 block opacity-90">
+              PAR5 SEVILLA
             </span>
-            <h1 className="text-6xl md:text-9xl font-black text-white mb-10 uppercase tracking-tighter leading-[0.85]">
-              El Futuro <br />{" "}
-              <span className="text-gold italic font-serif font-light lowercase">
-                del
+            <h1 className="text-5xl md:text-8xl font-black text-white mb-10 uppercase tracking-tighter leading-[0.9]">
+              La Vanguardia del <br />{" "}
+              <span className="text-gold italic font-serif font-light lowercase text-6xl md:text-9xl">
+                Golf Indoor
               </span>{" "}
-              Golf.
+              <br /> en Sevilla.
             </h1>
             <p className="text-white/70 text-lg md:text-xl mb-14 font-light max-w-2xl mx-auto leading-relaxed">
-              Tecnología Trackman 4, ambiente exclusivo y la mejor hospitalidad
-              de Sevilla en nuestras instalaciones de{" "}
+              Simuladores Trackman 4, Academia Profesional y Ocio Premium en
+              nuestras instalaciones de{" "}
               <span className="text-white font-bold">Camas</span>.
             </p>
-            <div className="flex flex-col sm:flex-row gap-8 justify-center">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link
                 to="/reserva"
-                className="btn-primary !px-16 !py-5 !text-[10px] border-2 border-gold/30 hover:border-gold shadow-xl shadow-gold/10 transition-all"
+                className="kinetic-gradient text-white !px-12 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20"
               >
                 Reservar Ahora
               </Link>
               <Link
-                to="/sobre-nosotros"
-                className="btn-outline !border-white/20 !text-white hover:!bg-white hover:!text-forest !px-16 !py-5 !text-[10px] backdrop-blur-sm flex items-center gap-2"
+                to="/tarifas"
+                className="btn-outline !border-white/20 !text-white hover:!bg-white hover:!text-forest !px-12 !py-5 !text-[11px] backdrop-blur-sm"
               >
-                Descubrir PAR 5
+                Ver Tarifas
+              </Link>
+              <Link
+                to="/eventos"
+                className="btn-outline !border-gold/30 !text-gold hover:!bg-gold hover:!text-white !px-12 !py-5 !text-[11px] backdrop-blur-sm"
+              >
+                Solicitar Evento
               </Link>
             </div>
           </motion.div>
         </div>
       </header>
 
-      {/* Sección de Experiencia */}
+      {/* Sección: Elige tu experiencia */}
       <section className="py-48 px-6 bg-white relative">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center mb-48">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="order-2 lg:order-1 space-y-10"
-            >
-              <div className="space-y-6">
-                <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-extrabold block">
-                  Eventos & Experiencias
-                </span>
-                <h2 className="section-title leading-tight">
-                  Momentos <br /> inolvidables.
-                </h2>
-                <div className="w-16 h-1 bg-gold rounded-full"></div>
-              </div>
-              <p className="text-mate/60 text-xl leading-relaxed font-light">
-                Desde torneos competitivos hasta eventos corporativos de alto
-                nivel, PAR 5 es el escenario perfecto para tus momentos más
-                especiales en Sevilla.
-              </p>
-              <div className="grid grid-cols-2 gap-16 pt-6">
-                <div className="space-y-3 relative">
-                  <div className="absolute -left-6 top-0 w-px h-full bg-gold/20"></div>
-                  <h4 className="text-6xl font-serif text-forest tracking-tighter">
-                    99.9%
-                  </h4>
-                  <p className="text-[9px] uppercase tracking-[0.2em] font-extrabold text-mate/30">
-                    Precisión de Datos
-                  </p>
-                </div>
-                <div className="space-y-3 relative">
-                  <div className="absolute -left-6 top-0 w-px h-full bg-gold/20"></div>
-                  <h4 className="text-6xl font-serif text-forest tracking-tighter">
-                    4
-                  </h4>
-                  <p className="text-[9px] uppercase tracking-[0.2em] font-extrabold text-mate/30">
-                    Simuladores Elite
-                  </p>
-                </div>
-              </div>
-              <div className="pt-10">
-                <Link
-                  to="/eventos"
-                  className="group flex items-center gap-6 text-[10px] font-extrabold uppercase tracking-[0.3em] text-forest"
-                >
-                  Explorar eventos{" "}
-                  <div className="w-12 h-px bg-gold group-hover:w-24 transition-all duration-700"></div>
-                </Link>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="relative order-1 lg:order-2"
-            >
-              <div className="aspect-[4/5] rounded-[4.5rem] overflow-hidden shadow-2xl relative z-10">
-                <img
-                  src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop"
-                  alt="Golf Experience"
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-[2.5s]"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="absolute -top-12 -right-12 w-80 h-80 bg-gold/10 rounded-full blur-[100px] -z-10"></div>
-              <div className="absolute -bottom-20 -left-20 glass-card p-14 max-w-sm z-20 hidden xl:block shadow-2xl border border-white/20">
-                <p className="text-xl font-serif text-forest italic leading-relaxed">
-                  "La mejor instalación de golf indoor que he visto en España.
-                  Un estándar de clase mundial."
-                </p>
-                <div className="mt-8 flex items-center gap-6">
-                  <div className="w-10 h-px bg-gold"></div>
-                  <p className="text-[9px] uppercase tracking-[0.2em] font-extrabold text-mate/40">
-                    Socio Fundador
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+          <div className="text-center mb-32">
+            <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-6 block">
+              Personalización
+            </span>
+            <h2 className="text-5xl md:text-7xl font-serif text-forest tracking-tighter">
+              Diseñado para <br />
+              <span className="italic">tu forma de jugar</span>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
               {
-                title: "Golfistas",
+                title: "Golfista Pro / Amateur",
                 icon: Trophy,
-                desc: "Análisis de datos y práctica profesional con Trackman 4.",
+                desc: "Optimiza tu handicap con Trackman 4 y sesiones Executive de alta eficiencia.",
+                to: "/executive-golf",
+                cta: "Mejorar mi Juego",
+                img: "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80",
+              },
+              {
+                title: "Principiante",
+                icon: GraduationCap,
+                desc: "Empieza con el método PAR5. Diversión, técnica y resultados garantizados.",
                 to: "/academia",
+                cta: "Aprender Golf",
+                img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
               },
               {
-                title: "Amigos",
-                icon: Users,
-                desc: "Competición social, juegos interactivos y bar premium.",
-                to: "/eventos#privados",
-              },
-              {
-                title: "Empresas",
+                title: "Empresa / Grupo",
                 icon: Briefcase,
-                desc: "Networking, team building y eventos corporativos.",
-                to: "/eventos#empresas",
-              },
-              {
-                title: "Huéspedes",
-                icon: Hotel,
-                desc: "Servicio exclusivo para clientes del Hotel Iberflat.",
-                to: "/huespedes",
+                desc: "Afterworks, team building y eventos sociales en un ambiente exclusivo.",
+                to: "/eventos",
+                cta: "Organizar Evento",
+                img: "https://images.unsplash.com/photo-1533219057257-4bb9ed5d2cc6?auto=format&fit=crop&q=80",
               },
             ].map((card, idx) => (
               <motion.div
@@ -178,28 +114,32 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="group"
+                className="group relative h-[600px] rounded-[4rem] overflow-hidden shadow-2xl"
               >
-                <Link
-                  to={card.to}
-                  className="bg-offwhite p-12 rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-700 cursor-pointer flex flex-col h-full"
-                >
-                  <div className="w-20 h-20 bg-forest/10 rounded-[2rem] flex items-center justify-center mb-12 group-hover:bg-forest group-hover:text-white transition-all duration-500">
-                    <card.icon
-                      className="text-forest group-hover:text-white transition-colors"
-                      size={32}
-                    />
+                <img
+                  src={card.img}
+                  alt={card.title}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2s]"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-forest/90 via-forest/20 to-transparent"></div>
+                <div className="absolute inset-0 p-12 flex flex-col justify-end items-center text-center">
+                  <div className="w-16 h-16 bg-gold/90 backdrop-blur-xl rounded-2xl flex items-center justify-center mb-8 shadow-xl">
+                    <card.icon className="text-forest" size={24} />
                   </div>
-                  <h3 className="text-2xl font-serif mb-6 text-forest">
+                  <h3 className="text-3xl font-serif text-white mb-6 uppercase tracking-tight">
                     {card.title}
                   </h3>
-                  <p className="text-mate/50 text-sm leading-relaxed mb-12 font-light">
+                  <p className="text-white/60 text-sm leading-relaxed mb-10 font-light">
                     {card.desc}
                   </p>
-                  <div className="mt-auto flex items-center text-gold font-extrabold text-[9px] uppercase tracking-[0.2em] group-hover:translate-x-4 transition-all duration-500">
-                    Explorar <ChevronRight size={14} className="ml-2" />
-                  </div>
-                </Link>
+                  <Link
+                    to={card.to}
+                    className="w-full py-4 bg-white/10 hover:bg-gold hover:text-forest border border-white/20 hover:border-gold transition-all rounded-full text-[9px] uppercase tracking-widest font-black text-white"
+                  >
+                    {card.cta}
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -261,7 +201,7 @@ export default function Home() {
                 id: "trackman-4-tecnologia-pga",
                 title: "Trackman 4: Tecnología PGA",
                 category: "Tecnología",
-                img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
+                img: "c3d6d873-5691-4760-9459-b8825eec22fd.png",
               },
               {
                 id: "beneficios-golf-indoor",
@@ -273,7 +213,7 @@ export default function Home() {
                 id: "mejorar-swing-en-casa",
                 title: "Mejora tu swing este invierno",
                 category: "Consejos",
-                img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
+                img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop ",
               },
             ].map((post, idx) => (
               <motion.div
