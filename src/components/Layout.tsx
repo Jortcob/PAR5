@@ -73,6 +73,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const isFees = location.pathname === "/tarifas";
   const isTech = location.pathname === "/tecnologia";
   const isAbout = location.pathname === "/sobre-nosotros";
+  const isContact = location.pathname === "/contacto";
 
   // Solo usar nav transparente si estamos arriba de la página en rutas específicas
   const useTransparentNav =
@@ -82,7 +83,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       isExecutiveGolf ||
       isBarShop ||
       isEvents ||
-      isTech) &&
+      isTech ||
+      isContact) &&
     !scrolled;
 
   return (

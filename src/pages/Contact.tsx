@@ -56,7 +56,7 @@ export default function Contact() {
       />
 
       {/* Hero Section */}
-      <section className="relative h-[60vh] flex items-center bg-forest overflow-hidden py-32">
+      <section className="relative h-screen md:h-[70vh] flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
             src="https://images.unsplash.com/photo-1416339442236-8ceb164046f8?auto=format&fit=crop&q=80"

@@ -23,6 +23,20 @@ export default function Home() {
       />
       {/* Sección Hero con fondo de vídeo */}
       <header className="relative min-h-[90vh] md:h-screen flex items-center justify-center overflow-hidden bg-forest pt-32 pb-24 lg:pt-40">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover z-0 opacity-40 grayscale-[30%]"
+        >
+          <source
+            src="/Titleist _ The Choice of the World s Best_1080p(1).mp4"
+            type="video/mp4"
+          />
+        </video>
+        <div className="absolute inset-0 bg-linear-to-b from-forest/60 via-forest/20 to-forest/80 z-[1]"></div>
+
         <div className="relative z-10 text-center px-6 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

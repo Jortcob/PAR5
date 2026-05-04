@@ -270,11 +270,11 @@ export default function Academy() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto md:h-200">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto">
             {/* Group Classes - Large Card Link */}
             <Link
               to="/tarifas"
-              className="col-span-12 md:col-span-8 group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-16 flex flex-col justify-between hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl min-h-[500px] md:min-h-0"
+              className="col-span-12 md:col-span-8 group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-16 flex flex-col justify-between hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
               <img
                 src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80"
@@ -283,7 +283,7 @@ export default function Academy() {
                 referrerPolicy="no-referrer"
                 loading="lazy"
               />
-              <div className="relative">
+              <div className="relative mb-12">
                 <div className="flex items-center justify-center md:justify-start gap-4 text-gold mb-8">
                   <Users className="w-6 h-6 md:w-8 md:h-8" />
                   <span className="text-[10px] uppercase font-bold tracking-widest">
@@ -294,14 +294,14 @@ export default function Academy() {
                   Clases en <br />
                   Grupo
                 </h3>
-                <p className="text-white/50 max-w-md leading-relaxed text-base md:text-lg mb-8 md:mb-0">
+                <p className="text-white/50 max-w-md leading-relaxed text-base md:text-lg">
                   Una solución exclusiva para clases grupales: un espacio
                   optimizado con 2 simuladores de alta precisión y áreas Well
                   Putt para perfeccionar todas las áreas del juego.
                 </p>
               </div>
-              <div className="relative flex flex-col md:flex-row justify-between items-center md:items-end gap-10 md:gap-0">
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4 text-left">
+              <div className="relative flex flex-col md:flex-row justify-between items-center md:items-end gap-12 mt-auto">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4 text-left w-full md:w-auto">
                   {[
                     "Entorno Seguro",
                     "Metodología Divertida",
@@ -317,7 +317,7 @@ export default function Academy() {
                     </li>
                   ))}
                 </ul>
-                <div className="w-14 h-14 md:w-16 md:h-16 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-forest transition-all">
+                <div className="w-14 h-14 md:w-16 md:h-16 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-forest transition-all shrink-0">
                   <ChevronRight size={24} />
                 </div>
               </div>
@@ -326,9 +326,9 @@ export default function Academy() {
             {/* Private Sessions - Vertical Card Link */}
             <Link
               to="/tarifas"
-              className="col-span-12 md:col-span-4 group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-gold p-8 md:p-12 flex flex-col justify-between text-forest hover:bg-[#c5a02d] transition-all duration-500 shadow-xl hover:shadow-2xl min-h-[450px] md:min-h-0"
+              className="col-span-12 md:col-span-4 group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-gold p-8 md:p-12 flex flex-col justify-between text-forest hover:bg-[#c5a02d] transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
-              <div className="relative">
+              <div className="relative mb-12">
                 <div className="w-12 h-12 rounded-2xl bg-forest/10 flex items-center justify-center mb-10 group-hover:bg-forest/20 transition-colors mx-auto md:mx-0">
                   <Zap className="w-6 h-6" />
                 </div>
@@ -347,7 +347,7 @@ export default function Academy() {
                   />
                 </div>
               </div>
-              <div className="relative pt-10 mt-10 border-t border-forest/10">
+              <div className="relative pt-10 mt-auto border-t border-forest/10">
                 <span className="text-[9px] uppercase font-bold tracking-widest block mb-1 opacity-60">
                   Starting from
                 </span>
@@ -358,20 +358,22 @@ export default function Academy() {
             </Link>
 
             {/* Other Programs - Wide Cards Link */}
-            <div className="col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 pb-10 md:pb-0">
+            <div className="col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 pb-20 md:pb-0">
               <Link
                 to="/tarifas"
-                className="group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-10 md:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left"
+                className="group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left flex flex-col justify-between min-h-[300px]"
               >
-                <Target className="w-8 h-8 text-gold mb-8" />
-                <h4 className="text-2xl font-serif text-white mb-4">
-                  Iniciación Executive
-                </h4>
-                <p className="text-white/40 text-sm italic mb-10">
-                  Optimizado para agendas apretadas. Aprende los fundamentos en
-                  tiempo récord.
-                </p>
-                <div className="flex justify-between items-center">
+                <div>
+                  <Target className="w-8 h-8 text-gold mb-8" />
+                  <h4 className="text-2xl font-serif text-white mb-4">
+                    Iniciación Executive
+                  </h4>
+                  <p className="text-white/40 text-sm italic mb-8">
+                    Optimizado para agendas apretadas. Aprende los fundamentos
+                    en tiempo récord.
+                  </p>
+                </div>
+                <div className="flex justify-between items-center mt-auto pt-6 border-t border-white/5">
                   <span className="text-[10px] text-gold uppercase font-bold tracking-widest">
                     Ver Detalles y Precios
                   </span>
@@ -380,17 +382,19 @@ export default function Academy() {
               </Link>
               <Link
                 to="/tarifas"
-                className="group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-10 md:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left"
+                className="group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left flex flex-col justify-between min-h-[300px]"
               >
-                <Award className="w-8 h-8 text-gold mb-8" />
-                <h4 className="text-2xl font-serif text-white mb-4">
-                  Performance Elite
-                </h4>
-                <p className="text-white/40 text-sm italic mb-10">
-                  Auditoría completa de juego bajo presión y gestión de
-                  hándicap.
-                </p>
-                <div className="flex justify-between items-center">
+                <div>
+                  <Award className="w-8 h-8 text-gold mb-8" />
+                  <h4 className="text-2xl font-serif text-white mb-4">
+                    Performance Elite
+                  </h4>
+                  <p className="text-white/40 text-sm italic mb-8">
+                    Auditoría completa de juego bajo presión y gestión de
+                    hándicap.
+                  </p>
+                </div>
+                <div className="flex justify-between items-center mt-auto pt-6 border-t border-white/5">
                   <span className="text-[10px] text-gold uppercase font-bold tracking-widest">
                     Ver Detalles y Precios
                   </span>
