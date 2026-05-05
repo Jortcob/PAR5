@@ -40,8 +40,8 @@ export default function ExecutiveGolf() {
   return (
     <div className="bg-white">
       <SEO
-        title="Executive Golf 55' / 75' | PAR5 Sevilla"
-        description="Golf de élite para agendas llenas en Sevilla. Llegas, juegas, mides y sales en 55 o 75 minutos con todo preparado."
+        title="Executive Golf 55' | PAR5 Sevilla"
+        description="Golf de élite para agendas llenas en Sevilla. Llegas, juegas, mides y sales en 55 minutos con todo preparado."
         canonical="/executive-golf"
       />
 
@@ -191,9 +191,7 @@ export default function ExecutiveGolf() {
               <div className="absolute -bottom-12 -left-12 bg-gold text-forest p-14 rounded-[3rem] shadow-2xl flex flex-col items-center">
                 <div className="flex gap-4 items-center">
                   <Zap className="text-forest shadow-2xl" size={24} />
-                  <p className="text-4xl font-serif leading-none italic">
-                    55' <span className="text-2xl">/</span> 75'
-                  </p>
+                  <p className="text-4xl font-serif leading-none italic">55'</p>
                 </div>
                 <p className="text-[10px] uppercase font-black tracking-widest mt-4 opacity-60">
                   High Performance Pack

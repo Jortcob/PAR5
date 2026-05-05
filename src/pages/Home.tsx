@@ -55,8 +55,8 @@ export default function Home() {
             </h1>
             <p className="text-white/70 text-lg md:text-xl mb-14 font-light max-w-2xl mx-auto leading-relaxed">
               Simuladores Trackman 4, Academia Profesional y Ocio Premium en
-              nuestras instalaciones de{" "}
-              <span className="text-white font-bold">Camas</span>.
+              nuestras instalaciones en{" "}
+              <span className="text-white font-bold">Vega de Triana</span>.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link
@@ -141,10 +141,10 @@ export default function Home() {
                   <div className="w-16 h-16 bg-gold/90 backdrop-blur-xl rounded-2xl flex items-center justify-center mb-8 shadow-xl">
                     <card.icon className="text-forest" size={24} />
                   </div>
-                  <h3 className="text-3xl font-serif text-white mb-6 uppercase tracking-tight">
+                  <h3 className="text-2xl md:text-3xl font-serif text-white mb-6 uppercase tracking-tight min-h-[3.5rem] md:min-h-[4.5rem] flex items-center justify-center">
                     {card.title}
                   </h3>
-                  <p className="text-white/60 text-sm leading-relaxed mb-10 font-light">
+                  <p className="text-white/60 text-sm leading-relaxed mb-10 font-light min-h-[4rem] flex items-center justify-center line-clamp-3">
                     {card.desc}
                   </p>
                   <Link
@@ -197,14 +197,14 @@ export default function Home() {
                 Cultura de Golf
               </span>
               <h2 className="text-5xl md:text-8xl font-serif text-forest leading-[0.9] tracking-tighter flex flex-col md:flex-row md:items-end gap-4">
-                PAR 5 <span className="text-gold italic">Magazine</span>
+                PAR 5 <span className="text-gold italic">Comunidad</span>
               </h2>
             </div>
             <Link
               to="/magazine"
               className="group flex items-center gap-6 text-[10px] font-black uppercase tracking-[0.4em] text-forest hover:text-gold transition-all"
             >
-              Explorar todo el magazine{" "}
+              Explorar todo la comunidad{" "}
               <div className="w-16 h-px bg-gold group-hover:w-24 transition-all duration-700"></div>
             </Link>
           </div>
@@ -225,7 +225,7 @@ export default function Home() {
               },
               {
                 id: "mejorar-swing-en-casa",
-                title: "Mejora tu swing este invierno",
+                title: "Mejora tu swing este verano",
                 category: "Consejos",
                 img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop ",
               },

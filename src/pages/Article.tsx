@@ -5,10 +5,21 @@ import {
   Clock,
   User,
   Share2,
-  Facebook,
-  Twitter,
+  Instagram,
   Linkedin,
 } from "lucide-react";
+
+const TikTokIcon = ({ size = 24 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.03 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 2.89 3.46 2.84 1.5-.06 2.93-1.13 3.29-2.58.11-.27.14-.56.15-.85.03-4.05 0-8.09.02-12.14z" />
+  </svg>
+);
 import Logo from "../components/Logo";
 
 const articlesContent = {
@@ -112,7 +123,7 @@ export default function Article() {
           to="/magazine"
           className="text-gold uppercase tracking-widest font-bold flex items-center justify-center gap-4"
         >
-          <ArrowLeft size={18} /> Volver al Magazine
+          <ArrowLeft size={18} /> Volver a la Comunidad
         </Link>
       </div>
     );
@@ -157,7 +168,7 @@ export default function Article() {
                 size={14}
                 className="group-hover:-translate-x-2 transition-transform"
               />{" "}
-              Volver al Magazine
+              Volver a la Comunidad
             </Link>
             <div className="space-y-4">
               <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] font-black">
@@ -187,7 +198,7 @@ export default function Article() {
                 to="/magazine"
                 className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black"
               >
-                <ArrowLeft size={14} /> Volver al Magazine
+                <ArrowLeft size={14} /> Volver a la Comunidad
               </Link>
               <div className="flex items-center gap-6">
                 <span className="bg-gold text-white px-6 py-1.5 rounded-full text-[9px] uppercase tracking-widest font-black shadow-xl shadow-gold/20">
@@ -229,13 +240,29 @@ export default function Article() {
                     Compartir
                   </p>
                   <div className="flex gap-3">
-                    {[Facebook, Twitter, Linkedin].map((Icon, i) => (
-                      <button
+                    {[
+                      {
+                        Icon: Instagram,
+                        url: "https://www.instagram.com/par5golfsevilla/",
+                      },
+                      {
+                        Icon: Linkedin,
+                        url: "https://linkedin.com/company/par5sevilla",
+                      },
+                      {
+                        Icon: TikTokIcon,
+                        url: "https://www.tiktok.com/@par5golfsevilla",
+                      },
+                    ].map((social, i) => (
+                      <a
                         key={i}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-white border border-white/10 flex items-center justify-center text-white/60 transition-all"
                       >
-                        <Icon size={16} />
-                      </button>
+                        <social.Icon size={16} />
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -296,13 +323,29 @@ export default function Article() {
                   ¿Te ha gustado?
                 </p>
                 <div className="flex gap-4">
-                  {[Facebook, Twitter, Linkedin].map((Icon, i) => (
-                    <button
+                  {[
+                    {
+                      Icon: Instagram,
+                      url: "https://www.instagram.com/par5golfsevilla/",
+                    },
+                    {
+                      Icon: Linkedin,
+                      url: "https://linkedin.com/company/par5sevilla",
+                    },
+                    {
+                      Icon: TikTokIcon,
+                      url: "https://www.tiktok.com/@par5golfsevilla",
+                    },
+                  ].map((social, i) => (
+                    <a
                       key={i}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-14 h-14 rounded-full border border-forest/10 flex items-center justify-center text-forest hover:bg-forest hover:text-white transition-all shadow-xl shadow-forest/5"
                     >
-                      <Icon size={20} />
-                    </button>
+                      <social.Icon size={social.size} />
+                    </a>
                   ))}
                 </div>
               </div>

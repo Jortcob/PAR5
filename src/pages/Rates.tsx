@@ -158,9 +158,9 @@ export default function Rates() {
               <h2 className="text-4xl font-serif text-forest">
                 Green Fee Indoor
               </h2>
-              <p className="text-mate/60 font-light leading-relaxed italic">
-                "Reserva tu hora de simulación y entrena con los mismos datos
-                que los profesionales."
+              <p className="text-mate/60 font-light leading-relaxed">
+                Reserva tu hora de simulación y entrena con los mismos datos que
+                los profesionales.
               </p>
             </div>
 
@@ -196,9 +196,9 @@ export default function Rates() {
               <h2 className="text-4xl font-serif text-forest">
                 Bonos Entrenamiento
               </h2>
-              <p className="text-mate/60 font-light leading-relaxed italic">
-                "Ahorra en tus sesiones comprando packs de horas. Sin caducidad
-                y totalmente transferibles."
+              <p className="text-mate/60 font-light leading-relaxed">
+                Ahorra en tus sesiones comprando packs de horas. Sin caducidad y
+                totalmente transferibles.
               </p>
             </div>
 

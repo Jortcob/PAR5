@@ -145,7 +145,7 @@ export default function About() {
                 </div>
               </div>
               <div className="text-center space-y-4">
-                <div className="text-gold text-5xl font-serif">Elite</div>
+                <div className="text-gold text-5xl font-serif">Élite</div>
                 <div className="text-[9px] uppercase tracking-widest font-black text-white/40">
                   Estándar de Servicio
                 </div>

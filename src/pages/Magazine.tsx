@@ -30,7 +30,7 @@ const articles = [
   {
     id: "mejorar-swing-en-casa",
     title:
-      "Cómo mejorar tu swing este invierno: Guía definitiva para golfistas en Sevilla",
+      "Cómo mejorar tu swing este verano: Guía definitiva para golfistas en Sevilla",
     excerpt:
       "No dejes que la temporada baja afecte tu hándicap. Te mostramos los mejores ejercicios para mantenerte en forma.",
     image:

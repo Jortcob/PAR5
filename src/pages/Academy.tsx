@@ -387,7 +387,7 @@ export default function Academy() {
                 <div>
                   <Award className="w-8 h-8 text-gold mb-8" />
                   <h4 className="text-2xl font-serif text-white mb-4">
-                    Performance Elite
+                    Performance Élite
                   </h4>
                   <p className="text-white/40 text-sm italic mb-8">
                     Auditoría completa de juego bajo presión y gestión de
@@ -411,7 +411,7 @@ export default function Academy() {
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto text-center border-y border-forest/10 py-24 px-4 md:px-0">
             <h2 className="text-4xl md:text-8xl font-serif text-forest mb-12 tracking-tighter leading-tight">
-              Descubra <br />{" "}
+              Descubre <br />{" "}
               <span className="text-gold italic font-light">
                 Nuestra Esencia
               </span>

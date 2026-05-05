@@ -170,8 +170,9 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Example Agenda */}
-      <section className="py-24 md:py-40 bg-offwhite border-y border-forest/5">
+      {/*{/* Example Agenda */}
+
+      {/*<section className="py-24 md:py-40 bg-offwhite border-y border-forest/5">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="lg:w-1/2 space-y-12">
@@ -255,7 +256,7 @@ export default function Events() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA Final */}
       <section className="py-32 md:py-48 px-6 text-center">
