@@ -1,10 +1,17 @@
 import { motion } from "motion/react";
 import { Trophy, ShieldCheck, MapPin, Users } from "lucide-react";
 import Logo from "../components/Logo";
+import SEO from "../components/SEO";
 
 export default function About() {
   return (
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
+      <SEO
+        title="Sobre Nosotros | PAR5 Sevilla"
+        description="Conoce PAR 5 Sevilla, centro de golf indoor de alta tecnología en Camas con simuladores Trackman 4 y una experiencia premium."
+        canonical="/sobre-nosotros"
+      />
+
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24">
           <h1 className="section-title mb-6">Sobre PAR 5 Sevilla</h1>

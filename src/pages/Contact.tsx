@@ -11,6 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import { sendContactMessage } from "../services/emailService";
 
 const faqs = [
   {
@@ -37,14 +38,27 @@ export default function Contact() {
     "idle" | "loading" | "success" | "error"
   >("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormStatus("loading");
-    // Simulación de envío
-    setTimeout(() => {
+
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      await sendContactMessage({
+        name: String(formData.get("name") || ""),
+        email: String(formData.get("email") || ""),
+        subject: String(formData.get("subject") || ""),
+        message: String(formData.get("message") || ""),
+      });
+
+      e.currentTarget.reset();
       setFormStatus("success");
       setTimeout(() => setFormStatus("idle"), 5000);
-    }, 1500);
+    } catch (error) {
+      setFormStatus("error");
+      setTimeout(() => setFormStatus("idle"), 5000);
+    }
   };
 
   return (
@@ -148,7 +162,7 @@ export default function Contact() {
 
             <div className="pt-10">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/par5golfsevilla/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-6 group"
@@ -178,6 +192,7 @@ export default function Contact() {
                       Nombre
                     </label>
                     <input
+                      name="name"
                       type="text"
                       required
                       className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
@@ -188,6 +203,7 @@ export default function Contact() {
                       Email
                     </label>
                     <input
+                      name="email"
                       type="email"
                       required
                       className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
@@ -198,7 +214,10 @@ export default function Contact() {
                   <label className="text-[10px] uppercase font-black tracking-widest text-forest/40 ml-4">
                     Asunto del Mensaje
                   </label>
-                  <select className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all appearance-none cursor-pointer">
+                  <select
+                    name="subject"
+                    className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all appearance-none cursor-pointer"
+                  >
                     <option>Información General</option>
                     <option>Empresas & Eventos</option>
                     <option>Academia & Clases</option>
@@ -211,6 +230,7 @@ export default function Contact() {
                     Mensaje
                   </label>
                   <textarea
+                    name="message"
                     rows={6}
                     required
                     className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all resize-none"
@@ -243,6 +263,15 @@ export default function Contact() {
                       className="text-center text-[10px] text-forest font-black uppercase tracking-widest"
                     >
                       ¡Mensaje enviado! Le responderemos en breve.
+                    </motion.p>
+                  )}
+                  {formStatus === "error" && (
+                    <motion.p
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-center text-[10px] text-red-500 font-black uppercase tracking-widest"
+                    >
+                      No se pudo enviar el mensaje. Inténtelo de nuevo.
                     </motion.p>
                   )}
                 </AnimatePresence>

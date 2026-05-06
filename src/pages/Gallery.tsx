@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import SEO from "../components/SEO";
 
 export default function Gallery() {
   const images = [
@@ -38,6 +39,12 @@ export default function Gallery() {
 
   return (
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
+      <SEO
+        title="Galería | PAR5 Sevilla"
+        description="Explora las instalaciones, simuladores Trackman 4 y espacios premium de PAR 5 Sevilla."
+        canonical="/galeria"
+      />
+
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24">
           <h1 className="section-title mb-6">Nuestra Galería</h1>

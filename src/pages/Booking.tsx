@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import Logo from "../components/Logo";
+import SEO from "../components/SEO";
 
 export default function Booking() {
   const golfManagerUrl =
@@ -9,6 +10,12 @@ export default function Booking() {
 
   return (
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
+      <SEO
+        title="Reservas Online | PAR5 Sevilla"
+        description="Reserva tu simulador de golf indoor en PAR 5 Sevilla a través de nuestro portal oficial de GolfManager."
+        canonical="/reserva"
+      />
+
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <motion.div

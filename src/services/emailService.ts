@@ -1,13 +1,27 @@
 import emailjs from "@emailjs/browser";
 
 /**
- * Servicio para gestionar el envío de correos electrónicos (Newsletter)
+ * Servicio para gestionar el envío de correos electrónicos.
  * Utiliza EmailJS para enviar correos desde el cliente.
  */
 
-export const sendNewsletterSubscription = async (email: string) => {
+type ContactMessage = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+const getEmailConfig = (
+  templateEnvKey:
+    | "VITE_EMAILJS_TEMPLATE_ID"
+    | "VITE_EMAILJS_CONTACT_TEMPLATE_ID",
+) => {
   const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "";
-  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "";
+  const TEMPLATE_ID =
+    import.meta.env[templateEnvKey] ||
+    import.meta.env.VITE_EMAILJS_TEMPLATE_ID ||
+    "";
   const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "";
 
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
@@ -20,16 +34,29 @@ export const sendNewsletterSubscription = async (email: string) => {
       `EmailJS no está configurado correctamente. Faltan: ${missing.join(", ")}`,
     );
 
-    // En desarrollo, simulamos éxito para no bloquear al usuario
     if (import.meta.env.DEV) {
-      console.log("Simulando envío de correo a:", email);
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      return { status: 200, text: "OK (Simulado)" };
+      return null;
     }
     throw new Error(
       `Configuración de correo incompleta: Faltan ${missing.join(", ")}`,
     );
   }
+
+  return { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY };
+};
+
+export const sendNewsletterSubscription = async (email: string) => {
+  const config = getEmailConfig(
+    "VITE_EMAILJS_TEMPLATE_ID",
+  );
+
+  if (!config) {
+    console.log("Simulando envío de correo a:", email);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return { status: 200, text: "OK (Simulado)" };
+  }
+
+  const { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY } = config;
 
   try {
     const response = await emailjs.send(
@@ -46,6 +73,47 @@ export const sendNewsletterSubscription = async (email: string) => {
     return response;
   } catch (error) {
     console.error("Error al enviar el correo:", error);
+    throw error;
+  }
+};
+
+export const sendContactMessage = async ({
+  name,
+  email,
+  subject,
+  message,
+}: ContactMessage) => {
+  const config = getEmailConfig(
+    "VITE_EMAILJS_CONTACT_TEMPLATE_ID",
+  );
+
+  if (!config) {
+    console.log("Simulando envío de mensaje de contacto a:", email);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return { status: 200, text: "OK (Simulado)" };
+  }
+
+  const { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY } = config;
+
+  try {
+    const response = await emailjs.send(
+      SERVICE_ID,
+      TEMPLATE_ID,
+      {
+        from_name: name,
+        user_name: name,
+        user_email: email,
+        reply_to: email,
+        subject,
+        message,
+        sent_at: new Date().toLocaleString(),
+        site_name: "PAR 5 Sevilla",
+      },
+      PUBLIC_KEY,
+    );
+    return response;
+  } catch (error) {
+    console.error("Error al enviar el mensaje de contacto:", error);
     throw error;
   }
 };

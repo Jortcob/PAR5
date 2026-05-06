@@ -18,6 +18,9 @@ export default function SEO({
 }: SEOProps) {
   const fullTitle = `${title} | PAR 5 Sevilla`;
   const siteUrl = "https://par5.es";
+  const absoluteOgImage = ogImage.startsWith("http")
+    ? ogImage
+    : `${siteUrl}${ogImage}`;
 
   return (
     <Helmet>
@@ -30,14 +33,14 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType} />
-      <meta property="og:image" content={ogImage} />
+      <meta property="og:image" content={absoluteOgImage} />
       <meta property="og:url" content={`${siteUrl}${canonical || ''}`} />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image" content={absoluteOgImage} />
     </Helmet>
   );
 }

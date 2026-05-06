@@ -1,7 +1,10 @@
+import { type FormEvent, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import Logo from "../components/Logo";
+import SEO from "../components/SEO";
+import { sendNewsletterSubscription } from "../services/emailService";
 
 const articles = [
   {
@@ -42,8 +45,36 @@ const articles = [
 ];
 
 export default function Magazine() {
+  const [newsletterStatus, setNewsletterStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+
+  const handleNewsletterSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const email = String(formData.get("email") || "");
+    if (!email) return;
+
+    setNewsletterStatus("loading");
+    try {
+      await sendNewsletterSubscription(email);
+      e.currentTarget.reset();
+      setNewsletterStatus("success");
+      setTimeout(() => setNewsletterStatus("idle"), 5000);
+    } catch (error) {
+      setNewsletterStatus("error");
+      setTimeout(() => setNewsletterStatus("idle"), 5000);
+    }
+  };
+
   return (
     <div className="pt-24 md:pt-32 pb-40 px-6 bg-offwhite min-h-screen selection:bg-gold/30">
+      <SEO
+        title="Comunidad y Magazine | PAR5 Sevilla"
+        description="Artículos, consejos técnicos y cultura de golf indoor de PAR 5 Sevilla. Tecnología, entrenamiento y comunidad golfista en Camas."
+        canonical="/magazine"
+      />
+
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-32 border-b border-forest/10 pb-20">
           <motion.div
@@ -195,16 +226,26 @@ export default function Magazine() {
                 especiales directamente en tu bandeja de entrada.
               </p>
               <div className="pt-8">
-                <div className="relative">
+                <form
+                  onSubmit={handleNewsletterSubmit}
+                  className="relative"
+                >
                   <input
+                    name="email"
                     type="email"
                     placeholder="Tu email"
+                    required
+                    disabled={newsletterStatus === "loading"}
                     className="w-full bg-white/5 border border-white/10 rounded-full px-8 py-6 text-sm focus:outline-none focus:border-gold transition-all"
                   />
-                  <button className="absolute right-2 top-2 bottom-2 bg-gold text-white px-8 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-forest transition-all">
+                  <button
+                    type="submit"
+                    disabled={newsletterStatus === "loading"}
+                    className="absolute right-2 top-2 bottom-2 bg-gold text-white px-8 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-forest transition-all"
+                  >
                     Unirse
                   </button>
-                </div>
+                </form>
               </div>
             </div>
           </motion.div>

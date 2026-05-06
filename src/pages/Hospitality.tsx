@@ -9,10 +9,17 @@ import {
   MapPin,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import SEO from "../components/SEO";
 
 export default function Hospitality() {
   return (
     <div className="pt-32 pb-40 px-6 bg-offwhite min-h-screen">
+      <SEO
+        title="Huéspedes e Iberflat | PAR5 Sevilla"
+        description="Servicio de hospitalidad para huéspedes de Iberflat Sevilla con acceso preferente a golf indoor en PAR 5 Sevilla."
+        canonical="/huespedes"
+      />
+
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-32">
           <motion.div

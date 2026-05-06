@@ -21,6 +21,7 @@ const TikTokIcon = ({ size = 24 }: { size?: number }) => (
   </svg>
 );
 import Logo from "../components/Logo";
+import SEO from "../components/SEO";
 
 const articlesContent = {
   "trackman-4-tecnologia-pga": {
@@ -131,6 +132,14 @@ export default function Article() {
 
   return (
     <div className="bg-offwhite min-h-screen selection:bg-gold/30">
+      <SEO
+        title={article.title}
+        description={`${article.category} PAR 5 Sevilla: ${article.title}`}
+        canonical={`/magazine/${id}`}
+        ogType="article"
+        ogImage={article.image}
+      />
+
       {/* Barra de progreso de lectura */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1.5 bg-gold z-[100] origin-left"
@@ -344,7 +353,7 @@ export default function Article() {
                       rel="noopener noreferrer"
                       className="w-14 h-14 rounded-full border border-forest/10 flex items-center justify-center text-forest hover:bg-forest hover:text-white transition-all shadow-xl shadow-forest/5"
                     >
-                      <social.Icon size={social.size} />
+                      <social.Icon size={20} />
                     </a>
                   ))}
                 </div>
