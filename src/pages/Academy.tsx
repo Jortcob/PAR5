@@ -315,7 +315,7 @@ export default function Academy() {
                 />
                 <div className="absolute top-8 left-8 md:top-10 md:left-10">
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-gold rounded-full animate-pulse shadow-[0_0_10px_#d4af37]" />
+                    <div className="w-2 h-2 bg-gold rounded-full animate-pulse shadow-[0_0_10px_#00C389]" />
                     <span className="text-[8px] text-gold font-black uppercase tracking-[0.2em] md:tracking-[0.4em] leading-none">
                       Biomechanical Scan
                     </span>
@@ -438,7 +438,7 @@ export default function Academy() {
             {/* Private Sessions - Vertical Card Link */}
             <Link
               to="/tarifas"
-              className="col-span-12 md:col-span-4 group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-gold p-8 md:p-10 xl:p-12 flex flex-col justify-between text-forest hover:bg-[#c5a02d] transition-all duration-500 shadow-xl hover:shadow-2xl"
+              className="col-span-12 md:col-span-4 group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-gold p-8 md:p-10 xl:p-12 flex flex-col justify-between text-forest hover:bg-gold-hover transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
               <div className="relative mb-12">
                 <div className="w-12 h-12 rounded-2xl bg-forest/10 flex items-center justify-center mb-10 group-hover:bg-forest/20 transition-colors mx-auto md:mx-0">

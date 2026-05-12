@@ -209,7 +209,7 @@ export default function Rates() {
               {bonos.map((item) => (
                 <div
                   key={item.name}
-                  className="bg-gold p-8 rounded-[2.5rem] flex items-center justify-between text-forest hover:bg-[#c5a02d] transition-all shadow-lg"
+                  className="bg-gold p-8 rounded-[2.5rem] flex items-center justify-between text-forest hover:bg-gold-hover transition-all shadow-lg"
                 >
                   <div>
                     <h4 className="text-xl font-serif mb-1">{item.name}</h4>

@@ -2,11 +2,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #1e3523;
+  --color-forest: #101820;
   --color-offwhite: #fdfcfb;
-  --color-gold: #d4af37;
-  --color-gold-hover: #b8962e;
-  --color-mate: #121212;
+  --color-gold: #00c389;
+  --color-gold-hover: #00a876;
+  --color-mate: #101820;
 
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-serif:
@@ -37,7 +37,7 @@
   background: linear-gradient(
     135deg,
     var(--color-gold) 0%,
-    #f3d06c 50%,
+    #59e3b8 50%,
     var(--color-gold) 100%
   );
   background-size: 200% 200%;

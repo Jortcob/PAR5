@@ -10,8 +10,8 @@ export default function Logo({
   variant = "light",
 }: LogoProps) {
   // Colores basados en la variante
-  const textColor = variant === "dark" ? "#1E3523" : "#FFFFFF";
-  const fiveColor = "#F1C400"; // El dorado/amarillo corporativo
+  const textColor = variant === "dark" ? "#101820" : "#FFFFFF";
+  const fiveColor = "#00C389";
 
   return (
     <svg
