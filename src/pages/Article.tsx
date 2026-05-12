@@ -7,19 +7,9 @@ import {
   Share2,
   Instagram,
   Linkedin,
+  Facebook,
 } from "lucide-react";
 
-const TikTokIcon = ({ size = 24 }: { size?: number }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.03 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 2.89 3.46 2.84 1.5-.06 2.93-1.13 3.29-2.58.11-.27.14-.56.15-.85.03-4.05 0-8.09.02-12.14z" />
-  </svg>
-);
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 
@@ -39,8 +29,8 @@ const articlesContent = {
       
       <blockquote>"La precisión no es una opción, es la base de la mejora constante en el golf moderno."</blockquote>
       
-      <h2>Datos que transforman tu hándicap</h2>
-      <p>En PAR 5 Sevilla, ponemos a tu disposición esta tecnología para que puedas analizar métricas clave como:</p>
+      <h2>Datos que transforman su hándicap</h2>
+      <p>En PAR 5 Sevilla, ponemos a su disposición esta tecnología para que pueda analizar métricas clave como:</p>
       <ul>
         <li><strong>Club Path:</strong> La dirección en la que se mueve el palo en el impacto.</li>
         <li><strong>Face Angle:</strong> El ángulo de la cara del palo respecto a la línea de objetivo.</li>
@@ -48,7 +38,7 @@ const articlesContent = {
         <li><strong>Spin Rate:</strong> Crucial para controlar la distancia y el vuelo.</li>
       </ul>
       
-      <p>Ven a PAR 5 y experimenta por qué somos el referente nacional en tecnología de golf indoor. Tu swing te lo agradecerá.</p>
+      <p>Venga a PAR 5 y experimente una forma más precisa, cómoda y medible de entrenar golf indoor. Su swing se lo agradecerá.</p>
     `,
   },
   "beneficios-golf-indoor": {
@@ -77,29 +67,29 @@ const articlesContent = {
       <p>Nuestro bar premium y la atmósfera exclusiva convierten cada sesión en una experiencia social única, lejos de las etiquetas rígidas de algunos clubes tradicionales.</p>
       
       <h2>5. Acceso a campos legendarios</h2>
-      <p>¿Quieres jugar en St Andrews o Pebble Beach sin salir de Sevilla? Trackman 4 te permite viajar por el mundo desde nuestras instalaciones en Camas.</p>
+      <p>¿Quiere jugar en St Andrews o Pebble Beach sin salir de Sevilla? Trackman 4 le permite viajar por el mundo desde nuestras instalaciones en Camas.</p>
     `,
   },
   "mejorar-swing-en-casa": {
     title:
-      "Cómo mejorar tu swing este invierno: Guía definitiva para golfistas en Sevilla",
+      "Cómo mejorar su swing este invierno: Guía definitiva para golfistas en Sevilla",
     image:
       "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
     date: "15 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Consejos",
     content: `
-      <p>Mantener el ritmo de juego durante los meses de invierno es el mayor desafío para cualquier golfista. En Sevilla, aunque el invierno es suave, la falta de luz y la humedad pueden afectar tu práctica. Aquí tienes nuestra guía para no perder el toque.</p>
+      <p>Mantener el ritmo de juego durante los meses de invierno es el mayor desafío para cualquier golfista. En Sevilla, aunque el invierno es suave, la falta de luz y la humedad pueden afectar su práctica. Aquí tiene nuestra guía para no perder el toque.</p>
       
       <h2>El enfoque en la técnica, no en la distancia</h2>
-      <p>El invierno es la temporada ideal para trabajar en los fundamentos. En PAR 5, recomendamos centrarse en el <em>tempo</em> y el equilibrio. Con el feedback de Trackman, puedes ver si tu secuencia de swing se mantiene estable incluso cuando no estás en el campo.</p>
+      <p>El invierno es la temporada ideal para trabajar en los fundamentos. En PAR 5, recomendamos centrarse en el <em>tempo</em> y el equilibrio. Con el feedback de Trackman, puede ver si su secuencia de swing se mantiene estable incluso cuando no está en el campo.</p>
       
       <blockquote>"El invierno es la pretemporada donde se ganan los torneos de primavera."</blockquote>
 
       <h2>Ejercicios recomendados</h2>
-      <p>Practica el "half-swing" para asegurar un contacto sólido. Los datos de impacto te dirán si estás golpeando el centro de la cara de forma consistente.</p>
+      <p>Practique el "half-swing" para asegurar un contacto sólido. Los datos de impacto le dirán si está golpeando el centro de la cara de forma consistente.</p>
       
-      <p>Recuerda que en PAR 5 Sevilla estamos abiertos todos los días para ayudarte a que tu hándicap no suba con las temperaturas bajas. ¡Te esperamos!</p>
+      <p>Recuerde que en PAR 5 Sevilla estamos abiertos todos los días para ayudarle a que su hándicap no suba con las temperaturas bajas. Le esperamos.</p>
     `,
   },
 };
@@ -147,7 +137,7 @@ export default function Article() {
       />
 
       {/* Sección Hero */}
-      <section className="relative h-[90vh] min-h-[700px] flex items-center overflow-hidden">
+      <section className="relative min-h-[640px] xl:h-[90vh] xl:min-h-[700px] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <motion.div
             initial={{ scale: 1.15 }}
@@ -168,7 +158,7 @@ export default function Article() {
 
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10 h-full flex flex-col justify-center">
           {/* Meta superior izquierda (Escritorio) */}
-          <div className="hidden lg:flex absolute left-6 top-32 flex-col gap-10 items-start">
+          <div className="hidden xl:flex absolute left-6 top-32 flex-col gap-10 items-start">
             <Link
               to="/magazine"
               className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black hover:text-gold transition-all group"
@@ -224,7 +214,7 @@ export default function Article() {
             </h1>
 
             <div className="flex justify-center">
-              <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-10 px-12 py-8 bg-white/5 backdrop-blur-xl rounded-full border border-white/10 shadow-2xl w-full max-w-2xl">
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8 xl:gap-10 px-8 xl:px-12 py-6 xl:py-8 bg-white/5 backdrop-blur-xl rounded-[2rem] md:rounded-full border border-white/10 shadow-2xl w-full max-w-2xl">
                 {/* Autor */}
                 <div className="flex items-center justify-center md:justify-end gap-5">
                   <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/10 shrink-0">
@@ -259,8 +249,8 @@ export default function Article() {
                         url: "https://linkedin.com/company/par5sevilla",
                       },
                       {
-                        Icon: TikTokIcon,
-                        url: "https://www.tiktok.com/@par5golfsevilla",
+                        Icon: Facebook,
+                        url: "https://www.facebook.com/par5golfsevilla",
                       },
                     ].map((social, i) => (
                       <a
@@ -282,7 +272,7 @@ export default function Article() {
       </section>
 
       {/* Sección de contenido */}
-      <section className="py-40 px-6 relative">
+      <section className="py-24 md:py-32 xl:py-40 px-6 relative">
         {/* Elementos decorativos de fondo */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden opacity-50">
           <div className="absolute top-[20%] -left-20 text-[20vw] font-serif text-forest/5 leading-none select-none -rotate-12 flex items-center gap-4">
@@ -305,7 +295,7 @@ export default function Article() {
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 
-            <div className="mt-32 pt-20 border-t border-forest/10 flex flex-col md:flex-row items-center justify-between gap-16">
+            <div className="mt-20 xl:mt-32 pt-12 xl:pt-20 border-t border-forest/10 flex flex-col md:flex-row items-center justify-between gap-12 xl:gap-16">
               <div className="space-y-6">
                 <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">
                   Temas relacionados
@@ -329,7 +319,7 @@ export default function Article() {
               </div>
               <div className="flex flex-col items-center md:items-end gap-6">
                 <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">
-                  ¿Te ha gustado?
+                  ¿Le ha gustado?
                 </p>
                 <div className="flex gap-4">
                   {[
@@ -342,8 +332,8 @@ export default function Article() {
                       url: "https://linkedin.com/company/par5sevilla",
                     },
                     {
-                      Icon: TikTokIcon,
-                      url: "https://www.tiktok.com/@par5golfsevilla",
+                      Icon: Facebook,
+                      url: "https://www.facebook.com/par5golfsevilla",
                     },
                   ].map((social, i) => (
                     <a
@@ -366,30 +356,30 @@ export default function Article() {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-40 p-12 md:p-32 bg-forest rounded-[5rem] text-white text-center space-y-12 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(5,59,46,0.3)]"
+            className="mt-24 xl:mt-40 p-10 md:p-16 xl:p-32 bg-forest rounded-[3rem] xl:rounded-[5rem] text-white text-center space-y-10 xl:space-y-12 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(5,59,46,0.3)]"
           >
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[150px]"></div>
             <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-white/5 rounded-full blur-[100px]"></div>
 
             <div className="relative z-10 space-y-10">
               <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
-                Únete a la élite
+                Únase a la élite
               </span>
-              <h3 className="text-5xl md:text-8xl font-serif leading-[0.9] tracking-tighter">
-                Tu mejor <br /> <span className="text-gold italic">swing</span>{" "}
+              <h3 className="text-5xl md:text-7xl xl:text-8xl font-serif leading-[0.9] tracking-tighter">
+                Su mejor <br /> <span className="text-gold italic">swing</span>{" "}
                 <br /> empieza aquí.
               </h3>
               <p className="text-white/40 max-w-2xl mx-auto text-xl font-light leading-relaxed">
-                No dejes que tu juego se detenga. Reserva hoy mismo tu sesión
-                con Trackman 4 y experimenta el futuro del golf en el corazón de
-                Sevilla.
+                No deje que su juego se detenga. Reserve hoy mismo su sesión
+                con Trackman 4 y experimente una nueva forma de entrenar golf
+                indoor en Sevilla.
               </p>
               <div className="pt-10">
                 <Link
                   to="/reserva"
                   className="inline-block bg-gold text-white px-20 py-8 rounded-full text-xs font-black uppercase tracking-[0.4em] hover:bg-white hover:text-forest transition-all duration-500 shadow-2xl shadow-gold/20 active:scale-95"
                 >
-                  Reservar mi sesión
+                  Reservar sesión
                 </Link>
               </div>
             </div>

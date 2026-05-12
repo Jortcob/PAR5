@@ -8,7 +8,7 @@ export default function About() {
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Sobre Nosotros | PAR5 Sevilla"
-        description="Conoce PAR 5 Sevilla, centro de golf indoor de alta tecnología en Camas con simuladores Trackman 4 y una experiencia premium."
+        description="Conozca PAR 5 Sevilla, centro de golf indoor de alta tecnología en Camas con simuladores Trackman 4 y una experiencia premium."
         canonical="/sobre-nosotros"
       />
 
@@ -18,11 +18,11 @@ export default function About() {
           <div className="w-12 h-1 bg-gold mx-auto mb-8 rounded-full"></div>
           <p className="text-mate/60 max-w-2xl mx-auto font-sans uppercase tracking-widest text-[10px] font-bold">
             Nuestra misión es democratizar el golf de alta tecnología,
-            ofreciendo una experiencia premium en el corazón de la ciudad.
+            ofreciendo una experiencia premium en el área de Sevilla.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-40">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center mb-24 xl:mb-40">
           <div className="space-y-10">
             <h2 className="text-5xl font-serif text-forest leading-tight">
               Nuestra <br />
@@ -65,7 +65,7 @@ export default function About() {
           </div>
           <div className="relative">
             <div className="absolute -inset-4 border border-gold/10 rounded-[4rem] -z-10"></div>
-            <div className="aspect-4/5 overflow-hidden rounded-[3.5rem] shadow-2xl">
+            <div className="aspect-4/5 overflow-hidden rounded-[2.5rem] xl:rounded-[3.5rem] shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop"
                 alt="Excelencia en Golf Indoor"
@@ -76,12 +76,12 @@ export default function About() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-40">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24 xl:mb-40">
           {[
             {
               title: "Excelencia",
               icon: Trophy,
-              desc: "Buscamos la perfección en cada detalle de tu experiencia.",
+              desc: "Buscamos la perfección en cada detalle de su experiencia.",
             },
             {
               title: "Tecnología",
@@ -105,7 +105,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.1 }}
               viewport={{ once: true }}
-              className="group text-center space-y-8 p-12 bg-white rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-500"
+              className="group text-center space-y-6 xl:space-y-8 p-8 xl:p-12 bg-white rounded-[2.5rem] xl:rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-500"
             >
               <div className="w-20 h-20 bg-forest/5 flex items-center justify-center mx-auto text-forest rounded-4xl group-hover:bg-forest group-hover:text-white transition-all duration-500">
                 <item.icon size={32} />
@@ -121,22 +121,22 @@ export default function About() {
         </div>
 
         {/* Sección de Autoridad SEO */}
-        <div className="bg-forest p-16 md:p-32 rounded-[5rem] text-white relative overflow-hidden">
+        <div className="bg-forest p-10 md:p-16 xl:p-32 rounded-[3rem] xl:rounded-[5rem] text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-150 h-150 bg-gold/10 rounded-full blur-[150px] z-0"></div>
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-12">
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
-              Referente Nacional
+              Visión de Futuro
             </span>
-            <h2 className="text-4xl md:text-7xl font-serif leading-tight">
-              Liderando el <span className="text-gold italic">Golf Indoor</span>{" "}
-              en España
+            <h2 className="text-4xl md:text-6xl xl:text-7xl font-serif leading-tight">
+              Impulsando el <span className="text-gold italic">Golf Indoor</span>{" "}
+              en Sevilla
             </h2>
             <p className="text-white/50 text-xl leading-relaxed font-light">
-              PAR 5 Sevilla no es solo un centro de práctica; es el epicentro de
-              la tecnología aplicada al golf en el sur de España. Nuestra
-              apuesta por Trackman 4 y un servicio de hospitalidad de cinco
-              estrellas nos posiciona como el destino preferido para golfistas
-              de todo el país que buscan mejorar su juego en un entorno de lujo.
+              PAR 5 Sevilla nace con la ambición de convertirse en un espacio de
+              referencia para el golf indoor en el área de Sevilla. Nuestra
+              apuesta por Trackman 4, la formación técnica y una hospitalidad
+              cuidada crea un entorno pensado para quienes buscan mejorar su
+              juego con datos, comodidad y atención personalizada.
             </p>
             <div className="pt-12 flex flex-wrap justify-center gap-16">
               <div className="text-center space-y-4">

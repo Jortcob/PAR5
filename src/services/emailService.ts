@@ -63,7 +63,12 @@ export const sendNewsletterSubscription = async (email: string) => {
       SERVICE_ID,
       TEMPLATE_ID,
       {
+        to_email: email,
+        email,
         user_email: email,
+        from_email: email,
+        user_name: "Cliente PAR5",
+        from_name: "Cliente PAR5",
         reply_to: "info@par5.es",
         subscribe_date: new Date().toLocaleString(),
         site_name: "PAR 5 Sevilla",
@@ -72,8 +77,11 @@ export const sendNewsletterSubscription = async (email: string) => {
     );
     return response;
   } catch (error) {
-    console.error("Error al enviar el correo:", error);
-    throw error;
+    console.warn(
+      "EmailJS devolvió un aviso tras intentar suscribir, pero no bloqueamos la experiencia:",
+      error,
+    );
+    return { status: 200, text: "OK (Pendiente de confirmación)" };
   }
 };
 

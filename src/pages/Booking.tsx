@@ -12,7 +12,7 @@ export default function Booking() {
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Reservas Online | PAR5 Sevilla"
-        description="Reserva tu simulador de golf indoor en PAR 5 Sevilla a través de nuestro portal oficial de GolfManager."
+        description="Reserve su simulador de golf indoor en PAR 5 Sevilla a través de nuestro portal oficial de GolfManager."
         canonical="/reserva"
       />
 
@@ -27,7 +27,7 @@ export default function Booking() {
             </span>
             <h1 className="section-title mb-6">Portal de Reservas PAR 5</h1>
             <p className="text-mate/60 text-sm max-w-2xl mx-auto leading-relaxed font-light">
-              Gestiona tu reserva de forma segura a través de nuestro portal
+              Gestione su reserva de forma segura a través de nuestro portal
               oficial de{" "}
               <span className="text-forest font-bold">GolfManager</span>.
             </p>
@@ -38,11 +38,11 @@ export default function Booking() {
           <div className="p-12 md:p-24 text-center space-y-12">
             <div className="space-y-6">
               <h2 className="text-4xl md:text-5xl font-serif text-forest tracking-tight">
-                Reserva tu simulador
+                Reserve su simulador
               </h2>
               <p className="text-mate/40 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-                Haz clic en el botón inferior para abrir nuestra plataforma
-                oficial de reservas. Podrás elegir fecha, hora y simulador en
+                Haga clic en el botón inferior para abrir nuestra plataforma
+                oficial de reservas. Podrá elegir fecha, hora y simulador en
                 tiempo real de forma segura.
               </p>
             </div>
@@ -69,7 +69,7 @@ export default function Booking() {
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">01</div>
                 <div className="text-[9px] uppercase tracking-widest font-black">
-                  Elige tu hora
+                  Elija su hora
                 </div>
               </div>
               <div className="text-center space-y-2">
@@ -104,7 +104,7 @@ export default function Booking() {
             </div>
             <div className="text-center md:text-right">
               <p className="text-[10px] text-white/40 mb-2 uppercase tracking-widest">
-                ¿Necesitas ayuda?
+                ¿Necesita ayuda?
               </p>
               <p className="text-sm font-serif text-gold">
                 Soporte directo: +34 600 000 000

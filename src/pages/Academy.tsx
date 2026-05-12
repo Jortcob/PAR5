@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "motion/react";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router-dom";
 import {
   Target,
@@ -11,7 +11,9 @@ import {
   Dumbbell,
   BarChart3,
   GraduationCap,
+  X,
 } from "lucide-react";
+import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 
 const programs = [
@@ -19,7 +21,7 @@ const programs = [
     icon: <Users className="w-6 h-6" />,
     title: "PAR5 START",
     description:
-      "Diseñado para principiantes que quieren una base sólida desde el primer día. Olvida los vicios, aprende con datos.",
+      "Diseñado para principiantes que buscan una base sólida desde el primer día. Evite los vicios y aprenda con datos.",
     features: [
       "Clases en grupo reducidos",
       "Metodología propia PAR5",
@@ -30,7 +32,7 @@ const programs = [
     icon: <Target className="w-6 h-6" />,
     title: "PAR5 IMPROVE",
     description:
-      "Para jugadores que buscan bajar de handicap. Analizamos tu swing frame a frame para encontrar la máxima eficiencia.",
+      "Para jugadores que buscan bajar de handicap. Analizamos su swing frame a frame para encontrar la máxima eficiencia.",
     features: [
       "Análisis biomecánico",
       "Plan de entrenamiento personalizado",
@@ -52,7 +54,7 @@ const programs = [
     icon: <Zap className="w-6 h-6" />,
     title: "CLASES PARTICULARES",
     description:
-      "Entrenamiento 1 a 1 totalmente personalizado para enfocarnos en tus objetivos específicos y eliminar debilidades.",
+      "Entrenamiento 1 a 1 totalmente personalizado para enfocarnos en sus objetivos específicos y eliminar debilidades.",
     features: [
       "Video análisis HD 4K",
       "Acceso a datos de swing",
@@ -65,27 +67,70 @@ const technologies = [
   {
     title: "Trackman 4",
     description:
-      "El estándar de oro en el PGA Tour. Medimos cada parámetro de tu golpe con precisión milimétrica para resultados garantizados.",
+      "El estándar de oro en el PGA Tour. Medimos cada parámetro de su golpe con precisión milimétrica para resultados garantizados.",
     img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
   },
   {
     title: "Análisis 4K High Speed",
     description:
-      "Cámaras de alta velocidad que capturan cada micro-movimiento de tu swing para una corrección visual inmediata y efectiva.",
+      "Cámaras de alta velocidad que capturan cada micro-movimiento de su swing para una corrección visual inmediata y efectiva.",
     img: "https://images.unsplash.com/photo-1622322062635-4340d046903f?auto=format&fit=crop&q=80",
   },
 ];
 
+const academyInsightCards = [
+  {
+    label: "Biomechanical Scan",
+    title: "Análisis biomecánico del swing",
+    image:
+      "https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80",
+    imageFit: "cover",
+    paragraphs: [
+      "Estudiamos la postura, la rotación, el plano del palo y la secuencia corporal para detectar qué está limitando la regularidad de su golpe.",
+      "El objetivo no es cambiar su swing por completo, sino identificar los ajustes con mayor impacto y convertirlos en sensaciones simples de repetir.",
+    ],
+  },
+  {
+    label: "TrackMan 4 Data",
+    title: "Precisión en cada golpe",
+    image:
+      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
+    imageFit: "cover",
+    paragraphs: [
+      "Trackman 4 mide datos de bola y palo en tiempo real: velocidad, ángulo de lanzamiento, spin, trayectoria, dispersión y eficiencia del impacto.",
+      "Esta lectura permite comparar lo que el jugador siente con lo que realmente ocurre en el impacto, reduciendo la incertidumbre y acelerando la toma de decisiones técnicas.",
+    ],
+  },
+  {
+    label: "Trackman Verified",
+    title: "Tecnología de Tour",
+    image: "/Trackman4iO-1200x820.png",
+    imageFit: "contain",
+    paragraphs: [
+      "Aplicamos herramientas y criterios de entrenamiento utilizados en entornos de alto rendimiento para diseñar sesiones más precisas, visuales y orientadas a resultados.",
+      "Con esta información, cada clase se apoya en evidencias objetivas. Usted ve qué ocurre, por qué ocurre y qué método de entrenamiento debe seguir para progresar.",
+    ],
+  },
+];
+
+const whatsappCommunityUrl =
+  import.meta.env.VITE_WHATSAPP_COMMUNITY_URL ||
+  "https://wa.me/34600000000?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+
 export default function Academy() {
+  const [selectedInsight, setSelectedInsight] = useState<
+    (typeof academyInsightCards)[number] | null
+  >(null);
+
   return (
     <div className="bg-offwhite min-h-screen">
       <SEO
-        title="Academia PAR5 Sevilla | Tu Camino al Siguiente Nivel"
+        title="Academia PAR5 Sevilla | Su Camino al Siguiente Nivel"
         description="Método de enseñanza basado en datos, instructores certificados y programas para todas las edades. PAR5 START, IMPROVE y Alto Rendimiento."
         canonical="/academia"
       />
       {/* Hero Section - Elite Professional Focus */}
-      <section className="relative min-h-screen flex items-center bg-forest pt-32 pb-20 md:py-20">
+      <section className="relative min-h-[760px] xl:min-h-screen flex items-center bg-forest pt-32 pb-20 md:py-20">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1540304453412-25492f392261?auto=format&fit=crop&q=80"
@@ -109,13 +154,16 @@ export default function Academy() {
               <div className="flex items-center gap-4 mb-8">
                 <div className="h-px w-12 bg-gold" />
                 <span className="text-gold font-bold uppercase tracking-[0.3em] md:tracking-[0.6em] text-[10px]">
-                  Tu camino al siguiente nivel
+                  Su camino al siguiente nivel
                 </span>
               </div>
-              <h1 className="text-5xl md:text-9xl font-serif text-white mb-10 leading-[0.95] tracking-tighter">
+              <h1 className="text-5xl md:text-8xl xl:text-9xl font-serif text-white mb-10 leading-[0.95] tracking-tighter">
                 Academia <br />
-                <span className="text-gold font-light italic text-4xl md:text-8xl">
-                  PAR5 Sevilla
+                <span className="mt-4 flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-5">
+                  <Logo className="h-12 md:h-20 xl:h-24 w-auto" variant="light" />
+                  <span className="text-gold font-light italic text-4xl md:text-7xl xl:text-8xl">
+                    Sevilla
+                  </span>
                 </span>
               </h1>
               <p className="text-lg md:text-2xl text-white/80 font-light leading-relaxed mb-12 max-w-2xl border-l border-gold/30 pl-6 md:pl-8">
@@ -128,9 +176,15 @@ export default function Academy() {
                   to="/contacto"
                   className="kinetic-gradient text-white !px-12 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20"
                 >
-                  Mejorar mi Swing
+                  Mejorar su Swing
                 </Link>
-                <div className="flex items-center gap-4 w-full md:w-auto">
+                <a
+                  href={whatsappCommunityUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Unirse a la comunidad de WhatsApp de PAR5"
+                  className="flex items-center gap-4 w-full md:w-auto group/community"
+                >
                   <div className="flex -space-x-4 shrink-0">
                     {[1, 2, 3, 4].map((i) => (
                       <img
@@ -145,10 +199,10 @@ export default function Academy() {
                       +100
                     </div>
                   </div>
-                  <span className="text-[10px] uppercase tracking-widest text-white/50 font-bold leading-tight max-w-[150px] md:max-w-none">
+                  <span className="text-[10px] uppercase tracking-widest text-white/50 group-hover/community:text-gold font-bold leading-tight max-w-[150px] md:max-w-none transition-colors">
                     Jugadores han transformado su juego
                   </span>
-                </div>
+                </a>
               </div>
             </motion.div>
           </div>
@@ -156,7 +210,7 @@ export default function Academy() {
       </section>
 
       {/* Methodology Section - Structured & Professional */}
-      <section className="py-24 md:py-40 container mx-auto px-6">
+      <section className="py-24 md:py-32 xl:py-40 container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-20">
           <div className="lg:col-span-5">
             <span className="text-gold font-bold uppercase tracking-[0.4em] text-[10px] mb-6 block text-center lg:text-left">
@@ -183,11 +237,30 @@ export default function Academy() {
                     Feedback TrackMan
                   </h4>
                 </div>
-                <p className="text-mate/50 pl-16 border-l border-forest/5 group-hover:border-gold transition-colors py-4 text-sm">
-                  Entender mucho más rápido y de manera más sencilla lo que
-                  necesitamos para vuestro golf gracias a los datos en tiempo
-                  real.
-                </p>
+                <div className="pl-16 border-l border-forest/5 group-hover:border-gold transition-colors py-4 space-y-5">
+                  <p className="text-mate/55 text-sm leading-relaxed">
+                    TrackMan nos permite convertir cada golpe en información
+                    útil: trayectoria, velocidad, ángulo de ataque, spin,
+                    dispersión y eficiencia del impacto. Con esos datos
+                    identificamos qué está ocurriendo en su swing y qué ajuste
+                    tendrá mayor efecto en su juego.
+                  </p>
+                  <ul className="space-y-3">
+                    {[
+                      "Diagnóstico objetivo desde la primera sesión.",
+                      "Correcciones claras, medibles y fáciles de repetir.",
+                      "Seguimiento de evolución para confirmar cada mejora.",
+                    ].map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-[10px] uppercase tracking-widest font-bold text-mate/45 leading-relaxed"
+                      >
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-gold shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
               <div className="group">
                 <div className="flex items-center gap-6 mb-4">
@@ -198,18 +271,42 @@ export default function Academy() {
                     Formación Continuada
                   </h4>
                 </div>
-                <p className="text-mate/50 pl-16 border-l border-forest/5 group-hover:border-gold transition-colors py-4 text-sm">
-                  Un grupo de profesionales cualificados y en constante
-                  actualización técnica para ofrecerte lo último en pedagogía
-                  deportiva.
-                </p>
+                <div className="pl-16 border-l border-forest/5 group-hover:border-gold transition-colors py-4 space-y-5">
+                  <p className="text-mate/55 text-sm leading-relaxed">
+                    Nuestro equipo trabaja con una metodología viva: revisión
+                    técnica, criterios comunes de enseñanza y actualización
+                    constante en tecnología, biomecánica y pedagogía deportiva.
+                    Así cada alumno recibe una explicación coherente, práctica y
+                    adaptada a su nivel.
+                  </p>
+                  <ul className="space-y-3">
+                    {[
+                      "Plan de trabajo personalizado según objetivos.",
+                      "Ejercicios progresivos para consolidar sensaciones.",
+                      "Comunicación sencilla entre dato técnico y práctica real.",
+                    ].map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-[10px] uppercase tracking-widest font-bold text-mate/45 leading-relaxed"
+                      >
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-gold shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 h-auto lg:h-150">
-              <div className="bg-forest rounded-[2rem] md:rounded-[3rem] overflow-hidden group shadow-2xl relative min-h-[300px] md:min-h-0">
+              <button
+                type="button"
+                onClick={() => setSelectedInsight(academyInsightCards[0])}
+                className="bg-forest rounded-[2rem] md:rounded-[3rem] overflow-hidden group shadow-2xl relative min-h-[300px] md:min-h-0 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold"
+                aria-label="Ver información sobre análisis biomecánico"
+              >
                 <img
                   src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80"
                   className="w-full h-full object-cover grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-1000 scale-110 group-hover:scale-100"
@@ -225,9 +322,14 @@ export default function Academy() {
                   </div>
                 </div>
                 <div className="absolute inset-0 border border-white/5 rounded-[2rem] md:rounded-[3rem] pointer-events-none" />
-              </div>
+              </button>
               <div className="flex flex-col gap-6">
-                <div className="h-[250px] sm:h-2/3 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl relative">
+                <button
+                  type="button"
+                  onClick={() => setSelectedInsight(academyInsightCards[1])}
+                  className="h-[250px] sm:h-2/3 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl relative cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold"
+                  aria-label="Ver información sobre tecnología Trackman"
+                >
                   <img
                     src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80"
                     className="w-full h-full object-cover"
@@ -235,8 +337,13 @@ export default function Academy() {
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gold/20 mix-blend-multiply" />
-                </div>
-                <div className="h-auto sm:h-1/3 bg-gold rounded-[2rem] md:rounded-[3rem] p-8 md:p-10 flex flex-col justify-end text-forest group hover:bg-forest hover:text-gold transition-all duration-500 min-h-[150px]">
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedInsight(academyInsightCards[2])}
+                  className="h-auto sm:h-1/3 bg-gold rounded-[2rem] md:rounded-[3rem] p-8 md:p-10 flex flex-col justify-end text-forest group hover:bg-forest hover:text-gold transition-all duration-500 min-h-[150px] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-forest"
+                  aria-label="Ver información sobre tecnología de Tour"
+                >
                   <span className="text-[9px] md:text-[10px] uppercase font-bold tracking-[0.3em]">
                     Trackman Verified
                   </span>
@@ -244,7 +351,7 @@ export default function Academy() {
                     Tecnología <br />
                     de Tour
                   </h4>
-                </div>
+                </button>
               </div>
             </div>
           </div>
@@ -252,29 +359,34 @@ export default function Academy() {
       </section>
 
       {/* Programs - Elevated Bento Grid */}
-      <section className="py-24 md:py-40 bg-forest relative overflow-hidden text-center md:text-left">
+      <section className="py-24 md:py-32 xl:py-40 bg-forest relative overflow-hidden text-center md:text-left">
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex flex-col lg:flex-row justify-between items-center lg:items-end mb-20 md:mb-24 gap-8">
             <div className="max-w-2xl">
               <span className="text-gold font-bold uppercase tracking-[0.4em] text-[10px] mb-6 block">
                 Experiencia Exclusiva
               </span>
-              <h2 className="text-4xl md:text-7xl font-serif text-white tracking-tighter">
+              <h2 className="text-4xl md:text-6xl xl:text-7xl font-serif text-white tracking-tighter">
                 Programas de <br />
                 <span className="text-gold italic font-light">Alto Valor</span>
               </h2>
             </div>
-            <p className="text-white/40 max-w-sm mb-4 border-l border-white/10 pl-8 text-sm italic hidden md:block">
-              "La diferencia entre un jugador amateur y uno de élite reside en
-              la consistencia de su sistema de entrenamiento."
-            </p>
+            <div className="hidden md:block max-w-sm mb-4 border-l border-white/10 pl-8">
+              <p className="text-white/40 text-sm italic">
+                "La diferencia entre un jugador amateur y uno de élite reside en
+                la consistencia de su sistema de entrenamiento."
+              </p>
+              <p className="mt-4 text-[9px] uppercase tracking-[0.3em] font-black text-gold">
+                Directores de PAR5
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto">
             {/* Group Classes - Large Card Link */}
             <Link
               to="/tarifas"
-              className="col-span-12 md:col-span-8 group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-16 flex flex-col justify-between hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl"
+              className="col-span-12 md:col-span-8 group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 xl:p-16 flex flex-col justify-between hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
               <img
                 src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80"
@@ -290,7 +402,7 @@ export default function Academy() {
                     Entrenamiento Grupal
                   </span>
                 </div>
-                <h3 className="text-4xl md:text-5xl font-serif text-white mb-6 leading-tight">
+                <h3 className="text-4xl xl:text-5xl font-serif text-white mb-6 leading-tight">
                   Clases en <br />
                   Grupo
                 </h3>
@@ -326,7 +438,7 @@ export default function Academy() {
             {/* Private Sessions - Vertical Card Link */}
             <Link
               to="/tarifas"
-              className="col-span-12 md:col-span-4 group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-gold p-8 md:p-12 flex flex-col justify-between text-forest hover:bg-[#c5a02d] transition-all duration-500 shadow-xl hover:shadow-2xl"
+              className="col-span-12 md:col-span-4 group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-gold p-8 md:p-10 xl:p-12 flex flex-col justify-between text-forest hover:bg-[#c5a02d] transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
               <div className="relative mb-12">
                 <div className="w-12 h-12 rounded-2xl bg-forest/10 flex items-center justify-center mb-10 group-hover:bg-forest/20 transition-colors mx-auto md:mx-0">
@@ -361,7 +473,7 @@ export default function Academy() {
             <div className="col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 pb-20 md:pb-0">
               <Link
                 to="/tarifas"
-                className="group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left flex flex-col justify-between min-h-[300px]"
+                className="group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-10 xl:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left flex flex-col justify-between min-h-[260px] xl:min-h-[300px]"
               >
                 <div>
                   <Target className="w-8 h-8 text-gold mb-8" />
@@ -369,7 +481,7 @@ export default function Academy() {
                     Iniciación Executive
                   </h4>
                   <p className="text-white/40 text-sm italic mb-8">
-                    Optimizado para agendas apretadas. Aprende los fundamentos
+                    Optimizado para agendas apretadas. Aprenda los fundamentos
                     en tiempo récord.
                   </p>
                 </div>
@@ -382,7 +494,7 @@ export default function Academy() {
               </Link>
               <Link
                 to="/tarifas"
-                className="group relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left flex flex-col justify-between min-h-[300px]"
+                className="group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-10 xl:p-12 hover:bg-white/10 transition-all shadow-lg hover:shadow-xl text-left flex flex-col justify-between min-h-[260px] xl:min-h-[300px]"
               >
                 <div>
                   <Award className="w-8 h-8 text-gold mb-8" />
@@ -407,11 +519,11 @@ export default function Academy() {
       </section>
 
       {/* CTA section - Minimalist & Elitist */}
-      <section className="py-24 md:py-40 bg-offwhite">
+      <section className="py-24 md:py-32 xl:py-40 bg-offwhite">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto text-center border-y border-forest/10 py-24 px-4 md:px-0">
-            <h2 className="text-4xl md:text-8xl font-serif text-forest mb-12 tracking-tighter leading-tight">
-              Descubre <br />{" "}
+            <h2 className="text-4xl md:text-7xl xl:text-8xl font-serif text-forest mb-12 tracking-tighter leading-tight">
+              Descubra <br />{" "}
               <span className="text-gold italic font-light">
                 Nuestra Esencia
               </span>
@@ -440,6 +552,67 @@ export default function Academy() {
           </div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {selectedInsight && (
+          <motion.div
+            className="fixed inset-0 z-[100] bg-forest/80 backdrop-blur-sm px-6 py-10 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedInsight(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 30, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.98 }}
+              className="bg-offwhite rounded-[2rem] md:rounded-[3rem] overflow-hidden max-w-4xl w-full shadow-2xl relative"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedInsight(null)}
+                className="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/90 text-forest flex items-center justify-center shadow-xl hover:bg-gold transition-colors"
+                aria-label="Cerrar información"
+              >
+                <X size={20} />
+              </button>
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                <div className="h-72 md:h-auto bg-forest">
+                  <img
+                    src={selectedInsight.image}
+                    alt={selectedInsight.title}
+                    className={`w-full h-full ${
+                      selectedInsight.imageFit === "contain"
+                        ? "object-contain bg-white p-6 md:p-10"
+                        : "object-cover"
+                    }`}
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="p-8 md:p-12">
+                  <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-black block mb-6">
+                    {selectedInsight.label}
+                  </span>
+                  <h3 className="text-3xl md:text-5xl font-serif text-forest leading-tight mb-8">
+                    {selectedInsight.title}
+                  </h3>
+                  <div className="space-y-5">
+                    {selectedInsight.paragraphs.map((paragraph) => (
+                      <p
+                        key={paragraph}
+                        className="text-mate/60 text-sm md:text-base leading-relaxed font-light"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

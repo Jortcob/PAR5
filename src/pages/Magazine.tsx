@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import { sendNewsletterSubscription } from "../services/emailService";
@@ -12,7 +12,7 @@ const articles = [
     title:
       "Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología",
     excerpt:
-      "Descubre cómo los datos de impacto y vuelo de bola en tiempo real pueden transformar tu juego de forma radical.",
+      "Descubra cómo los datos de impacto y vuelo de bola en tiempo real pueden transformar su juego de forma radical.",
     image: "/c3d6d873-5691-4760-9459-b8825eec22fd.png",
     date: "28 Mar, 2026",
     author: "Equipo PAR 5",
@@ -21,7 +21,7 @@ const articles = [
   {
     id: "beneficios-golf-indoor",
     title:
-      "5 Beneficios del Golf Indoor que no conocías (y por qué Sevilla es el lugar ideal)",
+      "5 Beneficios del Golf Indoor que no conocía (y por qué Sevilla es el lugar ideal)",
     excerpt:
       "Desde la consistencia del clima hasta el análisis profundo de cada swing, el golf indoor está redefiniendo el entrenamiento.",
     image:
@@ -33,9 +33,9 @@ const articles = [
   {
     id: "mejorar-swing-en-casa",
     title:
-      "Cómo mejorar tu swing este verano: Guía definitiva para golfistas en Sevilla",
+      "Cómo mejorar su swing este verano: Guía definitiva para golfistas en Sevilla",
     excerpt:
-      "No dejes que la temporada baja afecte tu hándicap. Te mostramos los mejores ejercicios para mantenerte en forma.",
+      "No deje que la temporada baja afecte su hándicap. Le mostramos los mejores ejercicios para mantenerse en forma.",
     image:
       "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
     date: "15 Mar, 2026",
@@ -68,7 +68,7 @@ export default function Magazine() {
   };
 
   return (
-    <div className="pt-24 md:pt-32 pb-40 px-6 bg-offwhite min-h-screen selection:bg-gold/30">
+    <div className="pt-24 md:pt-32 pb-24 xl:pb-40 px-6 bg-offwhite min-h-screen selection:bg-gold/30">
       <SEO
         title="Comunidad y Magazine | PAR5 Sevilla"
         description="Artículos, consejos técnicos y cultura de golf indoor de PAR 5 Sevilla. Tecnología, entrenamiento y comunidad golfista en Camas."
@@ -76,7 +76,7 @@ export default function Magazine() {
       />
 
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-32 border-b border-forest/10 pb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 xl:gap-12 mb-20 xl:mb-32 border-b border-forest/10 pb-12 xl:pb-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -85,7 +85,7 @@ export default function Magazine() {
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-8 block">
               Edición 2026
             </span>
-            <h1 className="text-4xl md:text-8xl font-serif text-forest leading-[1.1] tracking-tighter">
+            <h1 className="text-4xl md:text-7xl xl:text-8xl font-serif text-forest leading-[1.1] tracking-tighter">
               Cultura <br /> <span className="text-gold italic">Golf</span> &{" "}
               <br /> Vanguardia
             </h1>
@@ -99,6 +99,9 @@ export default function Magazine() {
               "Explorando la intersección entre la tecnología de élite y el
               estilo de vida del golfista moderno."
             </p>
+            <p className="mt-4 text-[10px] uppercase tracking-[0.3em] font-black text-gold">
+              Directores de PAR5
+            </p>
           </motion.div>
         </div>
 
@@ -107,9 +110,9 @@ export default function Magazine() {
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative aspect-[4/5] md:aspect-[21/7] rounded-[3rem] md:rounded-[5rem] mb-32 group shadow-[0_50px_100px_-20px_rgba(5,59,46,0.2)] overflow-hidden"
+          className="relative aspect-[4/5] md:aspect-[21/8] xl:aspect-[21/7] rounded-[3rem] xl:rounded-[5rem] mb-20 xl:mb-32 group shadow-[0_50px_100px_-20px_rgba(5,59,46,0.2)] overflow-hidden"
         >
-          <div className="absolute inset-0 rounded-[5rem] overflow-hidden">
+          <div className="absolute inset-0 rounded-[3rem] xl:rounded-[5rem] overflow-hidden">
             <img
               src={articles[0].image}
               alt={articles[0].title}
@@ -119,7 +122,7 @@ export default function Magazine() {
             <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/20 to-transparent"></div>
           </div>
 
-          <div className="absolute inset-0 flex flex-col justify-between pt-4 md:pt-12 px-8 md:px-24 pb-12 md:pb-24 z-10">
+          <div className="absolute inset-0 flex flex-col justify-between pt-4 md:pt-10 xl:pt-12 px-8 md:px-16 xl:px-24 pb-12 md:pb-16 xl:pb-24 z-10">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -139,7 +142,7 @@ export default function Magazine() {
             </motion.div>
 
             <div className="space-y-6 md:space-y-10">
-              <h2 className="text-2xl md:text-6xl font-serif text-white leading-[1.1] tracking-tighter break-words">
+              <h2 className="text-2xl md:text-5xl xl:text-6xl font-serif text-white leading-[1.1] tracking-tighter break-words">
                 {articles[0].title}
               </h2>
               <Link
@@ -158,7 +161,7 @@ export default function Magazine() {
         </motion.div>
 
         {/* Cuadrícula de artículos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 xl:gap-20">
           {articles.slice(1).map((article, idx) => (
             <motion.div
               key={article.id}
@@ -169,7 +172,7 @@ export default function Magazine() {
               className="group cursor-pointer"
             >
               <Link to={`/magazine/${article.id}`}>
-                <div className="aspect-[4/5] rounded-[4rem] overflow-hidden mb-12 shadow-2xl relative">
+                <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden mb-8 xl:mb-12 shadow-2xl relative">
                   <img
                     src={article.image}
                     alt={article.title}
@@ -210,7 +213,7 @@ export default function Magazine() {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-forest p-16 rounded-[4rem] text-white flex flex-col justify-between relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(5,59,46,0.3)]"
+            className="bg-forest p-8 xl:p-16 rounded-[2.5rem] xl:rounded-[4rem] text-white flex flex-col justify-between relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(5,59,46,0.3)]"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-[80px]"></div>
             <div className="relative z-10 space-y-10">
@@ -218,33 +221,66 @@ export default function Magazine() {
                 Newsletter
               </span>
               <h3 className="text-4xl font-serif leading-[0.9] tracking-tighter">
-                Suscríbete a la <br />{" "}
+                Suscríbase a la <br />{" "}
                 <span className="text-gold italic">élite</span> del golf.
               </h3>
               <p className="text-white/40 text-lg leading-relaxed font-light">
-                Recibe consejos técnicos, noticias exclusivas y ofertas
-                especiales directamente en tu bandeja de entrada.
+                Reciba consejos técnicos, noticias exclusivas y ofertas
+                especiales directamente en su bandeja de entrada.
               </p>
               <div className="pt-8">
-                <form
-                  onSubmit={handleNewsletterSubmit}
-                  className="relative"
-                >
-                  <input
-                    name="email"
-                    type="email"
-                    placeholder="Tu email"
-                    required
-                    disabled={newsletterStatus === "loading"}
-                    className="w-full bg-white/5 border border-white/10 rounded-full px-8 py-6 text-sm focus:outline-none focus:border-gold transition-all"
-                  />
-                  <button
-                    type="submit"
-                    disabled={newsletterStatus === "loading"}
-                    className="absolute right-2 top-2 bottom-2 bg-gold text-white px-8 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-forest transition-all"
-                  >
-                    Unirse
-                  </button>
+                <form onSubmit={handleNewsletterSubmit} className="space-y-4">
+                  <div className="relative">
+                    <input
+                      name="email"
+                      type="email"
+                      placeholder="Su email"
+                      required
+                      disabled={
+                        newsletterStatus === "loading" ||
+                        newsletterStatus === "success"
+                      }
+                      className="w-full bg-white/5 border border-white/10 rounded-full px-8 py-6 pr-32 text-sm focus:outline-none focus:border-gold transition-all disabled:opacity-50"
+                    />
+                    <button
+                      type="submit"
+                      disabled={
+                        newsletterStatus === "loading" ||
+                        newsletterStatus === "success"
+                      }
+                      className="absolute right-2 top-2 bottom-2 bg-gold text-white px-8 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-forest transition-all disabled:opacity-50 flex items-center justify-center min-w-24"
+                    >
+                      {newsletterStatus === "loading" ? (
+                        <Loader2 size={16} className="animate-spin" />
+                      ) : newsletterStatus === "success" ? (
+                        <CheckCircle2 size={16} />
+                      ) : (
+                        "Unirse"
+                      )}
+                    </button>
+                  </div>
+                  <AnimatePresence>
+                    {newsletterStatus === "success" && (
+                      <motion.p
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="text-[10px] text-gold font-bold uppercase tracking-widest"
+                      >
+                        ¡Suscrito con éxito!
+                      </motion.p>
+                    )}
+                    {newsletterStatus === "error" && (
+                      <motion.p
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="text-[10px] text-red-400 font-bold uppercase tracking-widest"
+                      >
+                        Error al suscribirse.
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
                 </form>
               </div>
             </div>

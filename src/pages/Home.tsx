@@ -22,7 +22,7 @@ export default function Home() {
         canonical="/"
       />
       {/* Sección Hero con fondo de vídeo */}
-      <header className="relative min-h-[90vh] md:h-screen flex items-center justify-center overflow-hidden bg-forest pt-32 pb-24 lg:pt-40">
+      <header className="relative min-h-[760px] xl:h-screen flex items-center justify-center overflow-hidden bg-forest pt-32 pb-24 lg:pt-32 xl:pt-40">
         <video
           autoPlay
           loop
@@ -46,12 +46,12 @@ export default function Home() {
             <span className="text-gold text-[10px] md:text-sm uppercase tracking-[0.5em] md:tracking-[0.8em] font-black mb-10 block opacity-90">
               PAR5 SEVILLA
             </span>
-            <h1 className="text-5xl md:text-8xl font-black text-white mb-10 uppercase tracking-tighter leading-[0.9]">
+            <h1 className="text-5xl md:text-7xl xl:text-8xl font-black text-white mb-10 uppercase tracking-tighter leading-[0.9]">
               La Vanguardia del <br />{" "}
-              <span className="text-gold italic font-serif font-light lowercase text-6xl md:text-9xl">
+              <span className="text-gold italic font-serif font-light lowercase text-6xl md:text-8xl xl:text-9xl">
                 Golf Indoor
               </span>{" "}
-              <br /> en Sevilla.
+              <br /> en Sevilla .
             </h1>
             <p className="text-white/70 text-lg md:text-xl mb-14 font-light max-w-2xl mx-auto leading-relaxed">
               Simuladores Trackman 4, Academia Profesional y Ocio Premium en
@@ -82,16 +82,16 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Sección: Elige tu experiencia */}
-      <section className="py-48 px-6 bg-white relative">
+      {/* Sección: Elija su experiencia */}
+      <section className="py-24 md:py-32 xl:py-48 px-6 bg-white relative">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-32">
+          <div className="text-center mb-20 xl:mb-32">
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-6 block">
               Personalización
             </span>
             <h2 className="text-5xl md:text-7xl font-serif text-forest tracking-tighter">
               Diseñado para <br />
-              <span className="italic">tu forma de jugar</span>
+              <span className="italic">su forma de jugar</span>
             </h2>
           </div>
 
@@ -100,15 +100,15 @@ export default function Home() {
               {
                 title: "Golfista Pro / Amateur",
                 icon: Trophy,
-                desc: "Optimiza tu handicap con Trackman 4 y sesiones Executive de alta eficiencia.",
+                desc: "Optimice su handicap con Trackman 4 y sesiones Executive de alta eficiencia.",
                 to: "/executive-golf",
-                cta: "Mejorar mi Juego",
+                cta: "Mejorar su Juego",
                 img: "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80",
               },
               {
                 title: "Principiante",
                 icon: GraduationCap,
-                desc: "Empieza con el método PAR5. Diversión, técnica y resultados garantizados.",
+                desc: "Empiece con el método PAR5. Diversión, técnica y resultados garantizados.",
                 to: "/academia",
                 cta: "Aprender Golf",
                 img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
@@ -128,7 +128,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="group relative h-[600px] rounded-[4rem] overflow-hidden shadow-2xl"
+                className="group relative h-[500px] xl:h-[600px] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden shadow-2xl"
               >
                 <img
                   src={card.img}
@@ -137,7 +137,7 @@ export default function Home() {
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-forest/90 via-forest/20 to-transparent"></div>
-                <div className="absolute inset-0 p-12 flex flex-col justify-end items-center text-center">
+                <div className="absolute inset-0 p-8 xl:p-12 flex flex-col justify-end items-center text-center">
                   <div className="w-16 h-16 bg-gold/90 backdrop-blur-xl rounded-2xl flex items-center justify-center mb-8 shadow-xl">
                     <card.icon className="text-forest" size={24} />
                   </div>
@@ -161,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* Cita destacada */}
-      <section className="py-48 px-6 bg-forest text-white text-center relative overflow-hidden">
+      <section className="py-24 md:py-32 xl:py-48 px-6 bg-forest text-white text-center relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gold rounded-full blur-[200px]"></div>
         </div>
@@ -172,7 +172,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="space-y-16"
           >
-            <h2 className="text-5xl md:text-8xl font-serif leading-[1.1] tracking-tighter">
+            <h2 className="text-5xl md:text-7xl xl:text-8xl font-serif leading-[1.1] tracking-tighter">
               No es solo golf. <br /> Es el{" "}
               <span className="text-gold italic">estándar de oro</span> <br />{" "}
               del ocio en Sevilla.
@@ -181,30 +181,31 @@ export default function Home() {
               to="/reserva"
               className="btn-primary !bg-gold !text-white hover:!bg-white hover:!text-forest !px-20 !py-6 !text-[10px] shadow-2xl shadow-gold/20"
             >
-              Reservar mi lugar
+              Reservar lugar
             </Link>
           </motion.div>
         </div>
       </section>
 
       {/* Últimas noticias de la sección Magazine */}
-      <section className="py-48 px-6 bg-offwhite relative overflow-hidden">
+      <section className="py-24 md:py-32 xl:py-48 px-6 bg-offwhite relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gold/5 rounded-full blur-[150px] -z-10"></div>
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12 border-b border-forest/10 pb-16">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 xl:mb-24 gap-10 xl:gap-12 border-b border-forest/10 pb-12 xl:pb-16">
             <div className="space-y-6">
               <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
                 Cultura de Golf
               </span>
-              <h2 className="text-5xl md:text-8xl font-serif text-forest leading-[0.9] tracking-tighter flex flex-col md:flex-row md:items-end gap-4">
-                PAR 5 <span className="text-gold italic">Comunidad</span>
+              <h2 className="text-5xl md:text-7xl xl:text-8xl font-serif text-forest leading-[0.9] tracking-tighter flex flex-col md:flex-row md:items-end gap-4">
+                <Logo className="h-14 md:h-24 w-auto" variant="dark" />
+                <span className="text-gold italic">Comunidad</span>
               </h2>
             </div>
             <Link
               to="/magazine"
               className="group flex items-center gap-6 text-[10px] font-black uppercase tracking-[0.4em] text-forest hover:text-gold transition-all"
             >
-              Explorar todo la comunidad{" "}
+              Explorar toda la comunidad{" "}
               <div className="w-16 h-px bg-gold group-hover:w-24 transition-all duration-700"></div>
             </Link>
           </div>
@@ -225,7 +226,7 @@ export default function Home() {
               },
               {
                 id: "mejorar-swing-en-casa",
-                title: "Mejora tu swing este verano",
+                title: "Mejore su swing este verano",
                 category: "Consejos",
                 img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop ",
               },
@@ -239,7 +240,7 @@ export default function Home() {
                 className="group cursor-pointer"
               >
                 <Link to={`/magazine/${post.id}`}>
-                  <div className="aspect-[4/5] rounded-[4rem] overflow-hidden mb-10 shadow-2xl relative">
+                  <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden mb-8 xl:mb-10 shadow-2xl relative">
                     <img
                       src={post.img}
                       alt={post.title}
@@ -271,6 +272,7 @@ export default function Home() {
       {/* Sección de Ubicación / Mapa */}
       <section className="py-0 relative h-150 w-full overflow-hidden">
         <iframe
+          title="Mapa de ubicación de PAR 5 Sevilla"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3170.197475895744!2d-6.02324912347264!3d37.39109017208428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd126c6978696767%3A0x67825624796767!2sC.%20Averroes%2C%201%2C%2041900%20Camas%2C%20Sevilla!5e0!3m2!1ses!2ses!4v1712738400000!5m2!1ses!2ses"
           width="100%"
           height="100%"
@@ -297,10 +299,10 @@ export default function Home() {
               <MapPin className="text-gold" size={32} />
             </div>
             <h2 className="text-3xl font-serif text-forest mb-4">
-              Encuéntranos
+              Encuéntrenos
             </h2>
             <p className="text-mate/60 font-light mb-8">
-              Calle Averroes, 1, 41900 Camas, Sevilla
+              Calle Averroes, 1, 41900, Vega de Triana, Sevilla
             </p>
             <a
               href="https://maps.app.goo.gl/t4Ue7UVSDSg7bqcH6"

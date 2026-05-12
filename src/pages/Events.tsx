@@ -30,7 +30,7 @@ export default function Events() {
       id: "team-building",
       title: "TEAM BUILDING",
       icon: Briefcase,
-      desc: "Rompe la rutina con una actividad que fomenta la cohesión y el espíritu de equipo a través del golf.",
+      desc: "Rompa la rutina con una actividad que fomenta la cohesión y el espíritu de equipo a través del golf.",
       details: [
         "Competiciones por equipos",
         "Networking guiado",
@@ -42,7 +42,7 @@ export default function Events() {
       id: "torneo-privado",
       title: "TORNEO PRIVADO",
       icon: Trophy,
-      desc: "Organizamos tu propia competición corporativa con branding personalizado, premios y seguimiento en directo.",
+      desc: "Organizamos su propia competición corporativa con branding personalizado, premios y seguimiento en directo.",
       details: [
         "Branding en pantallas",
         "Entrega de trofeos",
@@ -74,7 +74,7 @@ export default function Events() {
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-forest pt-32 pb-20">
+      <section className="relative min-h-[620px] xl:min-h-[80vh] flex items-center justify-center overflow-hidden bg-forest pt-32 pb-20">
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2069&auto=format&fit=crop"
@@ -92,7 +92,7 @@ export default function Events() {
             <span className="text-gold text-[10px] uppercase tracking-[0.3em] md:tracking-[0.6em] font-black mb-8 block">
               Soluciones B2B
             </span>
-            <h1 className="text-4xl md:text-8xl font-serif text-white mb-8 tracking-tighter leading-tight">
+            <h1 className="text-4xl md:text-7xl xl:text-8xl font-serif text-white mb-8 tracking-tighter leading-tight">
               Eventos que <br />
               <span className="text-gold italic font-light">
                 hacen historia
@@ -114,8 +114,8 @@ export default function Events() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-24 md:py-40 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+      <section className="py-24 md:py-32 xl:py-40 px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 xl:gap-16">
           {formats.map((format, idx) => (
             <motion.div
               key={format.id}
@@ -125,7 +125,7 @@ export default function Events() {
               viewport={{ once: true }}
               className="group"
             >
-              <div className="aspect-[4/5] rounded-[3rem] overflow-hidden mb-10 shadow-2xl relative">
+              <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[3rem] overflow-hidden mb-8 xl:mb-10 shadow-2xl relative">
                 <img
                   src={format.image}
                   alt={format.title}
@@ -259,7 +259,7 @@ export default function Events() {
       </section> */}
 
       {/* CTA Final */}
-      <section className="py-32 md:py-48 px-6 text-center">
+      <section className="py-24 md:py-32 xl:py-48 px-6 text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -269,7 +269,7 @@ export default function Events() {
           <div className="w-20 h-20 md:w-24 md:h-24 bg-forest rounded-2xl md:rounded-3xl flex items-center justify-center mx-auto shadow-2xl shadow-forest/20">
             <MessageSquare className="text-gold" size={32} />
           </div>
-          <h2 className="text-4xl md:text-8xl font-serif text-forest leading-[1.1] md:leading-[0.9] tracking-tighter">
+          <h2 className="text-4xl md:text-7xl xl:text-8xl font-serif text-forest leading-[1.1] md:leading-[0.9] tracking-tighter">
             ¿Hablamos de <br />
             <span className="text-gold italic font-light">
               su próximo evento?

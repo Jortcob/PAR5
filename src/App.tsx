@@ -29,6 +29,9 @@ const ExecutiveGolf = lazy(() => import("./pages/ExecutiveGolf"));
 const Tech = lazy(() => import("./pages/Tech"));
 const BarShop = lazy(() => import("./pages/BarShop"));
 const Contact = lazy(() => import("./pages/Contact"));
+const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
+const PoliticaPrivacidad = lazy(() => import("./pages/PoliticaPrivacidad"));
+const PoliticaCookies = lazy(() => import("./pages/PoliticaCookies"));
 
 function PageLoader() {
   return (
@@ -91,6 +94,12 @@ export default function App() {
               <Route path="/tecnologia" element={<Tech />} />
               <Route path="/bar-shop" element={<BarShop />} />
               <Route path="/contacto" element={<Contact />} />
+              <Route path="/aviso-legal" element={<AvisoLegal />} />
+              <Route
+                path="/politica-privacidad"
+                element={<PoliticaPrivacidad />}
+              />
+              <Route path="/politica-cookies" element={<PoliticaCookies />} />
             </Routes>
           </Layout>
         </Suspense>

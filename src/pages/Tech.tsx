@@ -39,12 +39,12 @@ export default function Tech() {
     <div className="bg-white min-h-screen">
       <SEO
         title="Tecnología Trackman 4 | PAR5 Sevilla"
-        description="Descubre por qué Trackman 4 es el estándar de oro en el golf profesional. Precisión absoluta en cada golpe en nuestras instalaciones de Sevilla."
+        description="Descubra por qué Trackman 4 es el estándar de oro en el golf profesional. Precisión absoluta en cada golpe en nuestras instalaciones de Sevilla."
         canonical="/tecnologia"
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
+      <section className="relative min-h-[720px] xl:min-h-screen flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80"
@@ -65,14 +65,14 @@ export default function Tech() {
             <span className="text-gold text-[10px] uppercase tracking-[0.3em] md:tracking-[0.6em] font-black mb-8 md:mb-10 block">
               Estándar de Oro del PGA Tour
             </span>
-            <h1 className="text-5xl md:text-9xl font-serif text-white mb-10 leading-[0.95] md:leading-[0.9] tracking-tighter">
+            <h1 className="text-5xl md:text-8xl xl:text-9xl font-serif text-white mb-10 leading-[0.95] md:leading-[0.9] tracking-tighter">
               La Precisión <br />
               <span className="text-gold italic font-light">del Tour</span>.
             </h1>
             <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-12 md:mb-16 border-l border-gold/30 pl-6 md:pl-10">
               No es solo un simulador. Es la herramienta de medición más
-              avanzada del mundo, utilizada por los mejores jugadores del
-              planeta para perfeccionar su juego.
+              precisa del golf moderno, utilizada en academias, fitting y
+              entrenamiento de alto rendimiento para perfeccionar su juego.
             </p>
             <Link
               to="/contacto"
@@ -85,16 +85,16 @@ export default function Tech() {
       </section>
 
       {/* Dual Radar Technology */}
-      <section className="py-24 md:py-48 px-6 bg-offwhite">
+      <section className="py-24 md:py-32 xl:py-48 px-6 bg-offwhite">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 md:gap-32 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-32 items-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               className="relative order-2 lg:order-1"
             >
-              <div className="aspect-square rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl bg-forest">
+              <div className="aspect-square rounded-[3rem] xl:rounded-[4rem] overflow-hidden shadow-2xl bg-forest">
                 <img
                   src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80"
                   className="w-full h-full object-cover grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-1000"
@@ -151,7 +151,7 @@ export default function Tech() {
       </section>
 
       {/* Impact on Game */}
-      <section className="py-24 md:py-48 bg-forest text-white overflow-hidden relative">
+      <section className="py-24 md:py-32 xl:py-48 bg-forest text-white overflow-hidden relative">
         <div className="absolute top-0 right-0 w-[600px] md:w-[1000px] h-[600px] md:h-[1000px] bg-gold/5 rounded-full blur-[100px] md:blur-[200px] -z-0"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
           <motion.div
@@ -160,7 +160,7 @@ export default function Tech() {
             viewport={{ once: true }}
             className="space-y-16 md:space-y-20"
           >
-            <h2 className="text-4xl md:text-9xl font-serif tracking-tighter leading-[1.1] md:leading-[0.9]">
+            <h2 className="text-4xl md:text-7xl xl:text-9xl font-serif tracking-tighter leading-[1.1] md:leading-[0.9]">
               Transforme su juego <br />
               <span className="text-gold italic font-light">con ciencia</span>.
             </h2>
@@ -197,7 +197,7 @@ export default function Tech() {
                 to="/contacto"
                 className="kinetic-gradient text-white inline-block w-full sm:w-auto text-center !px-10 md:!px-20 !py-5 md:!py-6 !text-[11px] uppercase tracking-[0.2em] md:tracking-[0.3em] font-black rounded-full shadow-2xl"
               >
-                Reservar Mi Diagnóstico
+                Reservar Diagnóstico
               </Link>
             </div>
           </motion.div>
@@ -205,7 +205,7 @@ export default function Tech() {
       </section>
 
       {/* Software Experience */}
-      <section className="py-48 px-6">
+      <section className="py-24 md:py-32 xl:py-48 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="lg:w-1/2 space-y-10">

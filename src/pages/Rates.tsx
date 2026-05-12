@@ -61,29 +61,29 @@ export default function Rates() {
   ];
 
   return (
-    <div className="pt-32 pb-40 px-6 bg-offwhite min-h-screen">
+    <div className="pt-32 pb-24 xl:pb-40 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Tarifas y Membresías | PAR5 Sevilla"
-        description="Consulta nuestras tarifas de green fee indoor, bonos de entrenamiento y planes de membresía. Únete al club de golf más exclusivo de Sevilla."
+        description="Consulte nuestras tarifas de green fee indoor, bonos de entrenamiento y planes de membresía. Únase al club de golf más exclusivo de Sevilla."
         canonical="/tarifas"
       />
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-24">
+        <div className="text-center mb-16 xl:mb-24">
           <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-6 block">
             Planes & Membresías
           </span>
-          <h1 className="text-5xl md:text-8xl font-serif text-forest mb-6 tracking-tighter">
+          <h1 className="text-5xl md:text-7xl xl:text-8xl font-serif text-forest mb-6 tracking-tighter">
             Inversión en <br />
-            <span className="text-gold italic font-light">tu pasión</span>
+            <span className="text-gold italic font-light">su pasión</span>
           </h1>
           <p className="text-mate/60 max-w-2xl mx-auto font-light text-lg">
-            Selecciona el plan que mejor se adapte a tus objetivos. Desde
+            Seleccione el plan que mejor se adapte a sus objetivos. Desde
             sesiones esporádicas hasta membresías de alto rendimiento.
           </p>
         </div>
 
         {/* Sección de Membresía */}
-        <div className="mb-40">
+        <div className="mb-24 xl:mb-40">
           <div className="flex items-center gap-6 mb-12">
             <div className="h-px flex-grow bg-forest/10"></div>
             <h2 className="text-sm uppercase tracking-[0.5em] font-black text-forest">
@@ -99,11 +99,14 @@ export default function Rates() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white p-12 rounded-[4rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all flex flex-col relative overflow-hidden group"
+                className="bg-white p-8 xl:p-12 rounded-[2.5rem] xl:rounded-[4rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all flex flex-col relative overflow-hidden group"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-700"></div>
-                <div className="mb-10 relative z-10">
-                  <h3 className="text-3xl font-serif text-forest mb-4">
+                <div className="absolute top-8 right-8 z-10 opacity-20 group-hover:opacity-30 transition-opacity pointer-events-none">
+                  <Logo className="h-6 md:h-7 w-auto" variant="dark" />
+                </div>
+                <div className="mb-10 relative z-10 pr-20 xl:pr-28">
+                  <h3 className="text-2xl xl:text-3xl font-serif text-forest mb-4">
                     {plan.name}
                   </h3>
                   <p className="text-mate/40 text-[10px] uppercase tracking-[0.2em] font-extrabold">
@@ -120,7 +123,7 @@ export default function Rates() {
                   </span>
                 </div>
 
-                <ul className="space-y-6 mb-16 flex-grow relative z-10">
+                <ul className="space-y-5 xl:space-y-6 mb-12 xl:mb-16 flex-grow relative z-10">
                   {plan.features.map((feature) => (
                     <li
                       key={feature}
@@ -147,7 +150,7 @@ export default function Rates() {
         </div>
 
         {/* Green Fees & Bonos */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -159,7 +162,7 @@ export default function Rates() {
                 Green Fee Indoor
               </h2>
               <p className="text-mate/60 font-light leading-relaxed">
-                Reserva tu hora de simulación y entrena con los mismos datos que
+                Reserve su hora de simulación y entrene con los mismos datos que
                 los profesionales.
               </p>
             </div>
@@ -197,7 +200,7 @@ export default function Rates() {
                 Bonos Entrenamiento
               </h2>
               <p className="text-mate/60 font-light leading-relaxed">
-                Ahorra en tus sesiones comprando packs de horas. Sin caducidad y
+                Ahorre en sus sesiones comprando packs de horas. Sin caducidad y
                 totalmente transferibles.
               </p>
             </div>
@@ -222,7 +225,7 @@ export default function Rates() {
         </div>
 
         {/* CTA Final */}
-        <div className="mt-40 p-16 bg-forest text-white rounded-[4rem] flex flex-col lg:flex-row items-center justify-between gap-12 shadow-2xl relative overflow-hidden text-center md:text-left">
+        <div className="mt-24 xl:mt-40 p-10 xl:p-16 bg-forest text-white rounded-[3rem] xl:rounded-[4rem] flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-12 shadow-2xl relative overflow-hidden text-center md:text-left">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
           <div className="flex flex-col md:flex-row items-center gap-10 relative z-10 w-full lg:w-auto">
             <div className="w-24 h-24 bg-white/5 flex items-center justify-center rounded-[2rem] border border-white/10 shrink-0">
@@ -235,7 +238,7 @@ export default function Rates() {
               <p className="text-white/50 text-lg font-light">
                 Para grupos de{" "}
                 <span className="text-gold font-bold">más de 4 jugadores</span>,
-                contacta con nosotros para tarifas especiales.
+                contacte con nosotros para tarifas especiales.
               </p>
             </div>
           </div>

@@ -65,12 +65,12 @@ export default function Contact() {
     <div className="bg-white min-h-screen">
       <SEO
         title="Contacto & FAQ | PAR5 Sevilla"
-        description="Ponte en contacto con nuestro equipo, resuelve tus dudas y encuentra nuestras instalaciones en Camas, Sevilla. Estamos aquí para ayudarte."
+        description="Póngase en contacto con nuestro equipo, resuelva sus dudas y encuentre nuestras instalaciones en Camas, Sevilla. Estamos aquí para ayudarle."
         canonical="/contacto"
       />
 
       {/* Hero Section */}
-      <section className="relative h-screen md:h-[70vh] flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
+      <section className="relative min-h-[560px] lg:min-h-[620px] flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
             src="https://images.unsplash.com/photo-1416339442236-8ceb164046f8?auto=format&fit=crop&q=80"
@@ -87,10 +87,10 @@ export default function Contact() {
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-8 block">
               Atención Personalizada
             </span>
-            <h1 className="text-6xl md:text-9xl font-serif text-white mb-8 tracking-tighter leading-tight">
+            <h1 className="text-6xl md:text-8xl xl:text-9xl font-serif text-white mb-8 tracking-tighter leading-tight">
               ¿Hablamos de <br />
               <span className="text-gold italic font-light italic">
-                tu juego?
+                su juego?
               </span>
             </h1>
           </motion.div>
@@ -98,8 +98,8 @@ export default function Contact() {
       </section>
 
       {/* Contact Grid */}
-      <section className="py-40 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-32">
+      <section className="py-24 md:py-32 xl:py-40 px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-32">
           {/* Info Side */}
           <div className="space-y-16">
             <div className="space-y-6">
@@ -107,8 +107,8 @@ export default function Contact() {
                 Directo al <span className="text-gold italic">objetivo</span>
               </h2>
               <p className="text-mate/50 text-xl font-light leading-relaxed">
-                No importa si tienes una duda técnica sobre Trackman o quieres
-                organizar un cierre de temporada para tu club. Nuestro equipo
+                No importa si tiene una duda técnica sobre Trackman o quiere
+                organizar un cierre de temporada para su club. Nuestro equipo
                 responde en menos de 24h.
               </p>
             </div>
@@ -120,11 +120,11 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-forest font-serif text-2xl mb-2">
-                    Visítanos
+                    Visítenos
                   </h4>
                   <p className="text-mate/40 text-sm font-light leading-relaxed font-sans">
                     Calle Averroes, 1, 41900 <br />
-                    Camas, Sevilla
+                    Vega de Triana, Sevilla
                   </p>
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function Contact() {
                   <Instagram size={24} />
                 </div>
                 <span className="text-[10px] uppercase font-black tracking-widest text-forest">
-                  Síguenos para novedades diarias
+                  Síganos para novedades diarias
                 </span>
               </a>
             </div>
@@ -183,7 +183,7 @@ export default function Contact() {
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="glass-card p-12 md:p-16 border border-forest/5 shadow-[0_50px_100px_-20px_rgba(42,67,62,0.15)] relative z-10"
+              className="glass-card p-8 md:p-12 xl:p-16 border border-forest/5 shadow-[0_50px_100px_-20px_rgba(42,67,62,0.15)] relative z-10"
             >
               <form onSubmit={handleSubmit} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -222,7 +222,7 @@ export default function Contact() {
                     <option>Empresas & Eventos</option>
                     <option>Academia & Clases</option>
                     <option>Alta de Socio</option>
-                    <option>Problemas con mi Reserva</option>
+                    <option>Problemas con mi reserva</option>
                   </select>
                 </div>
                 <div className="space-y-3">
@@ -283,9 +283,9 @@ export default function Contact() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-48 px-6 bg-offwhite border-t border-forest/5">
+      <section className="py-24 md:py-32 xl:py-48 px-6 bg-offwhite border-t border-forest/5">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-24 space-y-6">
+          <div className="text-center mb-16 xl:mb-24 space-y-6">
             <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-black block">
               Centro de Ayuda
             </span>
@@ -336,6 +336,7 @@ export default function Contact() {
       {/* Mini Map */}
       <section className="h-[50vh] relative grayscale contrast-125 opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-[3s]">
         <iframe
+          title="Mapa de ubicación de PAR 5 Sevilla"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3170.197475895744!2d-6.02324912347264!3d37.39109017208428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd126c6978696767%3A0x67825624796767!2sC.%20Averroes%2C%201%2C%2041900%20Camas%2C%20Sevilla!5e0!3m2!1ses!2ses!4v1712738400000!5m2!1ses!2ses"
           width="100%"
           height="100%"

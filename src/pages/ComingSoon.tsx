@@ -31,11 +31,11 @@ export default function ComingSoon() {
     try {
       await sendNewsletterSubscription(email);
       setStatus("success");
-      setMessage("¡Gracias! Te avisaremos muy pronto.");
+      setMessage("Gracias. Le avisaremos muy pronto.");
       setEmail("");
     } catch (error) {
       setStatus("error");
-      setMessage("Hubo un error. Por favor, inténtalo de nuevo.");
+      setMessage("Hubo un error. Por favor, inténtelo de nuevo.");
     }
   };
 
@@ -86,7 +86,7 @@ export default function ComingSoon() {
                 label: "Torneos",
                 desc: "Compie con los mejores",
               },
-              { icon: Flag, label: "Eventos", desc: "Tu club en la ciudad" },
+              { icon: Flag, label: "Eventos", desc: "Su club en la ciudad" },
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -121,7 +121,7 @@ export default function ComingSoon() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Tu correo electrónico"
+                  placeholder="Su correo electrónico"
                   required
                   disabled={status === "loading" || status === "success"}
                   className="w-full bg-white/5 border border-white/10 rounded-full px-8 py-6 text-white placeholder:text-white/20 focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all text-sm disabled:opacity-50 shadow-inner"

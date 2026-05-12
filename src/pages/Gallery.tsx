@@ -41,7 +41,7 @@ export default function Gallery() {
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Galería | PAR5 Sevilla"
-        description="Explora las instalaciones, simuladores Trackman 4 y espacios premium de PAR 5 Sevilla."
+        description="Explore las instalaciones, simuladores Trackman 4 y espacios premium de PAR 5 Sevilla."
         canonical="/galeria"
       />
 
@@ -50,7 +50,7 @@ export default function Gallery() {
           <h1 className="section-title mb-6">Nuestra Galería</h1>
           <div className="w-12 h-1 bg-gold mx-auto mb-8 rounded-full"></div>
           <p className="text-mate/60 max-w-2xl mx-auto font-sans uppercase tracking-widest text-[10px] font-bold">
-            Explora las instalaciones de PAR 5 Sevilla. Un espacio diseñado para
+            Explore las instalaciones de PAR 5 Sevilla. Un espacio diseñado para
             la excelencia y el disfrute.
           </p>
         </div>

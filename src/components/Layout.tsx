@@ -5,6 +5,7 @@ import {
   X,
   Instagram,
   Linkedin,
+  Facebook,
   MapPin,
   Phone,
   Mail,
@@ -13,20 +14,9 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const TikTokIcon = ({ size = 24 }: { size?: number }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.03 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 2.89 3.46 2.84 1.5-.06 2.93-1.13 3.29-2.58.11-.27.14-.56.15-.85.03-4.05 0-8.09.02-12.14z" />
-  </svg>
-);
-
 import { motion, AnimatePresence } from "motion/react";
 import Logo from "./Logo";
+import CookieConsent from "./CookieConsent";
 import { sendNewsletterSubscription } from "../services/emailService";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -225,7 +215,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="space-y-6">
             <Logo className="h-8" variant="light" />
             <p className="text-white/40 text-sm leading-relaxed">
-              La vanguardia del golf indoor en el corazón de Sevilla.
+              La vanguardia del golf indoor en el entorno de Sevilla.
               Tecnología, exclusividad y pasión por el deporte.
             </p>
             <div className="flex gap-4">
@@ -239,9 +229,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   url: "https://linkedin.com/company/par5sevilla",
                 },
                 {
-                  Icon: TikTokIcon,
-                  url: "https://www.tiktok.com/@par5golfsevilla",
-                  isCustom: true,
+                  Icon: Facebook,
+                  url: "https://www.facebook.com/par5golfsevilla",
                 },
               ].map((social, i) => (
                 <a
@@ -266,7 +255,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <MapPin size={18} className="text-gold shrink-0" />
                 <span>
                   Calle Averroes, 1, <br />
-                  41900, Sevilla
+                  41900, Vega de Triana, Sevilla
                 </span>
               </div>
               <div className="flex gap-3 text-sm text-white/60">
@@ -305,7 +294,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               Newsletter
             </h4>
             <p className="text-white/40 text-xs">
-              Recibe ofertas exclusivas y novedades de torneos.
+              Reciba ofertas exclusivas y novedades de torneos.
             </p>
             <form
               onSubmit={handleNewsletterSubmit}
@@ -316,7 +305,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   type="email"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Tu email"
+                  placeholder="Su email"
                   required
                   disabled={
                     newsletterStatus === "loading" ||
@@ -368,18 +357,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-white/20">
           <p>© 2026 PAR 5 Sevilla. Todos los derechos reservados.</p>
           <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">
+            <Link to="/aviso-legal" className="hover:text-white transition-colors">
               Aviso Legal
-            </a>
-            <a href="#" className="hover:text-white transition-colors">
+            </Link>
+            <Link
+              to="/politica-privacidad"
+              className="hover:text-white transition-colors"
+            >
               Privacidad
-            </a>
-            <a href="#" className="hover:text-white transition-colors">
+            </Link>
+            <Link
+              to="/politica-cookies"
+              className="hover:text-white transition-colors"
+            >
               Cookies
-            </a>
+            </Link>
           </div>
         </div>
       </footer>
+      <CookieConsent />
     </div>
   );
 }

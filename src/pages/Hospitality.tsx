@@ -13,7 +13,7 @@ import SEO from "../components/SEO";
 
 export default function Hospitality() {
   return (
-    <div className="pt-32 pb-40 px-6 bg-offwhite min-h-screen">
+    <div className="pt-32 pb-24 xl:pb-40 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Huéspedes e Iberflat | PAR5 Sevilla"
         description="Servicio de hospitalidad para huéspedes de Iberflat Sevilla con acceso preferente a golf indoor en PAR 5 Sevilla."
@@ -21,7 +21,7 @@ export default function Hospitality() {
       />
 
       <div className="max-w-7xl mx-auto">
-        <header className="text-center mb-32">
+        <header className="text-center mb-20 xl:mb-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -30,7 +30,7 @@ export default function Hospitality() {
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
               Exclusive Partnership
             </span>
-            <h1 className="text-6xl md:text-9xl font-serif text-forest tracking-tighter leading-[0.9]">
+            <h1 className="text-6xl md:text-8xl xl:text-9xl font-serif text-forest tracking-tighter leading-[0.9]">
               Huéspedes <br />
               <span className="text-gold italic font-light">Elite</span>
             </h1>
@@ -43,8 +43,8 @@ export default function Hospitality() {
           </motion.div>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-40">
-          <div className="space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center mb-24 xl:mb-40">
+          <div className="space-y-8 xl:space-y-12">
             <h2 className="text-5xl font-serif text-forest leading-tight">
               Su Hogar <br />
               Lejos de Casa
@@ -99,7 +99,7 @@ export default function Hospitality() {
             </div>
           </div>
           <div className="relative">
-            <div className="aspect-square rounded-[5rem] overflow-hidden shadow-2xl relative z-10">
+            <div className="aspect-square rounded-[3rem] xl:rounded-[5rem] overflow-hidden shadow-2xl relative z-10">
               <img
                 src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop"
                 alt="Hotel Luxury Hospitality"
@@ -108,7 +108,7 @@ export default function Hospitality() {
               />
               <div className="absolute inset-0 bg-forest/20 mix-blend-multiply"></div>
             </div>
-            <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-gold rounded-[3rem] p-10 flex flex-col justify-end text-forest shadow-2xl z-20">
+            <div className="absolute -bottom-8 -right-6 xl:-bottom-10 xl:-right-10 w-48 h-48 xl:w-64 xl:h-64 bg-gold rounded-[2rem] xl:rounded-[3rem] p-8 xl:p-10 flex flex-col justify-end text-forest shadow-2xl z-20">
               <Star className="mb-4" />
               <p className="text-[10px] uppercase tracking-widest font-black">
                 Certificado
@@ -118,7 +118,7 @@ export default function Hospitality() {
           </div>
         </div>
 
-        <section className="bg-forest p-16 md:p-32 rounded-[5rem] text-white text-center space-y-12 shadow-2xl relative overflow-hidden">
+        <section className="bg-forest p-10 md:p-16 xl:p-32 rounded-[3rem] xl:rounded-[5rem] text-white text-center space-y-10 xl:space-y-12 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gold rounded-full blur-[200px]"></div>
           </div>
