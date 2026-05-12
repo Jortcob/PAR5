@@ -103,7 +103,7 @@ export default function Home() {
                 desc: "Optimice su handicap con Trackman 4 y sesiones Executive de alta eficiencia.",
                 to: "/executive-golf",
                 cta: "Mejorar su Juego",
-                img: "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80",
+                img: "/Press_release_photo.jpg",
               },
               {
                 title: "Principiante",
@@ -111,7 +111,7 @@ export default function Home() {
                 desc: "Empiece con el método PAR5. Diversión, técnica y resultados garantizados.",
                 to: "/academia",
                 cta: "Aprender Golf",
-                img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
+                img: "/Family_playing.jpg",
               },
               {
                 title: "Empresa / Grupo",
@@ -119,7 +119,7 @@ export default function Home() {
                 desc: "Afterworks, team building y eventos sociales en un ambiente exclusivo.",
                 to: "/eventos",
                 cta: "Organizar Evento",
-                img: "https://images.unsplash.com/photo-1533219057257-4bb9ed5d2cc6?auto=format&fit=crop&q=80",
+                img: "/Player_focus.jpg",
               },
             ].map((card, idx) => (
               <motion.div
@@ -222,13 +222,13 @@ export default function Home() {
                 id: "beneficios-golf-indoor",
                 title: "Beneficios del Golf Indoor",
                 category: "Entrenamiento",
-                img: "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop",
+                img: "info_trackman4.jpg",
               },
               {
                 id: "mejorar-swing-en-casa",
                 title: "Mejore su swing este verano",
                 category: "Consejos",
-                img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop ",
+                img: "Player_swinging.jpg",
               },
             ].map((post, idx) => (
               <motion.div

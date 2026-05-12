@@ -24,8 +24,7 @@ const articles = [
       "5 Beneficios del Golf Indoor que no conocía (y por qué Sevilla es el lugar ideal)",
     excerpt:
       "Desde la consistencia del clima hasta el análisis profundo de cada swing, el golf indoor está redefiniendo el entrenamiento.",
-    image:
-      "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop",
+    image: "/info_trackman4.jpg",
     date: "24 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Entrenamiento",
@@ -36,8 +35,7 @@ const articles = [
       "Cómo mejorar su swing este verano: Guía definitiva para golfistas en Sevilla",
     excerpt:
       "No deje que la temporada baja afecte su hándicap. Le mostramos los mejores ejercicios para mantenerse en forma.",
-    image:
-      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
+    image: "/Player_swinging.jpg",
     date: "15 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Consejos",

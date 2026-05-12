@@ -48,8 +48,7 @@ export default function Events() {
         "Entrega de trofeos",
         "Streaming de resultados",
       ],
-      image:
-        "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2076&auto=format&fit=crop",
+      image: "/Smiling_golfers.jpg",
     },
     {
       id: "afterwork",
@@ -77,7 +76,7 @@ export default function Events() {
       <section className="relative min-h-[620px] xl:min-h-[80vh] flex items-center justify-center overflow-hidden bg-forest pt-32 pb-20">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2069&auto=format&fit=crop"
+            src="/BALL_AND_IRON.jpg"
             className="w-full h-full object-cover opacity-30 bg-fixed"
             alt="Corporate Events"
             referrerPolicy="no-referrer"

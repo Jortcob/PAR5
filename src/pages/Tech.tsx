@@ -47,7 +47,7 @@ export default function Tech() {
       <section className="relative min-h-[720px] xl:min-h-screen flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80"
+            src="/Press_release_photo.jpg"
             className="w-full h-full object-cover opacity-20"
             alt="Trackman Technology"
             referrerPolicy="no-referrer"
@@ -70,9 +70,9 @@ export default function Tech() {
               <span className="text-gold italic font-light">del Tour</span>.
             </h1>
             <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-12 md:mb-16 border-l border-gold/30 pl-6 md:pl-10">
-              No es solo un simulador. Es la herramienta de medición más
-              precisa del golf moderno, utilizada en academias, fitting y
-              entrenamiento de alto rendimiento para perfeccionar su juego.
+              No es solo un simulador. Es la herramienta de medición más precisa
+              del golf moderno, utilizada en academias, fitting y entrenamiento
+              de alto rendimiento para perfeccionar su juego.
             </p>
             <Link
               to="/contacto"
@@ -96,7 +96,7 @@ export default function Tech() {
             >
               <div className="aspect-square rounded-[3rem] xl:rounded-[4rem] overflow-hidden shadow-2xl bg-forest">
                 <img
-                  src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80"
+                  src="/BALL_AND_IRON.jpg"
                   className="w-full h-full object-cover grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-1000"
                   alt="Trackman Radar"
                   referrerPolicy="no-referrer"
@@ -240,7 +240,7 @@ export default function Tech() {
             <div className="lg:w-1/2">
               <div className="rounded-[4rem] overflow-hidden shadow-2xl border border-forest/5">
                 <img
-                  src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80"
+                  src="/Pitch.jpg"
                   className="w-full h-full object-cover"
                   alt="Golf Course Software"
                   referrerPolicy="no-referrer"

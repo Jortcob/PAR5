@@ -73,7 +73,7 @@ export default function Contact() {
       <section className="relative min-h-[560px] lg:min-h-[620px] flex items-center bg-forest overflow-hidden pt-32 pb-20 md:py-0">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
-            src="https://images.unsplash.com/photo-1416339442236-8ceb164046f8?auto=format&fit=crop&q=80"
+            src="/Happy_golfers.jpg"
             className="w-full h-full object-cover"
             alt="Contact Context"
             referrerPolicy="no-referrer"

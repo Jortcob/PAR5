@@ -44,8 +44,7 @@ const articlesContent = {
   "beneficios-golf-indoor": {
     title:
       "5 Beneficios del Golf Indoor que no conocías (y por qué Sevilla es el lugar ideal)",
-    image:
-      "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop",
+    image: "/info_trackman4.jpg",
     date: "24 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Entrenamiento",
@@ -73,8 +72,7 @@ const articlesContent = {
   "mejorar-swing-en-casa": {
     title:
       "Cómo mejorar su swing este invierno: Guía definitiva para golfistas en Sevilla",
-    image:
-      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
+    image: "/Player_swinging.jpg",
     date: "15 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Consejos",
@@ -370,9 +368,9 @@ export default function Article() {
                 <br /> empieza aquí.
               </h3>
               <p className="text-white/40 max-w-2xl mx-auto text-xl font-light leading-relaxed">
-                No deje que su juego se detenga. Reserve hoy mismo su sesión
-                con Trackman 4 y experimente una nueva forma de entrenar golf
-                indoor en Sevilla.
+                No deje que su juego se detenga. Reserve hoy mismo su sesión con
+                Trackman 4 y experimente una nueva forma de entrenar golf indoor
+                en Sevilla.
               </p>
               <div className="pt-10">
                 <Link

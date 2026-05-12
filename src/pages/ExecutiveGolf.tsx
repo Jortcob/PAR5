@@ -48,12 +48,6 @@ export default function ExecutiveGolf() {
       {/* Hero Section */}
       <section className="relative min-h-[720px] xl:min-h-[90vh] flex items-center bg-forest overflow-hidden py-24">
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1587174486073-ae5e5cff475f?q=80&w=2076&auto=format&fit=crop"
-            className="w-full h-full object-cover opacity-30"
-            alt="Executive Golf Simulator"
-            referrerPolicy="no-referrer"
-          />
           <div className="absolute inset-0 bg-linear-to-b from-forest/80 via-forest/40 to-forest"></div>
         </div>
 
@@ -181,7 +175,7 @@ export default function ExecutiveGolf() {
             >
               <div className="aspect-[4/5] rounded-[3rem] xl:rounded-[4rem] overflow-hidden shadow-2xl relative border border-white/10">
                 <img
-                  src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2000&auto=format&fit=crop"
+                  src="/executive_player.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-all duration-[2s]"
                   alt="Executive Indoor Golf Experience"
                   referrerPolicy="no-referrer"

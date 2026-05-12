@@ -1,89 +1,15 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router-dom";
-import {
-  Target,
-  Users,
-  Zap,
-  BookOpen,
-  ChevronRight,
-  Award,
-  Dumbbell,
-  BarChart3,
-  GraduationCap,
-  X,
-} from "lucide-react";
+import { Target, Users, Zap, ChevronRight, Award, X } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
-
-const programs = [
-  {
-    icon: <Users className="w-6 h-6" />,
-    title: "PAR5 START",
-    description:
-      "Diseñado para principiantes que buscan una base sólida desde el primer día. Evite los vicios y aprenda con datos.",
-    features: [
-      "Clases en grupo reducidos",
-      "Metodología propia PAR5",
-      "Seguimiento con Trackman 4",
-    ],
-  },
-  {
-    icon: <Target className="w-6 h-6" />,
-    title: "PAR5 IMPROVE",
-    description:
-      "Para jugadores que buscan bajar de handicap. Analizamos su swing frame a frame para encontrar la máxima eficiencia.",
-    features: [
-      "Análisis biomecánico",
-      "Plan de entrenamiento personalizado",
-      "Mejora de distancias y precisión",
-    ],
-  },
-  {
-    icon: <Award className="w-6 h-6" />,
-    title: "PROFESIONAL / JUNIOR",
-    description:
-      "Programas de alto rendimiento para competición. Forjamos el futuro del golf en Sevilla.",
-    features: [
-      "Preparación para torneos",
-      "Estadísticas avanzadas",
-      "Psicología del juego",
-    ],
-  },
-  {
-    icon: <Zap className="w-6 h-6" />,
-    title: "CLASES PARTICULARES",
-    description:
-      "Entrenamiento 1 a 1 totalmente personalizado para enfocarnos en sus objetivos específicos y eliminar debilidades.",
-    features: [
-      "Video análisis HD 4K",
-      "Acceso a datos de swing",
-      "Flexibilidad absoluta",
-    ],
-  },
-];
-
-const technologies = [
-  {
-    title: "Trackman 4",
-    description:
-      "El estándar de oro en el PGA Tour. Medimos cada parámetro de su golpe con precisión milimétrica para resultados garantizados.",
-    img: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
-  },
-  {
-    title: "Análisis 4K High Speed",
-    description:
-      "Cámaras de alta velocidad que capturan cada micro-movimiento de su swing para una corrección visual inmediata y efectiva.",
-    img: "https://images.unsplash.com/photo-1622322062635-4340d046903f?auto=format&fit=crop&q=80",
-  },
-];
 
 const academyInsightCards = [
   {
     label: "Biomechanical Scan",
     title: "Análisis biomecánico del swing",
-    image:
-      "https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80",
+    image: "/Player_hitting.jpg",
     imageFit: "cover",
     paragraphs: [
       "Estudiamos la postura, la rotación, el plano del palo y la secuencia corporal para detectar qué está limitando la regularidad de su golpe.",
@@ -93,8 +19,7 @@ const academyInsightCards = [
   {
     label: "TrackMan 4 Data",
     title: "Precisión en cada golpe",
-    image:
-      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80",
+    image: "/RANGE_SCREENS.jpg",
     imageFit: "cover",
     paragraphs: [
       "Trackman 4 mide datos de bola y palo en tiempo real: velocidad, ángulo de lanzamiento, spin, trayectoria, dispersión y eficiencia del impacto.",
@@ -132,12 +57,6 @@ export default function Academy() {
       {/* Hero Section - Elite Professional Focus */}
       <section className="relative min-h-[760px] xl:min-h-screen flex items-center bg-forest pt-32 pb-20 md:py-20">
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1540304453412-25492f392261?auto=format&fit=crop&q=80"
-            alt="Elite Professional Golfer"
-            className="w-full h-full object-cover scale-105"
-            referrerPolicy="no-referrer"
-          />
           {/* Capas de degradado para profundidad y legibilidad elitista */}
           <div className="absolute inset-0 bg-linear-to-r from-forest via-forest/40 to-transparent opacity-90" />
           <div className="absolute inset-0 bg-linear-to-t from-forest via-transparent to-transparent opacity-70" />
@@ -160,7 +79,10 @@ export default function Academy() {
               <h1 className="text-5xl md:text-8xl xl:text-9xl font-serif text-white mb-10 leading-[0.95] tracking-tighter">
                 Academia <br />
                 <span className="mt-4 flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-5">
-                  <Logo className="h-12 md:h-20 xl:h-24 w-auto" variant="light" />
+                  <Logo
+                    className="h-12 md:h-20 xl:h-24 w-auto"
+                    variant="light"
+                  />
                   <span className="text-gold font-light italic text-4xl md:text-7xl xl:text-8xl">
                     Sevilla
                   </span>
@@ -308,7 +230,7 @@ export default function Academy() {
                 aria-label="Ver información sobre análisis biomecánico"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&q=80"
+                  src="/Player_hitting.jpg"
                   className="w-full h-full object-cover grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-1000 scale-110 group-hover:scale-100"
                   alt="Swing Analysis Detail"
                   referrerPolicy="no-referrer"
@@ -331,7 +253,7 @@ export default function Academy() {
                   aria-label="Ver información sobre tecnología Trackman"
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&q=80"
+                    src="/RANGE_SCREENS.jpg"
                     className="w-full h-full object-cover"
                     alt="Precision"
                     referrerPolicy="no-referrer"
@@ -389,7 +311,7 @@ export default function Academy() {
               className="col-span-12 md:col-span-8 group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 xl:p-16 flex flex-col justify-between hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
               <img
-                src="https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&q=80"
+                src="/BALL_AND_IRON.jpg"
                 alt="Formación Grupal"
                 className="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity"
                 referrerPolicy="no-referrer"
