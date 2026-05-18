@@ -4,10 +4,7 @@ import {
   Clock,
   Coffee,
   ShieldCheck,
-  Trophy,
-  ChevronRight,
   Zap,
-  Target,
   BarChart3,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -77,12 +74,6 @@ export default function ExecutiveGolf() {
               >
                 Reservar Sesión
               </Link>
-              <Link
-                to="/contacto"
-                className="btn-outline !border-white/20 !text-white hover:!bg-white hover:!text-forest !px-16 !py-5 !text-[11px]"
-              >
-                Solicitar Factura Empresa
-              </Link>
             </div>
           </motion.div>
         </div>
@@ -150,8 +141,8 @@ export default function ExecutiveGolf() {
               </div>
               <ul className="space-y-6 xl:space-y-10">
                 {[
-                  "Acceso preferente y parking VIP.",
-                  "Simulador pre-configurado con su perfil Trackman.",
+                  "Parking accesible.",
+                  "Simulador pre-configurado con su perfil TRACKMAN IO.",
                   "Palos limpios y bolas premium listas.",
                   "Servicio de bar directo a su puesto de juego.",
                   "Resumen de métricas automático.",

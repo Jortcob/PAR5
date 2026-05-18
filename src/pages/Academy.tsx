@@ -22,12 +22,12 @@ const academyInsightCards = [
     image: "/RANGE_SCREENS.jpg",
     imageFit: "cover",
     paragraphs: [
-      "Trackman 4 mide datos de bola y palo en tiempo real: velocidad, ángulo de lanzamiento, spin, trayectoria, dispersión y eficiencia del impacto.",
+      "TRACKMAN IO mide datos de bola y palo en tiempo real: velocidad, ángulo de lanzamiento, spin, trayectoria, dispersión y eficiencia del impacto.",
       "Esta lectura permite comparar lo que el jugador siente con lo que realmente ocurre en el impacto, reduciendo la incertidumbre y acelerando la toma de decisiones técnicas.",
     ],
   },
   {
-    label: "Trackman Verified",
+    label: "TRACKMAN IO Verified",
     title: "Tecnología de Tour",
     image: "/Trackman4iO-1200x820.png",
     imageFit: "contain",
@@ -250,7 +250,7 @@ export default function Academy() {
                   type="button"
                   onClick={() => setSelectedInsight(academyInsightCards[1])}
                   className="h-[250px] sm:h-2/3 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl relative cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold"
-                  aria-label="Ver información sobre tecnología Trackman"
+                  aria-label="Ver información sobre tecnología TRACKMAN IO"
                 >
                   <img
                     src="/RANGE_SCREENS.jpg"
@@ -267,7 +267,7 @@ export default function Academy() {
                   aria-label="Ver información sobre tecnología de Tour"
                 >
                   <span className="text-[9px] md:text-[10px] uppercase font-bold tracking-[0.3em]">
-                    Trackman Verified
+                    TRACKMAN IO Verified
                   </span>
                   <h4 className="text-2xl md:text-3xl font-serif leading-[1.1] mt-2">
                     Tecnología <br />

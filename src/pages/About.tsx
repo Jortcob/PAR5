@@ -8,7 +8,7 @@ export default function About() {
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Sobre Nosotros | PAR5 Sevilla"
-        description="Conozca PAR 5 Sevilla, centro de golf indoor de alta tecnología en Camas con simuladores Trackman 4 y una experiencia premium."
+        description="Conozca PAR 5 Sevilla, centro de golf indoor de alta tecnología en Camas con simuladores TRACKMAN IO y una experiencia premium."
         canonical="/sobre-nosotros"
       />
 
@@ -58,7 +58,7 @@ export default function About() {
                   4
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-mate/30">
-                  Simuladores Trackman 4
+                  Simuladores TRACKMAN IO
                 </span>
               </div>
             </div>
@@ -86,7 +86,7 @@ export default function About() {
             {
               title: "Tecnología",
               icon: ShieldCheck,
-              desc: "Equipados con Trackman 4, el estándar de oro en el golf.",
+              desc: "Equipados con TRACKMAN IO, el estándar de oro en el golf.",
             },
             {
               title: "Ubicación",
@@ -134,7 +134,7 @@ export default function About() {
             <p className="text-white/50 text-xl leading-relaxed font-light">
               PAR 5 Sevilla nace con la ambición de convertirse en un espacio de
               referencia para el golf indoor en el área de Sevilla. Nuestra
-              apuesta por Trackman 4, la formación técnica y una hospitalidad
+              apuesta por TRACKMAN IO, la formación técnica y una hospitalidad
               cuidada crea un entorno pensado para quienes buscan mejorar su
               juego con datos, comodidad y atención personalizada.
             </p>
@@ -148,7 +148,7 @@ export default function About() {
               <div className="text-center space-y-4">
                 <div className="text-gold text-5xl font-serif">100%</div>
                 <div className="text-[9px] uppercase tracking-widest font-black text-white/40">
-                  Precisión Trackman
+                  Precisión TRACKMAN IO
                 </div>
               </div>
               <div className="text-center space-y-4">

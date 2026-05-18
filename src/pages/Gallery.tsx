@@ -5,7 +5,7 @@ export default function Gallery() {
   const images = [
     {
       src: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop",
-      title: "Simulador Trackman 4",
+      title: "Simulador TRACKMAN IO",
     },
     {
       src: "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?q=80&w=2076&auto=format&fit=crop",
@@ -41,7 +41,7 @@ export default function Gallery() {
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Galería | PAR5 Sevilla"
-        description="Explore las instalaciones, simuladores Trackman 4 y espacios premium de PAR 5 Sevilla."
+        description="Explore las instalaciones, simuladores TRACKMAN IO y espacios premium de PAR 5 Sevilla."
         canonical="/galeria"
       />
 

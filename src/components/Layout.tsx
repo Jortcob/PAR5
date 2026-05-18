@@ -57,39 +57,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navLinks = [
     { name: "Inicio", path: "/" },
-    { name: "Academia", path: "/academia" },
     { name: "Empresas&nbsp;y<br/>Eventos", path: "/eventos" },
     { name: "Executive<br/>Golf", path: "/executive-golf" },
     { name: "Tarifas&nbsp;y<br/>Membresías", path: "/tarifas" },
     { name: "Tecnología", path: "/tecnologia" },
-    { name: "Bar&nbsp;&<br/>Shop", path: "/bar-shop" },
-    { name: "Comunidad", path: "/magazine" },
+    { name: "Bar", path: "/bar-shop" },
+    { name: "Comunidad", path: "/comunidad" },
     { name: "Sobre<br/>Nosotros", path: "/sobre-nosotros" },
     { name: "Contacto", path: "/contacto" },
   ];
 
-  const isHome = location.pathname === "/";
-  const isAcademy = location.pathname === "/academia";
-  const isArticle = location.pathname.startsWith("/magazine/");
-  const isExecutiveGolf = location.pathname === "/executive-golf";
-  const isBarShop = location.pathname === "/bar-shop";
-  const isEvents = location.pathname === "/eventos";
-  const isFees = location.pathname === "/tarifas";
-  const isTech = location.pathname === "/tecnologia";
-  const isAbout = location.pathname === "/sobre-nosotros";
-  const isContact = location.pathname === "/contacto";
-
-  // Solo usar nav transparente si estamos arriba de la página en rutas específicas
-  const useTransparentNav =
-    (isHome ||
-      isAcademy ||
-      isArticle ||
-      isExecutiveGolf ||
-      isBarShop ||
-      isEvents ||
-      isTech ||
-      isContact) &&
-    !scrolled;
+  const useTransparentNav = !scrolled;
 
   return (
     <div className="min-h-screen font-sans bg-offwhite text-mate">

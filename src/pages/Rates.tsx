@@ -7,64 +7,39 @@ import SEO from "../components/SEO";
 export default function Rates() {
   const memberships = [
     {
-      name: "SOCIO PAR5",
-      price: "49€",
-      detail: "Socio Entrenamiento",
+      name: "MEMBRESÍA PAR5",
+      price: "30€",
+      detail: "Acceso mensual",
       features: [
-        "2 Horas Trackman / mes",
-        "Tarifa Socio en horas extra",
-        "Descuento en Academia",
-        "Parking privado gratuito",
-        "Acceso a Torneos Sociales",
+        "Acceso a tarifa socio",
+        "10% en comidas y bebidas",
+        "Prioridad en eventos",
       ],
     },
     {
-      name: "SOCIO PREMIUM",
-      price: "139€",
-      detail: "Socio de Alto Rendimiento",
+      name: "MEMBRESÍA PAR5 PLUS",
+      price: "60€",
+      detail: "Acceso mensual plus",
       features: [
-        "8 Horas Trackman / mes",
-        "Tarifa Socio en horas extra",
-        "Análisis biomecánico semestral",
-        "Reserva prioritaria de simulador",
-        "Taquilla privada incluida",
-      ],
-    },
-    {
-      name: "SOCIO FAMILIAR",
-      price: "79€",
-      detail: "Hasta 3 miembros",
-      features: [
-        "4 Horas Trackman / mes total",
-        "Tarifa Socio para la familia",
-        "Escuela Junior incluida",
-        "Parking privado gratuito",
-        "Eventos familiares exclusivos",
+        "Acceso a tarifa socio",
+        "10% en comidas y bebidas",
+        "Prioridad en eventos",
+        "Acceso anticipado",
+        "2h simulador al mes",
       ],
     },
   ];
 
-  const greenFees = [
-    { name: "1 Hora (Mañanas)", price: "25€", detail: "L-V hasta las 14:00" },
-    { name: "1 Hora (Tardes)", price: "35€", detail: "L-V desde las 14:00" },
-    {
-      name: "Fin de Semana",
-      price: "40€",
-      detail: "Sábados, Domingos y Festivos",
-    },
-  ];
-
-  const bonos = [
-    { name: "Bono 5 Horas", price: "150€", detail: "30€ / hora" },
-    { name: "Bono 10 Horas", price: "280€", detail: "28€ / hora" },
-    { name: "Bono 20 Horas", price: "500€", detail: "25€ / hora" },
+  const hourlyPrices = [
+    { name: "No Socios", price: "45€", detail: "Precio por hora" },
+    { name: "Socios", price: "30€", detail: "Precio por hora" },
   ];
 
   return (
     <div className="pt-32 pb-24 xl:pb-40 px-6 bg-offwhite min-h-screen">
       <SEO
         title="Tarifas y Membresías | PAR5 Sevilla"
-        description="Consulte nuestras tarifas de green fee indoor, bonos de entrenamiento y planes de membresía. Únase al club de golf más exclusivo de Sevilla."
+        description="Consulte nuestras tarifas por hora y planes de membresía. Únase al club de golf indoor PAR5 Sevilla."
         canonical="/tarifas"
       />
       <div className="max-w-7xl mx-auto">
@@ -77,12 +52,26 @@ export default function Rates() {
             <span className="text-gold italic font-light">su pasión</span>
           </h1>
           <p className="text-mate/60 max-w-2xl mx-auto font-light text-lg">
-            Seleccione el plan que mejor se adapte a sus objetivos. Desde
-            sesiones esporádicas hasta membresías de alto rendimiento.
+            Elija entre sesiones por hora o membresías con tarifa socio,
+            ventajas en bar y prioridad en eventos.
           </p>
         </div>
 
-        {/* Sección de Membresía */}
+        <div className="offer-pulse mb-16 xl:mb-24 max-w-4xl mx-auto bg-gold text-forest rounded-[2.5rem] px-8 py-10 md:px-12 md:py-12 shadow-2xl relative overflow-hidden text-center">
+          <div className="absolute inset-0 bg-linear-to-r from-white/25 via-transparent to-white/10"></div>
+          <div className="relative z-10 space-y-4">
+            <span className="text-[10px] uppercase tracking-[0.5em] font-black opacity-60">
+              Oferta inicial
+            </span>
+            <h2 className="text-3xl md:text-5xl font-serif tracking-tighter">
+              25 primeros socios al 50%
+            </h2>
+            <p className="text-sm md:text-base font-bold uppercase tracking-[0.2em] opacity-70">
+              Acceso anticipado
+            </p>
+          </div>
+        </div>
+
         <div className="mb-24 xl:mb-40">
           <div className="flex items-center gap-6 mb-12">
             <div className="h-px flex-grow bg-forest/10"></div>
@@ -91,7 +80,7 @@ export default function Rates() {
             </h2>
             <div className="h-px flex-grow bg-forest/10"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left max-w-5xl mx-auto">
             {memberships.map((plan, idx) => (
               <motion.div
                 key={plan.name}
@@ -103,7 +92,7 @@ export default function Rates() {
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-700"></div>
                 <div className="absolute top-8 right-8 z-10 opacity-20 group-hover:opacity-30 transition-opacity pointer-events-none">
-                  <Logo className="h-6 md:h-7 w-auto" variant="dark" />
+                  <Logo className="h-6 md:h-7 w-auto" variant="light" />
                 </div>
                 <div className="mb-10 relative z-10 pr-20 xl:pr-28">
                   <h3 className="text-2xl xl:text-3xl font-serif text-forest mb-4">
@@ -144,31 +133,27 @@ export default function Rates() {
               </motion.div>
             ))}
           </div>
-          <p className="mt-12 text-center text-mate/40 text-[10px] uppercase tracking-widest font-bold">
-            * CUOTA DE ALTA: 40€ (Exenta con pago semestral)
-          </p>
         </div>
 
-        {/* Green Fees & Bonos */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
+        <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="space-y-12"
           >
-            <div className="space-y-6">
+            <div className="space-y-6 text-center">
               <h2 className="text-4xl font-serif text-forest">
-                Green Fee Indoor
+                Precios por Hora
               </h2>
               <p className="text-mate/60 font-light leading-relaxed">
-                Reserve su hora de simulación y entrene con los mismos datos que
-                los profesionales.
+                Reserve su hora de simulación y entrene con datos de alto
+                rendimiento en TRACKMAN IO.
               </p>
             </div>
 
-            <div className="space-y-6">
-              {greenFees.map((item) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {hourlyPrices.map((item) => (
                 <div
                   key={item.name}
                   className="bg-white p-8 rounded-[2.5rem] flex items-center justify-between border border-forest/5 hover:shadow-xl transition-all"
@@ -188,43 +173,8 @@ export default function Rates() {
               ))}
             </div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-12"
-          >
-            <div className="space-y-6">
-              <h2 className="text-4xl font-serif text-forest">
-                Bonos Entrenamiento
-              </h2>
-              <p className="text-mate/60 font-light leading-relaxed">
-                Ahorre en sus sesiones comprando packs de horas. Sin caducidad y
-                totalmente transferibles.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              {bonos.map((item) => (
-                <div
-                  key={item.name}
-                  className="bg-gold p-8 rounded-[2.5rem] flex items-center justify-between text-forest hover:bg-gold-hover transition-all shadow-lg"
-                >
-                  <div>
-                    <h4 className="text-xl font-serif mb-1">{item.name}</h4>
-                    <p className="text-forest/60 text-[10px] uppercase font-bold tracking-widest">
-                      {item.detail}
-                    </p>
-                  </div>
-                  <div className="text-3xl font-serif">{item.price}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
 
-        {/* CTA Final */}
         <div className="mt-24 xl:mt-40 p-10 xl:p-16 bg-forest text-white rounded-[3rem] xl:rounded-[4rem] flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-12 shadow-2xl relative overflow-hidden text-center md:text-left">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
           <div className="flex flex-col md:flex-row items-center gap-10 relative z-10 w-full lg:w-auto">

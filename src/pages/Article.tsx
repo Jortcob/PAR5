@@ -14,18 +14,18 @@ import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 
 const articlesContent = {
-  "trackman-4-tecnologia-pga": {
+  "trackman-io-tecnologia-pga": {
     title:
-      "Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología",
+      "TRACKMAN IO: Por qué los profesionales del PGA Tour confían en esta tecnología",
     image: "/c3d6d873-5691-4760-9459-b8825eec22fd.png",
     date: "28 Mar, 2026",
     author: "Equipo PAR 5",
     category: "Tecnología",
     content: `
-      <p>El golf indoor ha dejado de ser una alternativa para los días de lluvia para convertirse en el estándar de oro del entrenamiento profesional. En el corazón de esta revolución se encuentra el <strong>Trackman 4</strong>, el radar de doble tecnología que ha cambiado las reglas del juego.</p>
+      <p>El golf indoor ha dejado de ser una alternativa para los días de lluvia para convertirse en el estándar de oro del entrenamiento profesional. En el corazón de esta revolución se encuentra el <strong>TRACKMAN IO</strong>, el radar de doble tecnología que ha cambiado las reglas del juego.</p>
       
-      <h2>¿Qué hace único al Trackman 4?</h2>
-      <p>A diferencia de otros simuladores, el Trackman 4 utiliza dos radares independientes. Uno se encarga de seguir la bola desde el impacto hasta el aterrizaje, mientras que el otro analiza el movimiento de la cabeza del palo en el momento del impacto. Esta precisión milimétrica es lo que permite a jugadores como Tiger Woods o Rory McIlroy ajustar su swing con total confianza.</p>
+      <h2>¿Qué hace único al TRACKMAN IO?</h2>
+      <p>A diferencia de otros simuladores, el TRACKMAN IO utiliza dos radares independientes. Uno se encarga de seguir la bola desde el impacto hasta el aterrizaje, mientras que el otro analiza el movimiento de la cabeza del palo en el momento del impacto. Esta precisión milimétrica es lo que permite a jugadores como Tiger Woods o Rory McIlroy ajustar su swing con total confianza.</p>
       
       <blockquote>"La precisión no es una opción, es la base de la mejora constante en el golf moderno."</blockquote>
       
@@ -66,7 +66,7 @@ const articlesContent = {
       <p>Nuestro bar premium y la atmósfera exclusiva convierten cada sesión en una experiencia social única, lejos de las etiquetas rígidas de algunos clubes tradicionales.</p>
       
       <h2>5. Acceso a campos legendarios</h2>
-      <p>¿Quiere jugar en St Andrews o Pebble Beach sin salir de Sevilla? Trackman 4 le permite viajar por el mundo desde nuestras instalaciones en Camas.</p>
+      <p>¿Quiere jugar en St Andrews o Pebble Beach sin salir de Sevilla? TRACKMAN IO le permite viajar por el mundo desde nuestras instalaciones en Camas.</p>
     `,
   },
   "mejorar-swing-en-casa": {
@@ -80,7 +80,7 @@ const articlesContent = {
       <p>Mantener el ritmo de juego durante los meses de invierno es el mayor desafío para cualquier golfista. En Sevilla, aunque el invierno es suave, la falta de luz y la humedad pueden afectar su práctica. Aquí tiene nuestra guía para no perder el toque.</p>
       
       <h2>El enfoque en la técnica, no en la distancia</h2>
-      <p>El invierno es la temporada ideal para trabajar en los fundamentos. En PAR 5, recomendamos centrarse en el <em>tempo</em> y el equilibrio. Con el feedback de Trackman, puede ver si su secuencia de swing se mantiene estable incluso cuando no está en el campo.</p>
+      <p>El invierno es la temporada ideal para trabajar en los fundamentos. En PAR 5, recomendamos centrarse en el <em>tempo</em> y el equilibrio. Con el feedback de TRACKMAN IO, puede ver si su secuencia de swing se mantiene estable incluso cuando no está en el campo.</p>
       
       <blockquote>"El invierno es la pretemporada donde se ganan los torneos de primavera."</blockquote>
 
@@ -109,7 +109,7 @@ export default function Article() {
           Artículo no encontrado
         </h1>
         <Link
-          to="/magazine"
+          to="/comunidad"
           className="text-gold uppercase tracking-widest font-bold flex items-center justify-center gap-4"
         >
           <ArrowLeft size={18} /> Volver a la Comunidad
@@ -123,7 +123,7 @@ export default function Article() {
       <SEO
         title={article.title}
         description={`${article.category} PAR 5 Sevilla: ${article.title}`}
-        canonical={`/magazine/${id}`}
+        canonical={`/comunidad/${id}`}
         ogType="article"
         ogImage={article.image}
       />
@@ -158,7 +158,7 @@ export default function Article() {
           {/* Meta superior izquierda (Escritorio) */}
           <div className="hidden xl:flex absolute left-6 top-32 flex-col gap-10 items-start">
             <Link
-              to="/magazine"
+              to="/comunidad"
               className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black hover:text-gold transition-all group"
             >
               <ArrowLeft
@@ -192,7 +192,7 @@ export default function Article() {
             {/* Meta solo para móviles */}
             <div className="lg:hidden flex flex-col items-center gap-8 mb-12">
               <Link
-                to="/magazine"
+                to="/comunidad"
                 className="inline-flex items-center gap-4 text-white/50 text-[10px] uppercase tracking-[0.5em] font-black"
               >
                 <ArrowLeft size={14} /> Volver a la Comunidad
@@ -293,9 +293,9 @@ export default function Article() {
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 
-            <div className="mt-20 xl:mt-32 pt-12 xl:pt-20 border-t border-forest/10 flex flex-col md:flex-row items-center justify-between gap-12 xl:gap-16">
+            <div className="mt-20 xl:mt-32 pt-12 xl:pt-20 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-12 xl:gap-16">
               <div className="space-y-6">
-                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">
+                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-white/35">
                   Temas relacionados
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -303,12 +303,12 @@ export default function Article() {
                     "GolfIndoor",
                     "Tecnología",
                     "Sevilla",
-                    "Trackman4",
+                    "TRACKMAN IO",
                     "EliteTraining",
                   ].map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] uppercase tracking-widest font-bold text-forest bg-forest/5 px-6 py-3 rounded-full hover:bg-gold hover:text-white transition-all cursor-pointer"
+                      className="text-[10px] uppercase tracking-widest font-bold text-white/80 bg-white/5 px-6 py-3 rounded-full hover:bg-gold hover:text-white transition-all cursor-pointer"
                     >
                       #{tag}
                     </span>
@@ -316,7 +316,7 @@ export default function Article() {
                 </div>
               </div>
               <div className="flex flex-col items-center md:items-end gap-6">
-                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-mate/30">
+                <p className="text-[10px] uppercase tracking-[0.4em] font-black text-white/35">
                   ¿Le ha gustado?
                 </p>
                 <div className="flex gap-4">
@@ -339,7 +339,7 @@ export default function Article() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-14 h-14 rounded-full border border-forest/10 flex items-center justify-center text-forest hover:bg-forest hover:text-white transition-all shadow-xl shadow-forest/5"
+                      className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/70 hover:bg-gold hover:text-white transition-all shadow-xl shadow-forest/5"
                     >
                       <social.Icon size={20} />
                     </a>
@@ -369,7 +369,7 @@ export default function Article() {
               </h3>
               <p className="text-white/40 max-w-2xl mx-auto text-xl font-light leading-relaxed">
                 No deje que su juego se detenga. Reserve hoy mismo su sesión con
-                Trackman 4 y experimente una nueva forma de entrenar golf indoor
+                TRACKMAN IO y experimente una nueva forma de entrenar golf indoor
                 en Sevilla.
               </p>
               <div className="pt-10">

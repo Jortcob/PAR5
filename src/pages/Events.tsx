@@ -202,7 +202,7 @@ export default function Events() {
                   {
                     time: "20:00",
                     title: "Competición Team Building",
-                    desc: "Torneo social por equipos en simuladores Trackman 4.",
+                    desc: "Torneo social por equipos en simuladores TRACKMAN IO.",
                   },
                   {
                     time: "21:30",
@@ -243,7 +243,7 @@ export default function Events() {
               <div className="md:absolute md:-bottom-10 md:-left-10 mt-8 md:mt-0 glass-card p-8 md:p-12 md:max-w-sm z-20 shadow-2xl border border-white/20">
                 <p className="text-lg md:text-xl font-serif text-forest italic leading-relaxed">
                   "Fue el mejor evento de empresa que hemos organizado. La
-                  tecnología Trackman dejó a todos impresionados."
+                  tecnología TRACKMAN IO dejó a todos impresionados."
                 </p>
                 <div className="mt-8 flex items-center gap-6">
                   <div className="w-10 h-px bg-gold"></div>

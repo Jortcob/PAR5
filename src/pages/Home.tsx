@@ -1,13 +1,9 @@
 import { motion } from "motion/react";
 import {
   Trophy,
-  Users,
   Briefcase,
-  Hotel,
-  ChevronRight,
   ArrowRight,
   MapPin,
-  GraduationCap,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
@@ -18,7 +14,7 @@ export default function Home() {
     <div className="overflow-hidden">
       <SEO
         title="Golf Indoor Sevilla | El Futuro del Golf"
-        description="Centro de golf indoor de élite en Sevilla. Tecnología Trackman 4, simuladores profesionales, academia y eventos exclusivos."
+        description="Centro de golf indoor de élite en Sevilla. Tecnología TRACKMAN IO, simuladores profesionales y eventos exclusivos."
         canonical="/"
       />
       {/* Sección Hero con fondo de vídeo */}
@@ -54,7 +50,7 @@ export default function Home() {
               <br /> en Sevilla .
             </h1>
             <p className="text-white/70 text-lg md:text-xl mb-14 font-light max-w-2xl mx-auto leading-relaxed">
-              Simuladores Trackman 4, Academia Profesional y Ocio Premium en
+              Simuladores TRACKMAN IO y Ocio Premium en
               nuestras instalaciones en{" "}
               <span className="text-white font-bold">Vega de Triana</span>.
             </p>
@@ -95,23 +91,15 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {[
               {
                 title: "Golfista Pro / Amateur",
                 icon: Trophy,
-                desc: "Optimice su handicap con Trackman 4 y sesiones Executive de alta eficiencia.",
+                desc: "Optimice su handicap con TRACKMAN IO y sesiones Executive de alta eficiencia.",
                 to: "/executive-golf",
                 cta: "Mejorar su Juego",
                 img: "/Press_release_photo.jpg",
-              },
-              {
-                title: "Principiante",
-                icon: GraduationCap,
-                desc: "Empiece con el método PAR5. Diversión, técnica y resultados garantizados.",
-                to: "/academia",
-                cta: "Aprender Golf",
-                img: "/Family_playing.jpg",
               },
               {
                 title: "Empresa / Grupo",
@@ -187,7 +175,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Últimas noticias de la sección Magazine */}
+      {/* Últimas noticias de la sección Comunidad */}
       <section className="py-24 md:py-32 xl:py-48 px-6 bg-offwhite relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gold/5 rounded-full blur-[150px] -z-10"></div>
         <div className="max-w-7xl mx-auto">
@@ -197,12 +185,12 @@ export default function Home() {
                 Cultura de Golf
               </span>
               <h2 className="text-5xl md:text-7xl xl:text-8xl font-serif text-forest leading-[0.9] tracking-tighter flex flex-col md:flex-row md:items-end gap-4">
-                <Logo className="h-14 md:h-24 w-auto" variant="dark" />
+                <Logo className="h-14 md:h-24 w-auto" variant="light" />
                 <span className="text-gold italic">Comunidad</span>
               </h2>
             </div>
             <Link
-              to="/magazine"
+              to="/comunidad"
               className="group flex items-center gap-6 text-[10px] font-black uppercase tracking-[0.4em] text-forest hover:text-gold transition-all"
             >
               Explorar toda la comunidad{" "}
@@ -213,8 +201,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
               {
-                id: "trackman-4-tecnologia-pga",
-                title: "Trackman 4: Tecnología PGA",
+                id: "trackman-io-tecnologia-pga",
+                title: "TRACKMAN IO: Tecnología PGA",
                 category: "Tecnología",
                 img: "c3d6d873-5691-4760-9459-b8825eec22fd.png",
               },
@@ -239,7 +227,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 className="group cursor-pointer"
               >
-                <Link to={`/magazine/${post.id}`}>
+                <Link to={`/comunidad/${post.id}`}>
                   <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden mb-8 xl:mb-10 shadow-2xl relative">
                     <img
                       src={post.img}
@@ -293,15 +281,15 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass-card p-12 text-center shadow-2xl border border-white/40"
+            className="p-12 text-center shadow-2xl border border-white/40 bg-white/95 backdrop-blur-xl rounded-[3rem]"
           >
             <div className="w-16 h-16 bg-forest rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl">
               <MapPin className="text-gold" size={32} />
             </div>
-            <h2 className="text-3xl font-serif text-forest mb-4">
+            <h2 className="text-3xl font-serif text-[#101820] mb-4">
               Encuéntrenos
             </h2>
-            <p className="text-mate/60 font-light mb-8">
+            <p className="text-[#101820]/70 font-light mb-8">
               Calle Averroes, 1, 41900, Vega de Triana, Sevilla
             </p>
             <a

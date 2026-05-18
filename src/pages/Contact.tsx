@@ -24,11 +24,7 @@ const faqs = [
   },
   {
     q: "¿Es necesario tener handicap para jugar?",
-    a: "En absoluto. PAR5 es el lugar perfecto para debutar en el golf sin la presión de un campo abierto. Nuestra Academia le ayudará a dar sus primeros pasos de manera divertida y técnica.",
-  },
-  {
-    q: "¿Cuál es la política de cancelación?",
-    a: "Las reservas pueden cancelarse o modificarse hasta 24 horas antes sin coste alguno. Para cancelaciones fuera de este plazo, consulte nuestras condiciones en el motor de reservas.",
+    a: "En absoluto. PAR5 es el lugar perfecto para debutar en el golf sin la presión de un campo abierto. Nuestro equipo le orientará para que disfrute desde el primer golpe.",
   },
 ];
 
@@ -107,7 +103,7 @@ export default function Contact() {
                 Directo al <span className="text-gold italic">objetivo</span>
               </h2>
               <p className="text-mate/50 text-xl font-light leading-relaxed">
-                No importa si tiene una duda técnica sobre Trackman o quiere
+                No importa si tiene una duda técnica sobre TRACKMAN IO o quiere
                 organizar un cierre de temporada para su club. Nuestro equipo
                 responde en menos de 24h.
               </p>
@@ -154,7 +150,7 @@ export default function Contact() {
                   </h4>
                   <p className="text-mate/40 text-sm font-light leading-relaxed font-sans">
                     info@par5golf.es <br />
-                    eventos@par5golf.es
+                    direccion@par5.es
                   </p>
                 </div>
               </div>
@@ -220,7 +216,6 @@ export default function Contact() {
                   >
                     <option>Información General</option>
                     <option>Empresas & Eventos</option>
-                    <option>Academia & Clases</option>
                     <option>Alta de Socio</option>
                     <option>Problemas con mi reserva</option>
                   </select>

@@ -22,8 +22,8 @@ export default function PoliticaPrivacidad() {
 
         <div className="space-y-12">
           <Section title="Responsable del tratamiento">
-            <p>Responsable: [Completar razón social o nombre fiscal]</p>
-            <p>NIF/CIF: [Completar]</p>
+            <p>Responsable: PAR 5 GOLF INDOOR</p>
+            <p>NIF/CIF: B27542232</p>
             <p>Domicilio: Calle Averroes, 1, 41900, Vega de Triana, Sevilla.</p>
             <p>Email de privacidad: info@par5golf.es</p>
           </Section>

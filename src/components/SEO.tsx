@@ -11,7 +11,7 @@ interface SEOProps {
 
 export default function SEO({ 
   title, 
-  description = "PAR 5 Sevilla - Centro Elite de Golf Indoor con tecnología Trackman 4. Academia profesional, eventos y ambiente exclusivo.", 
+  description = "PAR 5 Sevilla - Centro Elite de Golf Indoor con tecnología TRACKMAN IO, eventos y ambiente exclusivo.", 
   canonical, 
   ogType = 'website',
   ogImage = "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop"

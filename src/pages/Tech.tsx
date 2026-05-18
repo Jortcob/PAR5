@@ -38,8 +38,8 @@ export default function Tech() {
   return (
     <div className="bg-white min-h-screen">
       <SEO
-        title="Tecnología Trackman 4 | PAR5 Sevilla"
-        description="Descubra por qué Trackman 4 es el estándar de oro en el golf profesional. Precisión absoluta en cada golpe en nuestras instalaciones de Sevilla."
+        title="Tecnología TRACKMAN IO | PAR5 Sevilla"
+        description="Descubra por qué TRACKMAN IO es el estándar de oro en el golf profesional. Precisión absoluta en cada golpe en nuestras instalaciones de Sevilla."
         canonical="/tecnologia"
       />
 
@@ -49,7 +49,7 @@ export default function Tech() {
           <img
             src="/Press_release_photo.jpg"
             className="w-full h-full object-cover opacity-20"
-            alt="Trackman Technology"
+            alt="TRACKMAN IO Technology"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-linear-to-r from-forest via-forest/40 to-transparent"></div>
@@ -71,7 +71,7 @@ export default function Tech() {
             </h1>
             <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-12 md:mb-16 border-l border-gold/30 pl-6 md:pl-10">
               No es solo un simulador. Es la herramienta de medición más precisa
-              del golf moderno, utilizada en academias, fitting y entrenamiento
+              del golf moderno, utilizada en fitting y entrenamiento
               de alto rendimiento para perfeccionar su juego.
             </p>
             <Link
@@ -98,7 +98,7 @@ export default function Tech() {
                 <img
                   src="/BALL_AND_IRON.jpg"
                   className="w-full h-full object-cover grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-1000"
-                  alt="Trackman Radar"
+                  alt="TRACKMAN IO Radar"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -115,7 +115,7 @@ export default function Tech() {
 
             <div className="space-y-10 md:space-y-12 order-1 lg:order-2 text-center lg:text-left">
               <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-black block">
-                ¿Por qué Trackman?
+                ¿Por qué TRACKMAN IO?
               </span>
               <h2 className="text-4xl md:text-7xl font-serif text-forest tracking-tighter leading-tight">
                 Datos reales, <br />
@@ -123,7 +123,7 @@ export default function Tech() {
               </h2>
               <p className="text-mate/50 text-lg md:text-xl font-light leading-relaxed">
                 A diferencia de los simuladores convencionales basados en
-                cámaras, Trackman utiliza radar militar para medir lo que
+                cámaras, TRACKMAN IO utiliza radar militar para medir lo que
                 realmente sucede en el impacto. 40 parámetros de datos
                 capturados en cada swing.
               </p>
@@ -221,7 +221,7 @@ export default function Tech() {
               </h2>
               <p className="text-mate/50 text-xl font-light leading-relaxed">
                 Juegue en Pebble Beach, St Andrews o Valderrama sin salir de
-                Sevilla. El software Trackman Performance Studio ofrece la
+                Sevilla. El software TRACKMAN IO Performance Studio ofrece la
                 recreación más fiel del mundo.
               </p>
               <div className="pt-8">

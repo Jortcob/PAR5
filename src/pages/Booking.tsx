@@ -65,22 +65,22 @@ export default function Booking() {
               </div>
             </div>
 
-            <div className="pt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto opacity-40">
+            <div className="pt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">01</div>
-                <div className="text-[9px] uppercase tracking-widest font-black">
+                <div className="text-[9px] uppercase tracking-widest font-black text-white/70">
                   Elija su hora
                 </div>
               </div>
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">02</div>
-                <div className="text-[9px] uppercase tracking-widest font-black">
+                <div className="text-[9px] uppercase tracking-widest font-black text-white/70">
                   Confirma datos
                 </div>
               </div>
               <div className="text-center space-y-2">
                 <div className="text-gold text-lg font-serif">03</div>
-                <div className="text-[9px] uppercase tracking-widest font-black">
+                <div className="text-[9px] uppercase tracking-widest font-black text-white/70">
                   Pago seguro
                 </div>
               </div>

@@ -10,21 +10,20 @@ export default function AvisoLegal() {
     >
       <Section title="Titular del sitio web">
         <p>
-          Titular: <strong>[Completar razón social o nombre fiscal]</strong>
+          Titular: <strong>PAR 5 GOLF INDOOR</strong>
         </p>
-        <p>NIF/CIF: [Completar]</p>
+        <p>NIF/CIF: B27542232</p>
         <p>
           Domicilio: Calle Averroes, 1, 41900, Vega de Triana, Sevilla.
         </p>
         <p>Email: info@par5golf.es</p>
         <p>Teléfono: [Completar teléfono definitivo]</p>
-        <p>Datos registrales: [Completar si procede]</p>
       </Section>
 
       <Section title="Objeto">
         <p>
           Este sitio web ofrece información sobre los servicios de PAR5 Sevilla:
-          academia de golf, tecnología indoor, reservas, tarifas, eventos,
+          tecnología indoor, reservas, tarifas, eventos,
           comunidad, bar y tienda.
         </p>
       </Section>

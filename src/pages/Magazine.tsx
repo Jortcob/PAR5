@@ -8,9 +8,9 @@ import { sendNewsletterSubscription } from "../services/emailService";
 
 const articles = [
   {
-    id: "trackman-4-tecnologia-pga",
+    id: "trackman-io-tecnologia-pga",
     title:
-      "Trackman 4: Por qué los profesionales del PGA Tour confían en esta tecnología",
+      "TRACKMAN IO: Por qué los profesionales del PGA Tour confían en esta tecnología",
     excerpt:
       "Descubra cómo los datos de impacto y vuelo de bola en tiempo real pueden transformar su juego de forma radical.",
     image: "/c3d6d873-5691-4760-9459-b8825eec22fd.png",
@@ -68,9 +68,9 @@ export default function Magazine() {
   return (
     <div className="pt-24 md:pt-32 pb-24 xl:pb-40 px-6 bg-offwhite min-h-screen selection:bg-gold/30">
       <SEO
-        title="Comunidad y Magazine | PAR5 Sevilla"
+        title="Comunidad | PAR5 Sevilla"
         description="Artículos, consejos técnicos y cultura de golf indoor de PAR 5 Sevilla. Tecnología, entrenamiento y comunidad golfista en Camas."
-        canonical="/magazine"
+        canonical="/comunidad"
       />
 
       <div className="max-w-7xl mx-auto">
@@ -144,7 +144,7 @@ export default function Magazine() {
                 {articles[0].title}
               </h2>
               <Link
-                to={`/magazine/${articles[0].id}`}
+                to={`/comunidad/${articles[0].id}`}
                 className="group/btn inline-flex items-center gap-6 text-gold text-xs font-black uppercase tracking-[0.4em] transition-all"
               >
                 <span className="border-b-2 border-gold/0 group-hover/btn:border-gold transition-all pb-1">
@@ -169,7 +169,7 @@ export default function Magazine() {
               viewport={{ once: true }}
               className="group cursor-pointer"
             >
-              <Link to={`/magazine/${article.id}`}>
+              <Link to={`/comunidad/${article.id}`}>
                 <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden mb-8 xl:mb-12 shadow-2xl relative">
                   <img
                     src={article.image}

@@ -6,11 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://par5.es/academia</loc>
-    <lastmod>2026-05-11</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://par5.es/tarifas</loc>
     <lastmod>2026-05-11</lastmod>
     <priority>0.8</priority>
@@ -36,22 +31,22 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://par5.es/magazine</loc>
+    <loc>https://par5.es/comunidad</loc>
     <lastmod>2026-05-11</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://par5.es/magazine/trackman-4-tecnologia-pga</loc>
+    <loc>https://par5.es/comunidad/trackman-io-tecnologia-pga</loc>
     <lastmod>2026-05-11</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://par5.es/magazine/beneficios-golf-indoor</loc>
+    <loc>https://par5.es/comunidad/beneficios-golf-indoor</loc>
     <lastmod>2026-05-11</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://par5.es/magazine/mejorar-swing-en-casa</loc>
+    <loc>https://par5.es/comunidad/mejorar-swing-en-casa</loc>
     <lastmod>2026-05-11</lastmod>
     <priority>0.6</priority>
   </url>

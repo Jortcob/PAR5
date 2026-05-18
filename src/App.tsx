@@ -8,6 +8,8 @@ import {
   Routes,
   Route,
   useLocation,
+  Navigate,
+  useParams,
 } from "react-router-dom";
 import { useEffect, Suspense, lazy, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
@@ -16,7 +18,6 @@ import { Loader2 } from "lucide-react";
 
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import Academy from "./pages/Academy";
 const Events = lazy(() => import("./pages/Events"));
 const Rates = lazy(() => import("./pages/Rates"));
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -49,6 +50,50 @@ function ScrollToTop() {
   return null;
 }
 
+function InitialOfferPopup() {
+  const [open, setOpen] = useState(true);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-forest/80 px-6 backdrop-blur-md">
+      <div className="offer-pulse relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-gold p-8 text-center text-forest shadow-2xl md:p-12">
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-forest/10 text-forest transition-colors hover:bg-forest hover:text-white"
+          aria-label="Cerrar oferta inicial"
+        >
+          ×
+        </button>
+        <div className="space-y-5">
+          <span className="block text-[10px] font-black uppercase tracking-[0.5em] opacity-60">
+            Oferta inicial
+          </span>
+          <h2 className="font-serif text-4xl leading-tight tracking-tighter md:text-6xl">
+            25 primeros socios al 50%
+          </h2>
+          <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
+            Acceso anticipado
+          </p>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="mt-4 rounded-full bg-forest px-10 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-white transition-all hover:bg-white hover:text-forest"
+          >
+            Ver la web
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavigateToCommunityArticle() {
+  const { id } = useParams();
+  return <Navigate to={`/comunidad/${id || ""}`} replace />;
+}
+
 export default function App() {
   const [maintenance, setMaintenance] = useState<boolean | null>(null);
 
@@ -79,17 +124,23 @@ export default function App() {
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Layout>
+            <InitialOfferPopup />
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/academia" element={<Academy />} />
+              <Route path="/academia" element={<Navigate to="/" replace />} />
               <Route path="/eventos" element={<Events />} />
               <Route path="/tarifas" element={<Rates />} />
               <Route path="/galeria" element={<Gallery />} />
               <Route path="/reserva" element={<Booking />} />
               <Route path="/sobre-nosotros" element={<About />} />
               <Route path="/huespedes" element={<Hospitality />} />
-              <Route path="/magazine" element={<Magazine />} />
-              <Route path="/magazine/:id" element={<Article />} />
+              <Route path="/comunidad" element={<Magazine />} />
+              <Route path="/comunidad/:id" element={<Article />} />
+              <Route path="/magazine" element={<Navigate to="/comunidad" replace />} />
+              <Route
+                path="/magazine/:id"
+                element={<NavigateToCommunityArticle />}
+              />
               <Route path="/executive-golf" element={<ExecutiveGolf />} />
               <Route path="/tecnologia" element={<Tech />} />
               <Route path="/bar-shop" element={<BarShop />} />
