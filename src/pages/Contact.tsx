@@ -33,12 +33,15 @@ export default function Contact() {
   const [formStatus, setFormStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
+  const [formError, setFormError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setFormStatus("loading");
+    setFormError("");
 
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData(form);
 
     try {
       await sendContactMessage({
@@ -48,10 +51,16 @@ export default function Contact() {
         message: String(formData.get("message") || ""),
       });
 
-      e.currentTarget.reset();
+      form.reset();
       setFormStatus("success");
       setTimeout(() => setFormStatus("idle"), 5000);
     } catch (error) {
+      console.error("No se pudo enviar el formulario de contacto:", error);
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : "Revise la configuración de EmailJS.",
+      );
       setFormStatus("error");
       setTimeout(() => setFormStatus("idle"), 5000);
     }
@@ -266,7 +275,8 @@ export default function Contact() {
                       animate={{ opacity: 1, y: 0 }}
                       className="text-center text-[10px] text-red-500 font-black uppercase tracking-widest"
                     >
-                      No se pudo enviar el mensaje. Inténtelo de nuevo.
+                      {formError ||
+                        "No se pudo enviar el mensaje. Inténtelo de nuevo."}
                     </motion.p>
                   )}
                 </AnimatePresence>

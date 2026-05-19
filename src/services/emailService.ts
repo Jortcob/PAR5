@@ -108,9 +108,13 @@ export const sendContactMessage = async ({
   const { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY } = config;
   const newsletterTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "";
   const contactToEmail =
-    import.meta.env.VITE_EMAILJS_CONTACT_TO_EMAIL || "info@par5.es";
+    import.meta.env.VITE_EMAILJS_CONTACT_TO_EMAIL || "direccion@par5.es";
 
   if (newsletterTemplateId && TEMPLATE_ID === newsletterTemplateId) {
+    console.error(
+      "El formulario de contacto está usando la misma plantilla que newsletter.",
+      { templateId: TEMPLATE_ID },
+    );
     throw new Error(
       "El formulario de contacto está usando la plantilla de newsletter. Configura VITE_EMAILJS_CONTACT_TEMPLATE_ID con una plantilla de contacto distinta.",
     );
