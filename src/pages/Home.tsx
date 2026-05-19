@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import {
   Trophy,
   Briefcase,
+  GraduationCap,
   ArrowRight,
   MapPin,
 } from "lucide-react";
@@ -91,7 +92,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
               {
                 title: "Golfista Pro / Amateur",
@@ -100,6 +101,14 @@ export default function Home() {
                 to: "/executive-golf",
                 cta: "Mejorar su Juego",
                 img: "/Press_release_photo.jpg",
+              },
+              {
+                title: "Principiante",
+                icon: GraduationCap,
+                desc: "Empiece a jugar en un entorno cómodo, divertido y sin presión de campo abierto.",
+                to: "/reserva",
+                cta: "Empezar a Jugar",
+                img: "/Family_playing.jpg",
               },
               {
                 title: "Empresa / Grupo",

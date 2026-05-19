@@ -149,7 +149,7 @@ export default function Contact() {
                     Email
                   </h4>
                   <p className="text-mate/40 text-sm font-light leading-relaxed font-sans">
-                    info@par5golf.es <br />
+                    info@par5.es <br />
                     direccion@par5.es
                   </p>
                 </div>

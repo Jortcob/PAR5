@@ -55,7 +55,7 @@ export default function About() {
               <div className="relative">
                 <div className="absolute -left-4 top-0 w-px h-full bg-gold/30"></div>
                 <span className="text-5xl font-serif text-forest block mb-2">
-                  4
+                  2
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-mate/30">
                   Simuladores TRACKMAN IO
@@ -128,8 +128,8 @@ export default function About() {
               Visión de Futuro
             </span>
             <h2 className="text-4xl md:text-6xl xl:text-7xl font-serif leading-tight">
-              Impulsando el <span className="text-gold italic">Golf Indoor</span>{" "}
-              en Sevilla
+              Impulsando el{" "}
+              <span className="text-gold italic">Golf Indoor</span> en Sevilla
             </h2>
             <p className="text-white/50 text-xl leading-relaxed font-light">
               PAR 5 Sevilla nace con la ambición de convertirse en un espacio de
