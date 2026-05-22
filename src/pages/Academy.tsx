@@ -40,7 +40,7 @@ const academyInsightCards = [
 
 const whatsappCommunityUrl =
   import.meta.env.VITE_WHATSAPP_COMMUNITY_URL ||
-  "https://wa.me/34600000000?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+  "https://wa.me/34604901667?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
 
 export default function Academy() {
   const [selectedInsight, setSelectedInsight] = useState<

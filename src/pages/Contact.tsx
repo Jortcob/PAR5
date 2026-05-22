@@ -143,8 +143,7 @@ export default function Contact() {
                     Llamadas & WhatsApp
                   </h4>
                   <p className="text-mate/40 text-sm font-light leading-relaxed font-sans">
-                    +34 954 11 22 33 <br />
-                    +34 600 00 00 00
+                    +34 604 901 667
                   </p>
                 </div>
               </div>

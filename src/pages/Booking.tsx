@@ -5,8 +5,7 @@ import SEO from "../components/SEO";
 
 export default function Booking() {
   const golfManagerUrl =
-    import.meta.env.VITE_GOLF_MANAGER_URL ||
-    "https://par5.golfmanager.com/bookings";
+    import.meta.env.VITE_GOLF_MANAGER_URL || "https://eu.golfmanager.com/par5";
 
   return (
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
@@ -107,7 +106,7 @@ export default function Booking() {
                 ¿Necesita ayuda?
               </p>
               <p className="text-sm font-serif text-gold">
-                Soporte directo: +34 600 000 000
+                Soporte directo: +34 604 901 667
               </p>
             </div>
           </div>

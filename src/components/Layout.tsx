@@ -238,7 +238,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex gap-3 text-sm text-white/60">
                 <Phone size={18} className="text-gold shrink-0" />
-                <span>+34 954 00 00 00</span>
+                <span>+34 604 901 667</span>
               </div>
               <div className="flex gap-3 text-sm text-white/60">
                 <Mail size={18} className="text-gold shrink-0" />

@@ -169,7 +169,7 @@ export default function ComingSoon() {
         >
           <div className="flex items-center justify-center gap-10">
             <a
-              href="#"
+              href="https://www.instagram.com/par5golfsevilla/"
               className="text-white/40 hover:text-gold transition-colors"
             >
               <Instagram size={20} />
