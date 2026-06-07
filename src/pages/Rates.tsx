@@ -57,8 +57,8 @@ export default function Rates() {
           </p>
         </div>
 
-        <div className="offer-pulse mb-16 xl:mb-24 max-w-4xl mx-auto bg-gold text-forest rounded-[2.5rem] px-8 py-10 md:px-12 md:py-12 shadow-2xl relative overflow-hidden text-center">
-          <div className="absolute inset-0 bg-linear-to-r from-white/25 via-transparent to-white/10"></div>
+        <div className="offer-pulse mb-16 xl:mb-24 max-w-4xl mx-auto bg-gold text-forest rounded-[2.5rem] px-8 py-10 md:px-12 md:py-12 relative overflow-hidden text-center cursor-pointer transition-transform hover:scale-105" onClick={() => window.open('https://forms.par5.es', '_blank')}>
+          <div className="absolute inset-0 bg-linear-to-r from-white/0 via-transparent to-white/0"></div>
           <div className="relative z-10 space-y-4">
             <span className="text-[10px] uppercase tracking-[0.5em] font-black opacity-60">
               Oferta inicial

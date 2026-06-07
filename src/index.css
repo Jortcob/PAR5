@@ -95,7 +95,7 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   transform-origin: center;
   will-change: transform, box-shadow, filter;
   filter: brightness(1.6);
-  box-shadow: 0 0 55px rgba(255, 223, 128, 0.55);
+  box-shadow: none;
 }
 
 .reserve-pulse:hover {
@@ -120,8 +120,8 @@ main [class*="bg-white/90"] [class*="text-forest"] {
 .offer-pulse {
   animation: offerPulse 3s ease-in-out infinite;
   transform-origin: center;
-  filter: brightness(1.2);
-  box-shadow: 0 0 60px rgba(255, 223, 128, 0.45);
+  filter: brightness(1);
+  box-shadow: none;
 }
 
 .offer-pulse:hover {
@@ -132,11 +132,11 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   0%,
   100% {
     transform: scale(1);
-    box-shadow: 0 0 65px rgba(255, 223, 128, 0.65);
+    box-shadow: none;
   }
   50% {
     transform: scale(1.25);
-    box-shadow: 0 0 140px rgba(255, 223, 128, 0.85);
+    box-shadow: none;
   }
 }
 
@@ -144,11 +144,11 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   0%,
   100% {
     transform: scale(1);
-    box-shadow: 0 0 40px rgba(255, 223, 128, 0.32);
+    box-shadow: none;
   }
   50% {
     transform: scale(1.06);
-    box-shadow: 0 0 120px rgba(255, 223, 128, 0.6);
+    box-shadow: none;
   }
 }
 

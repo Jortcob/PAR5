@@ -56,8 +56,8 @@ function InitialOfferPopup() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-forest/80 px-6 backdrop-blur-md">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-gold p-8 text-center text-forest shadow-2xl md:p-12 offer-pulse">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-forest/20 px-6 backdrop-blur-md">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-gold p-8 text-center text-forest md:p-12 offer-pulse">
         <button
           type="button"
           onClick={() => setOpen(false)}
