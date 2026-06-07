@@ -183,8 +183,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </nav>
 
-      
-
       <main className={useTransparentNav || scrolled ? "" : "pt-20 lg:pt-32"}>
         {children}
       </main>
