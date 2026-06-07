@@ -85,20 +85,70 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   color: var(--color-forest) !important;
 }
 
-.offer-pulse {
-  animation: offerPulse 2.4s ease-in-out infinite;
+.reserve-pulse {
+  /* pulse effect only for the button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: reservePulse 1.2s ease-in-out infinite alternate;
+  animation-fill-mode: both;
   transform-origin: center;
+  will-change: transform, box-shadow, filter;
+  filter: brightness(1.6);
+  box-shadow: 0 0 55px rgba(255, 223, 128, 0.55);
+}
+
+.reserve-pulse:hover {
+  filter: brightness(1.8);
+}
+
+/* container wrapper for the reserve button — force transparency and allow visible shadows */
+.reserve-wrap {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+/* ensure pulse is visible above surrounding elements */
+.reserve-pulse {
+  position: relative;
+  z-index: 60;
+}
+
+.offer-pulse {
+  animation: offerPulse 3s ease-in-out infinite;
+  transform-origin: center;
+  filter: brightness(1.2);
+  box-shadow: 0 0 60px rgba(255, 223, 128, 0.45);
+}
+
+.offer-pulse:hover {
+  filter: brightness(1.3);
+}
+
+@keyframes reservePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 65px rgba(255, 223, 128, 0.65);
+  }
+  50% {
+    transform: scale(1.25);
+    box-shadow: 0 0 140px rgba(255, 223, 128, 0.85);
+  }
 }
 
 @keyframes offerPulse {
   0%,
   100% {
     transform: scale(1);
-    box-shadow: 0 25px 70px rgba(0, 195, 137, 0.16);
+    box-shadow: 0 0 40px rgba(255, 223, 128, 0.32);
   }
   50% {
-    transform: scale(1.025);
-    box-shadow: 0 35px 95px rgba(0, 195, 137, 0.3);
+    transform: scale(1.06);
+    box-shadow: 0 0 120px rgba(255, 223, 128, 0.6);
   }
 }
 

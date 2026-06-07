@@ -57,7 +57,7 @@ function InitialOfferPopup() {
 
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center bg-forest/80 px-6 backdrop-blur-md">
-      <div className="offer-pulse relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-gold p-8 text-center text-forest shadow-2xl md:p-12">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-gold p-8 text-center text-forest shadow-2xl md:p-12 offer-pulse">
         <button
           type="button"
           onClick={() => setOpen(false)}
@@ -76,13 +76,14 @@ function InitialOfferPopup() {
           <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
             Acceso anticipado
           </p>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="mt-4 rounded-full bg-forest px-10 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-white transition-all hover:bg-white hover:text-forest"
+          <a
+            href="https://forms.par5.es"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block rounded-full bg-forest px-10 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-white transition-all hover:bg-white hover:text-forest"
           >
-            Ver la web
-          </button>
+            Inscribite
+          </a>
         </div>
       </div>
     </div>
@@ -136,7 +137,10 @@ export default function App() {
               <Route path="/huespedes" element={<Hospitality />} />
               <Route path="/comunidad" element={<Magazine />} />
               <Route path="/comunidad/:id" element={<Article />} />
-              <Route path="/magazine" element={<Navigate to="/comunidad" replace />} />
+              <Route
+                path="/magazine"
+                element={<Navigate to="/comunidad" replace />}
+              />
               <Route
                 path="/magazine/:id"
                 element={<NavigateToCommunityArticle />}

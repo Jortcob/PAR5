@@ -120,10 +120,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 md:gap-4 shrink-0 lg:ml-4 xl:ml-8">
+          <div className="flex items-center gap-3 md:gap-4 shrink-0 lg:ml-4 xl:ml-8 reserve-wrap">
             <Link
               to="/reserva"
-              className="kinetic-gradient text-white inline-flex items-center justify-center px-5 md:px-8 xl:px-10 py-2.5 md:py-3.5 xl:py-4 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-gold/20"
+              className="kinetic-gradient reserve-pulse text-white inline-flex items-center justify-center px-5 md:px-8 xl:px-10 py-2.5 md:py-3.5 xl:py-4 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-gold/20"
             >
               Reservar
             </Link>
@@ -182,6 +182,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           )}
         </AnimatePresence>
       </nav>
+
+      
 
       <main className={useTransparentNav || scrolled ? "" : "pt-20 lg:pt-32"}>
         {children}
@@ -335,7 +337,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-white/20">
           <p>© 2026 PAR 5 Sevilla. Todos los derechos reservados.</p>
           <div className="flex gap-8">
-            <Link to="/aviso-legal" className="hover:text-white transition-colors">
+            <Link
+              to="/aviso-legal"
+              className="hover:text-white transition-colors"
+            >
               Aviso Legal
             </Link>
             <Link
