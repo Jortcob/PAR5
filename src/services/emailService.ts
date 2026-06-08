@@ -7,7 +7,9 @@ import emailjs from "@emailjs/browser";
 
 type ContactMessage = {
   name: string;
+  lastName: string;
   email: string;
+  address: string;
   subject: string;
   message: string;
 };
@@ -91,7 +93,9 @@ export const sendNewsletterSubscription = async (email: string) => {
 
 export const sendContactMessage = async ({
   name,
+  lastName,
   email,
+  address,
   subject,
   message,
 }: ContactMessage) => {
@@ -108,7 +112,7 @@ export const sendContactMessage = async ({
   const { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY } = config;
   const newsletterTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "";
   const contactToEmail =
-    import.meta.env.VITE_EMAILJS_CONTACT_TO_EMAIL || "direccion@par5.es";
+    import.meta.env.VITE_EMAILJS_CONTACT_TO_EMAIL || "info@par5.es";
 
   if (newsletterTemplateId && TEMPLATE_ID === newsletterTemplateId) {
     console.error(
@@ -127,10 +131,14 @@ export const sendContactMessage = async ({
       {
         to_email: contactToEmail,
         to_name: "PAR 5 Sevilla",
-        from_name: name,
-        user_name: name,
+        from_name: `${name} ${lastName}`.trim(),
+        user_name: `${name} ${lastName}`.trim(),
+        first_name: name,
+        last_name: lastName,
         user_email: email,
         from_email: email,
+        address,
+        user_address: address,
         reply_to: email,
         subject,
         message,

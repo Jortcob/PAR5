@@ -52,7 +52,9 @@ export default function Contact() {
     try {
       await sendContactMessage({
         name: String(formData.get("name") || ""),
+        lastName: String(formData.get("lastName") || ""),
         email: String(formData.get("email") || ""),
+        address: String(formData.get("address") || ""),
         subject: String(formData.get("subject") || ""),
         message: String(formData.get("message") || ""),
       });
@@ -63,9 +65,12 @@ export default function Contact() {
     } catch (error) {
       console.error("No se pudo enviar el formulario de contacto:", error);
       setFormError(
-        error instanceof Error
-          ? error.message
-          : "Revise la configuraci√≥n de EmailJS.",
+        error instanceof Error &&
+          error.message.includes("ConfiguraciÛn de correo incompleta")
+          ? "El correo no est· configurado todavÌa. Revise las variables de EmailJS."
+          : error instanceof Error
+            ? error.message
+            : "Revise la configuraciÛn de EmailJS.",
       );
       setFormStatus("error");
       setTimeout(() => setFormStatus("idle"), 5000);
@@ -215,6 +220,30 @@ export default function Contact() {
                     <input
                       name="email"
                       type="email"
+                      required
+                      className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    <label className="text-[10px] uppercase font-black tracking-widest text-forest/40 ml-4">
+                      Apellidos
+                    </label>
+                    <input
+                      name="lastName"
+                      type="text"
+                      required
+                      className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-[10px] uppercase font-black tracking-widest text-forest/40 ml-4">
+                      Direcci√≥n
+                    </label>
+                    <input
+                      name="address"
+                      type="text"
                       required
                       className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
                     />

@@ -101,7 +101,7 @@ export default function App() {
 
   useEffect(() => {
     // Leemos la configuración desde el archivo externo
-    fetch("/config.json")
+    fetch(`/config.json?v=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => setMaintenance(!!data.maintenance))
       .catch(() => setMaintenance(false)); // Si falla el archivo, la web se muestra normal
