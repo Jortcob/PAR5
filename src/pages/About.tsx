@@ -1,166 +1,212 @@
 import { motion } from "motion/react";
-import { Trophy, ShieldCheck, MapPin, Users } from "lucide-react";
-import Logo from "../components/Logo";
+import { Link } from "react-router-dom";
+import { ArrowRight, Heart, Sparkles, Trophy, Users } from "lucide-react";
 import SEO from "../components/SEO";
+
+const values = [
+  {
+    title: "Excelencia",
+    icon: Trophy,
+    desc: "Instalaciones, tecnología y atención cuidadas al detalle.",
+  },
+  {
+    title: "Inclusión",
+    icon: Users,
+    desc: "Golf abierto a jugadores expertos, principiantes, empresas y grupos.",
+  },
+  {
+    title: "Diversidad",
+    icon: Sparkles,
+    desc: "Una comunidad con distintas edades, niveles y formas de disfrutar.",
+  },
+  {
+    title: "Compromiso",
+    icon: Heart,
+    desc: "Mejora continua y servicio cercano para una nueva cultura del golf.",
+  },
+];
 
 export default function About() {
   return (
-    <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
+    <div className="overflow-hidden bg-white">
       <SEO
         title="Sobre Nosotros | PAR5 Sevilla"
-        description="Conozca PAR 5 Sevilla, centro de golf indoor de alta tecnología en Camas con simuladores TRACKMAN IO y una experiencia premium."
+        description="PAR5 acerca el golf a Sevilla con una experiencia indoor premium, tecnológica, cercana y abierta."
         canonical="/sobre-nosotros"
       />
 
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-24">
-          <h1 className="section-title mb-6">Sobre PAR 5 Sevilla</h1>
-          <div className="w-12 h-1 bg-gold mx-auto mb-8 rounded-full"></div>
-          <p className="text-mate/60 max-w-2xl mx-auto font-sans uppercase tracking-widest text-[10px] font-bold">
-            Nuestra misión es democratizar el golf de alta tecnología,
-            ofreciendo una experiencia premium en el área de Sevilla.
-          </p>
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-forest px-6 pb-20 pt-36 md:pb-24 md:pt-40">
+        <div className="absolute inset-0">
+          <img
+            src="/Player_hitting.jpg"
+            alt="Jugador practicando golf indoor en PAR5"
+            className="h-full w-full object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-forest via-forest/70 to-forest/20" />
+          <div className="absolute inset-0 bg-linear-to-t from-forest via-transparent to-forest/30" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center mb-24 xl:mb-40">
-          <div className="space-y-10">
-            <h2 className="text-5xl font-serif text-forest leading-tight">
-              Nuestra <br />
-              <span className="text-gold italic">Visión</span>
-            </h2>
-            <p className="text-mate/60 leading-relaxed text-lg font-light">
-              Fundada en 2026, PAR 5 Sevilla nace con el firme propósito de
-              redefinir el estándar del golf indoor en el sur de España. No
-              somos simplemente un centro de práctica; somos una institución
-              dedicada a la excelencia técnica y al perfeccionamiento del swing
-              a través de la ciencia y la tecnología más avanzada del mercado.
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-4xl"
+          >
+            <span className="mb-8 block text-[10px] font-black uppercase tracking-[0.5em] text-gold">
+              Sobre nosotros
+            </span>
+            <h1 className="mb-10 font-serif text-5xl leading-[0.98] tracking-tighter text-white md:text-7xl xl:text-8xl">
+              Una nueva forma de vivir el{" "}
+              <span className="text-gold italic">golf</span>.
+            </h1>
+            <p className="max-w-2xl border-l border-gold/35 pl-6 text-lg font-light leading-relaxed text-white/65 md:pl-10 md:text-xl">
+              PAR5 nace para acercar el golf a la ciudad con un espacio indoor
+              en Sevilla donde entrenar, aprender, competir o desconectar con
+              tecnología, hospitalidad y una experiencia cuidada.
             </p>
-            <p className="text-mate/60 leading-relaxed text-lg font-light">
-              Ubicados estratégicamente en Camas, Sevilla, hemos diseñado un
-              entorno donde la sofisticación y el rendimiento convergen. Nuestro
-              proyecto se sustenta en tres pilares fundamentales: precisión
-              absoluta, formación de élite y una experiencia de usuario sin
-              precedentes en el sector.
-            </p>
-            <div className="pt-8 grid grid-cols-2 gap-12">
-              <div className="relative">
-                <div className="absolute -left-4 top-0 w-px h-full bg-gold/30"></div>
-                <span className="text-5xl font-serif text-forest block mb-2">
-                  2026
-                </span>
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-mate/30">
-                  Año de Fundación
-                </span>
-              </div>
-              <div className="relative">
-                <div className="absolute -left-4 top-0 w-px h-full bg-gold/30"></div>
-                <span className="text-5xl font-serif text-forest block mb-2">
-                  2
-                </span>
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-mate/30">
-                  Simuladores TRACKMAN IO
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -inset-4 border border-gold/10 rounded-[4rem] -z-10"></div>
-            <div className="aspect-4/5 overflow-hidden rounded-[2.5rem] xl:rounded-[3.5rem] shadow-2xl">
-              <img
-                src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop"
-                alt="Excelencia en Golf Indoor"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-          </div>
+          </motion.div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24 xl:mb-40">
-          {[
-            {
-              title: "Excelencia",
-              icon: Trophy,
-              desc: "Buscamos la perfección en cada detalle de su experiencia.",
-            },
-            {
-              title: "Tecnología",
-              icon: ShieldCheck,
-              desc: "Equipados con TRACKMAN IO, el estándar de oro en el golf.",
-            },
-            {
-              title: "Ubicación",
-              icon: MapPin,
-              desc: "En Camas, Sevilla, Calle Averroes 1.",
-            },
-            {
-              title: "Comunidad",
-              icon: Users,
-              desc: "Un punto de encuentro para los amantes del golf.",
-            },
-          ].map((item, idx) => (
+      <main>
+        <section className="bg-offwhite px-6 py-24 md:py-32 xl:py-40">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 xl:gap-24">
             <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="group text-center space-y-6 xl:space-y-8 p-8 xl:p-12 bg-white rounded-[2.5rem] xl:rounded-[3.5rem] border border-forest/5 shadow-sm hover:shadow-2xl transition-all duration-500"
+              className="space-y-8"
             >
-              <div className="w-20 h-20 bg-forest/5 flex items-center justify-center mx-auto text-forest rounded-4xl group-hover:bg-forest group-hover:text-white transition-all duration-500">
-                <item.icon size={32} />
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-xl font-serif text-forest">{item.title}</h3>
-                <p className="text-mate/60 text-sm leading-relaxed font-light">
-                  {item.desc}
+              <span className="block text-[10px] font-black uppercase tracking-[0.45em] text-gold">
+                Nuestro enfoque
+              </span>
+              <h2 className="font-serif text-4xl leading-tight tracking-tighter text-forest md:text-6xl">
+                Premium, cercano y abierto.
+              </h2>
+              <div className="space-y-6 text-base font-light leading-relaxed text-mate/60 md:text-lg">
+                <p>
+                  Creemos que lo premium no debe sentirse distante. Para
+                  nosotros significa cuidar la tecnología, el ambiente, el
+                  servicio y la forma en la que cada persona se siente cuando
+                  entra por la puerta.
+                </p>
+                <p>
+                  PAR5 está pensado para jugadores que quieren mejorar su
+                  rendimiento y también para quienes se acercan por primera vez
+                  a un palo de golf, sin barreras y acompañados desde el primer
+                  momento.
                 </p>
               </div>
             </motion.div>
-          ))}
-        </div>
 
-        {/* Sección de Autoridad SEO */}
-        <div className="bg-forest p-10 md:p-16 xl:p-32 rounded-[3rem] xl:rounded-[5rem] text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-150 h-150 bg-gold/10 rounded-full blur-[150px] z-0"></div>
-          <div className="relative z-10 max-w-4xl mx-auto text-center space-y-12">
-            <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black block">
-              Visión de Futuro
-            </span>
-            <h2 className="text-4xl md:text-6xl xl:text-7xl font-serif leading-tight">
-              Impulsando el{" "}
-              <span className="text-gold italic">Golf Indoor</span> en Sevilla
-            </h2>
-            <p className="text-white/50 text-xl leading-relaxed font-light">
-              PAR 5 Sevilla nace con la ambición de convertirse en un espacio de
-              referencia para el golf indoor en el área de Sevilla. Nuestra
-              apuesta por TRACKMAN IO, la formación técnica y una hospitalidad
-              cuidada crea un entorno pensado para quienes buscan mejorar su
-              juego con datos, comodidad y atención personalizada.
-            </p>
-            <div className="pt-12 flex flex-wrap justify-center gap-16">
-              <div className="text-center space-y-4">
-                <div className="text-gold text-5xl font-serif">#1</div>
-                <div className="text-[9px] uppercase tracking-widest font-black text-white/40">
-                  Tecnología en Sevilla
-                </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="aspect-[4/5] overflow-hidden rounded-[3rem] shadow-2xl lg:aspect-[5/4] xl:rounded-[4rem]">
+                <img
+                  src="/Happy_golfers.jpg"
+                  alt="Grupo disfrutando una experiencia de golf en PAR5"
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <div className="text-center space-y-4">
-                <div className="text-gold text-5xl font-serif">100%</div>
-                <div className="text-[9px] uppercase tracking-widest font-black text-white/40">
-                  Precisión TRACKMAN IO
-                </div>
-              </div>
-              <div className="text-center space-y-4">
-                <div className="text-gold text-5xl font-serif">Élite</div>
-                <div className="text-[9px] uppercase tracking-widest font-black text-white/40">
-                  Estándar de Servicio
-                </div>
-              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="bg-forest px-6 py-20 text-white md:py-28">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+            <div>
+              <span className="mb-6 block text-[10px] font-black uppercase tracking-[0.45em] text-gold">
+                Fundadores
+              </span>
+              <h2 className="font-serif text-4xl leading-tight tracking-tighter md:text-5xl xl:text-6xl">
+                Isidro Cabrera y Antonio Narváez.
+              </h2>
+            </div>
+            <div className="space-y-6 border-t border-white/10 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 xl:pl-16">
+              <p className="text-lg font-light leading-relaxed text-white/62">
+                PAR5 está impulsado por dos perfiles complementarios con una
+                profunda vinculación al golf y una visión clara de cómo acercar
+                este deporte a nuevos públicos sin renunciar a su exigencia, su
+                elegancia y su capacidad para crear relaciones.
+              </p>
+              <p className="text-base font-light leading-relaxed text-white/48">
+                Isidro aporta experiencia en gestión de instalaciones,
+                operaciones y dirección de equipos. Antonio suma trayectoria en
+                tecnología, transformación digital y desarrollo de proyectos
+                orientados al cliente.
+              </p>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
+
+        <section className="bg-offwhite px-6 py-24 md:py-32 xl:py-40">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-16 max-w-3xl">
+              <span className="mb-6 block text-[10px] font-black uppercase tracking-[0.45em] text-gold">
+                Valores
+              </span>
+              <h2 className="font-serif text-4xl leading-tight tracking-tighter text-forest md:text-6xl">
+                Lo que guía la experiencia PAR5.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+              {values.map((value, idx) => (
+                <motion.div
+                  key={value.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.08 }}
+                  viewport={{ once: true }}
+                  className="border-t border-forest/10 pt-8"
+                >
+                  <value.icon className="mb-6 text-gold" size={30} />
+                  <h3 className="mb-4 font-serif text-2xl text-forest">
+                    {value.title}
+                  </h3>
+                  <p className="text-sm font-light leading-relaxed text-mate/55">
+                    {value.desc}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden px-6 py-24 text-center md:py-32">
+          <img
+            src="/RANGE_SCREENS.jpg"
+            alt="Simuladores de golf indoor PAR5"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-forest/85" />
+          <div className="relative z-10 mx-auto max-w-4xl">
+            <span className="mb-6 block text-[10px] font-black uppercase tracking-[0.45em] text-gold">
+              Nuestro propósito
+            </span>
+            <h2 className="mb-8 font-serif text-4xl leading-tight tracking-tighter text-white md:text-6xl">
+              Acercar el golf a la ciudad sin perder su esencia.
+            </h2>
+            <p className="mx-auto mb-12 max-w-2xl text-lg font-light leading-relaxed text-white/62">
+              Un lugar para mejorar, compartir, celebrar o simplemente
+              desconectar durante una hora. Bienvenido a PAR5, donde el golf se
+              convierte en experiencia.
+            </p>
+            <Link
+              to="/reserva"
+              className="kinetic-gradient inline-flex items-center justify-center gap-3 rounded-full px-10 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-white shadow-2xl shadow-gold/20 transition-transform hover:scale-105 active:scale-95"
+            >
+              Reserva tu experiencia
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

@@ -84,7 +84,7 @@ export default function ComingSoon() {
               {
                 icon: Trophy,
                 label: "Torneos",
-                desc: "Compie con los mejores",
+                desc: "Compite con los mejores",
               },
               { icon: Flag, label: "Eventos", desc: "Su club en la ciudad" },
             ].map((item, i) => (
