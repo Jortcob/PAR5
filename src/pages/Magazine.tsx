@@ -42,6 +42,39 @@ const articles = [
   },
 ];
 
+const whatsappCommunityUrl =
+  "https://wa.me/34604901667?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+
+function WhatsAppCommunityLink() {
+  return (
+    <a
+      href={whatsappCommunityUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Unirse a la comunidad de WhatsApp de PAR5"
+      className="flex items-center gap-4 w-full md:w-auto group/community"
+    >
+      <div className="flex -space-x-4 shrink-0">
+        {[1, 2, 3, 4].map((i) => (
+          <img
+            key={i}
+            src={`https://picsum.photos/seed/golf${i}/100/100`}
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-forest ring-1 ring-gold/20"
+            alt="Pro Player"
+            referrerPolicy="no-referrer"
+          />
+        ))}
+        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gold flex items-center justify-center text-forest text-[10px] font-black border-2 border-forest">
+          +100
+        </div>
+      </div>
+      <span className="text-[10px] uppercase tracking-widest text-mate/50 group-hover/community:text-gold font-bold leading-tight max-w-[190px] md:max-w-none transition-colors">
+        Únete a la comunidad de WhatsApp de PAR5
+      </span>
+    </a>
+  );
+}
+
 export default function Magazine() {
   const [newsletterStatus, setNewsletterStatus] = useState<
     "idle" | "loading" | "success" | "error"
@@ -87,6 +120,9 @@ export default function Magazine() {
               Cultura <br /> <span className="text-gold italic">Golf</span> &{" "}
               <br /> Vanguardia
             </h1>
+            <div className="mt-10">
+              <WhatsAppCommunityLink />
+            </div>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 30 }}

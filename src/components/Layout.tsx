@@ -57,13 +57,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navLinks = [
     { name: "Inicio", path: "/" },
-    { name: "Empresas&nbsp;y<br/>Eventos", path: "/eventos" },
-    { name: "Executive<br/>Golf", path: "/executive-golf" },
-    { name: "Tarifas&nbsp;y<br/>Membresías", path: "/tarifas" },
+    { name: "Academia", path: "/academia" },
+    { name: "Empresa&nbsp;y<br/>eventos", path: "/eventos" },
+    { name: "Tarifas&nbsp;y<br/>membresías", path: "/tarifas" },
     { name: "Tecnología", path: "/tecnologia" },
     { name: "Bar", path: "/bar-shop" },
     { name: "Comunidad", path: "/comunidad" },
-    { name: "Sobre<br/>Nosotros", path: "/sobre-nosotros" },
+    { name: "Sobre<br/>nosotros", path: "/sobre-nosotros" },
     { name: "Contacto", path: "/contacto" },
   ];
 
@@ -173,7 +173,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   to="/reserva"
                   onClick={() => setIsMenuOpen(false)}
-                  className="kinetic-gradient text-white text-center py-4 rounded-full font-bold uppercase tracking-widest text-xs"
+                  className="kinetic-gradient text-white text-center py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:scale-105 active:scale-95 transition-transform"
                 >
                   Reservar Ahora
                 </Link>
@@ -332,7 +332,31 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-white/20">
+        <div className="max-w-7xl mx-auto mt-20 pt-12 border-t border-white/10">
+          <div className="mb-16">
+            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-gold mb-8 text-center">
+              Partners
+            </h4>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-12 md:gap-20">
+              <div className="h-16 md:h-20 flex items-center">
+                <img
+                  src="/trackmanlogo.png"
+                  alt="Trackman"
+                  className="h-full w-auto object-contain opacity-60 hover:opacity-100 transition-opacity"
+                />
+              </div>
+              <div className="h-16 md:h-20 flex items-center">
+                <img
+                  src="/heinehen-logo.png"
+                  alt="Heineken"
+                  className="h-full w-auto object-contain opacity-60 hover:opacity-100 transition-opacity"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto mt-0 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-white/20">
           <p>© 2026 PAR 5 Sevilla. Todos los derechos reservados.</p>
           <div className="flex gap-8">
             <Link

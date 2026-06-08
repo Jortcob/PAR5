@@ -18,6 +18,7 @@ import { Loader2 } from "lucide-react";
 
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+const Academy = lazy(() => import("./pages/Academy"));
 const Events = lazy(() => import("./pages/Events"));
 const Rates = lazy(() => import("./pages/Rates"));
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -128,7 +129,7 @@ export default function App() {
             <InitialOfferPopup />
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/academia" element={<Navigate to="/" replace />} />
+              <Route path="/academia" element={<Academy />} />
               <Route path="/eventos" element={<Events />} />
               <Route path="/tarifas" element={<Rates />} />
               <Route path="/galeria" element={<Gallery />} />

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useSearchParams } from "react-router-dom";
 import {
   MapPin,
   Phone,
@@ -30,6 +31,11 @@ const faqs = [
 
 export default function Contact() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [searchParams] = useSearchParams();
+  const defaultSubject =
+    searchParams.get("asunto") === "academia"
+      ? "Dar de alta en la academia"
+      : "Información General";
   const [formStatus, setFormStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -220,9 +226,11 @@ export default function Contact() {
                   </label>
                   <select
                     name="subject"
+                    defaultValue={defaultSubject}
                     className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all appearance-none cursor-pointer"
                   >
                     <option>Información General</option>
+                    <option>Dar de alta en la academia</option>
                     <option>Empresas & Eventos</option>
                     <option>Alta de Socio</option>
                     <option>Problemas con mi reserva</option>

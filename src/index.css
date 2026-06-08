@@ -86,20 +86,13 @@ main [class*="bg-white/90"] [class*="text-forest"] {
 }
 
 .reserve-pulse {
-  /* pulse effect only for the button */
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  animation: reservePulse 1.2s ease-in-out infinite alternate;
+  animation: reservePulse 2.2s ease-in-out infinite;
   animation-fill-mode: both;
   transform-origin: center;
-  will-change: transform, box-shadow, filter;
-  filter: brightness(1.6);
-  box-shadow: none;
-}
-
-.reserve-pulse:hover {
-  filter: brightness(1.8);
+  will-change: transform;
 }
 
 /* container wrapper for the reserve button — force transparency and allow visible shadows */
@@ -132,11 +125,9 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   0%,
   100% {
     transform: scale(1);
-    box-shadow: none;
   }
   50% {
-    transform: scale(1.25);
-    box-shadow: none;
+    transform: scale(1.04);
   }
 }
 
@@ -163,6 +154,18 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   animation: kinetic 3s ease infinite;
 }
 
+.kinetic-gradient.reserve-pulse {
+  animation:
+    kinetic 3s ease infinite,
+    reservePulse 2.2s ease-in-out infinite;
+}
+
+.kinetic-gradient.reserve-pulse:hover {
+  animation:
+    kinetic 3s ease infinite,
+    reservePulseHover 1.8s ease-in-out infinite;
+}
+
 @keyframes kinetic {
   0% {
     background-position: 0% 50%;
@@ -175,12 +178,31 @@ main [class*="bg-white/90"] [class*="text-forest"] {
   }
 }
 
+@keyframes reservePulseHover {
+  0%,
+  100% {
+    transform: translateY(-1px) scale(1.05);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.09);
+  }
+}
+
+@keyframes certificationCarousel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.75rem));
+  }
+}
+
 .btn-primary {
   @apply bg-forest text-white px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-gold hover:shadow-2xl hover:-translate-y-1 active:scale-95 uppercase tracking-[0.2em] text-[10px] shadow-lg shadow-forest/20;
 }
 
 .btn-outline {
-  @apply border-2 border-forest text-forest px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-forest hover:text-white hover:shadow-2xl hover:-translate-y-1 active:scale-95 uppercase tracking-[0.2em] text-[10px];
+  @apply border-2 border-white text-white px-10 py-5 rounded-full font-bold transition-all duration-500 hover:bg-white hover:text-forest hover:shadow-2xl hover:-translate-y-1 active:scale-95 uppercase tracking-[0.2em] text-[10px];
 }
 
 .section-title {

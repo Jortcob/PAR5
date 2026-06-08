@@ -10,6 +10,9 @@ import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 
+const whatsappCommunityUrl =
+  "https://wa.me/34604901667?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+
 export default function Home() {
   return (
     <div className="overflow-hidden">
@@ -51,14 +54,13 @@ export default function Home() {
               <br /> en Sevilla .
             </h1>
             <p className="text-white/70 text-lg md:text-xl mb-14 font-light max-w-2xl mx-auto leading-relaxed">
-              Simuladores TRACKMAN IO y Ocio Premium en
-              nuestras instalaciones en{" "}
-              <span className="text-white font-bold">Vega de Triana</span>.
+              Simuladores TRACKMAN IO y Ocio Premium en nuestras instalaciones
+              en <span className="text-white font-bold">Vega de Triana</span>.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link
                 to="/reserva"
-                className="kinetic-gradient text-white !px-12 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20"
+                className="kinetic-gradient inline-flex items-center justify-center text-white !px-12 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20 transition-all duration-500 hover:scale-110 hover:-translate-y-1 hover:shadow-gold/40 active:scale-95"
               >
                 Reservar Ahora
               </Link>
@@ -79,6 +81,65 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Sección: Academia - Protagonismo */}
+      <section className="py-24 md:py-32 xl:py-48 px-6 bg-offwhite relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-[800px] h-[800px] bg-gold/5 rounded-full blur-[150px] -z-10"></div>
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <div>
+                <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-4 block">
+                  Formación de Calidad
+                </span>
+                <h2 className="text-5xl md:text-7xl font-serif text-forest tracking-tighter leading-tight">
+                  Academia <br />
+                  <span className="text-gold italic">PAR5</span>
+                </h2>
+              </div>
+              <p className="text-lg text-forest/70 font-light leading-relaxed">
+                Método de enseñanza basado en datos, instructores certificados y
+                programas diseñados para que cada golpe cuente. En PAR5 el
+                progreso es visible desde la primera sesión.
+              </p>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-6 pt-4">
+                <Link
+                  to="/academia"
+                  className="kinetic-gradient text-white !px-16 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20 hover:scale-105 active:scale-95 transition-transform"
+                >
+                  Conocer Academia
+                </Link>
+                <Link
+                  to="/contacto"
+                  className="btn-outline !border-white/30 !text-white hover:!bg-white hover:!text-forest !px-14 !py-5 !text-[11px]"
+                >
+                  Solicitar Información
+                </Link>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative h-[400px] md:h-[500px] rounded-[3rem] overflow-hidden shadow-2xl"
+            >
+              <img
+                src="/Player_hitting.jpg"
+                alt="Academia PAR5"
+                className="absolute inset-0 w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-forest/40 to-transparent"></div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+
       {/* Sección: Elija su experiencia */}
       <section className="py-24 md:py-32 xl:py-48 px-6 bg-white relative">
         <div className="max-w-7xl mx-auto">
@@ -95,20 +156,20 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
               {
-                title: "Golfista Pro / Amateur",
-                icon: Trophy,
-                desc: "Optimice su handicap con TRACKMAN IO y sesiones Executive de alta eficiencia.",
-                to: "/executive-golf",
-                cta: "Mejorar su Juego",
-                img: "/Press_release_photo.jpg",
+                title: "Golfista Principiante",
+                icon: GraduationCap,
+                desc: "Aprende a jugar en un entorno cómodo, divertido y sin presión de campo abierto con nuestros programas especializados.",
+                to: "/academia",
+                cta: "Comenzar en Academia",
+                img: "/Family_playing.jpg",
               },
               {
-                title: "Principiante",
-                icon: GraduationCap,
-                desc: "Empiece a jugar en un entorno cómodo, divertido y sin presión de campo abierto.",
+                title: "Golfista Pro",
+                icon: Trophy,
+                desc: "Optimice su handicap con TRACKMAN IO y sesiones de alta eficiencia en nuestros simuladores de elite.",
                 to: "/reserva",
-                cta: "Empezar a Jugar",
-                img: "/Family_playing.jpg",
+                cta: "Reservar Sesión",
+                img: "/Press_release_photo.jpg",
               },
               {
                 title: "Empresa / Grupo",
@@ -197,6 +258,31 @@ export default function Home() {
                 <Logo className="h-14 md:h-24 w-auto" variant="light" />
                 <span className="text-gold italic">Comunidad</span>
               </h2>
+              <a
+                href={whatsappCommunityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Unirse a la comunidad de WhatsApp de PAR5"
+                className="flex items-center gap-4 w-full md:w-auto group/community"
+              >
+                <div className="flex -space-x-4 shrink-0">
+                  {[1, 2, 3, 4].map((i) => (
+                    <img
+                      key={i}
+                      src={`https://picsum.photos/seed/golf${i}/100/100`}
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-forest ring-1 ring-gold/20"
+                      alt="Pro Player"
+                      referrerPolicy="no-referrer"
+                    />
+                  ))}
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gold flex items-center justify-center text-forest text-[10px] font-black border-2 border-forest">
+                    +100
+                  </div>
+                </div>
+                <span className="text-[10px] uppercase tracking-widest text-mate/50 group-hover/community:text-gold font-bold leading-tight max-w-[190px] md:max-w-none transition-colors">
+                  Únete a la comunidad de WhatsApp de PAR5
+                </span>
+              </a>
             </div>
             <Link
               to="/comunidad"
