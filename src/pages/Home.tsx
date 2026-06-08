@@ -139,7 +139,6 @@ export default function Home() {
         </div>
       </section>
 
-
       {/* Sección: Elija su experiencia */}
       <section className="py-24 md:py-32 xl:py-48 px-6 bg-white relative">
         <div className="max-w-7xl mx-auto">
