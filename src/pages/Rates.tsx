@@ -8,7 +8,7 @@ export default function Rates() {
   const memberships = [
     {
       name: "MEMBRESÍA PAR5",
-      price: "30€",
+      price: "40€",
       detail: "Acceso mensual",
       features: [
         "Acceso a tarifa socio",

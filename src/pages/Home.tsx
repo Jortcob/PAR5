@@ -57,6 +57,13 @@ export default function Home() {
               Simuladores TRACKMAN IO y Ocio Premium en nuestras instalaciones
               en <span className="text-white font-bold">Vega de Triana</span>.
             </p>
+            <div className="mb-12 flex justify-center">
+              <img
+                src="/trackmanlogo.png"
+                alt="Trackman"
+                className="h-12 md:h-16 w-auto object-contain opacity-85"
+              />
+            </div>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link
                 to="/reserva"
@@ -103,8 +110,9 @@ export default function Home() {
               </div>
               <p className="text-lg text-forest/70 font-light leading-relaxed">
                 Método de enseñanza basado en datos, instructores certificados y
-                programas diseñados para que cada golpe cuente. En PAR5 el
-                progreso es visible desde la primera sesión.
+                programas diseñados para que cada golpe cuente. Con TRACKMAN IO,
+                cada clase combina sensaciones de swing con datos reales de bola
+                y palo para que el progreso sea visible desde la primera sesión.
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-6 pt-4">
                 <Link
@@ -128,12 +136,12 @@ export default function Home() {
               className="relative h-[400px] md:h-[500px] rounded-[3rem] overflow-hidden shadow-2xl"
             >
               <img
-                src="/Player_hitting.jpg"
-                alt="Academia PAR5"
-                className="absolute inset-0 w-full h-full object-cover"
+                src="/Trackman4iO-1200x820.png"
+                alt="Tecnología TRACKMAN IO en PAR5"
+                className="absolute inset-0 w-full h-full object-contain bg-forest p-6 md:p-10"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-forest/40 to-transparent"></div>
+              <div className="absolute inset-0 bg-linear-to-t from-forest/20 to-transparent"></div>
             </motion.div>
           </div>
         </div>

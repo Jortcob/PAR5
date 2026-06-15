@@ -191,7 +191,7 @@ export default function ComingSoon() {
             className="flex items-center gap-3 text-white/30 hover:text-gold transition-all text-[9px] uppercase tracking-[0.3em] font-black bg-white/5 px-6 py-3 rounded-full border border-white/5"
           >
             <MapPin size={14} className="text-gold" />
-            Calle Averroes, 1, Camas
+            Calle Averroes, 1, Vega de Triana, Sevilla
           </a>
         </motion.div>
 
@@ -199,17 +199,25 @@ export default function ComingSoon() {
           <span className="text-[9px] uppercase tracking-[0.35em] text-gold font-black">
             Partners
           </span>
-          <div className="flex items-center justify-center gap-10 md:gap-16">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-8 md:gap-12">
             <img
               src="/trackmanlogo.png"
               alt="Trackman"
-              className="h-14 md:h-16 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
+              className="h-16 md:h-20 w-auto object-contain opacity-85 hover:opacity-100 transition-opacity"
             />
-            <img
-              src="/heinehen-logo.png"
-              alt="Heineken"
-              className="h-14 md:h-16 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
-            />
+            {[
+              { name: "Cruzcampo", logo: "/cruzcampo.png" },
+              { name: "Coca-Cola", logo: "/cocacola.png" },
+              { name: "Sotocafé", logo: "/sotocafe.png" },
+            ].map((brand) => (
+              <img
+                key={brand.name}
+                src={brand.logo}
+                alt={brand.name}
+                className="h-14 md:h-16 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
+                loading="lazy"
+              />
+            ))}
           </div>
         </div>
 

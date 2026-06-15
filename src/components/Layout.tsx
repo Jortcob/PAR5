@@ -67,6 +67,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { name: "Contacto", path: "/contacto" },
   ];
 
+  const mapsUrl = "https://maps.app.goo.gl/t4Ue7UVSDSg7bqcH6";
+  const partnerBrands = [
+    { name: "Cruzcampo", logo: "/cruzcampo.png" },
+    { name: "Coca-Cola", logo: "/cocacola.png" },
+    { name: "Sotocafé", logo: "/sotocafe.png" },
+  ];
   const useTransparentNav = !scrolled;
 
   return (
@@ -229,13 +235,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               Ubicación
             </h4>
             <div className="space-y-4">
-              <div className="flex gap-3 text-sm text-white/60">
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex gap-3 text-sm text-white/60 hover:text-gold transition-colors"
+              >
                 <MapPin size={18} className="text-gold shrink-0" />
                 <span>
                   Calle Averroes, 1, <br />
                   41900, Vega de Triana, Sevilla
                 </span>
-              </div>
+              </a>
               <div className="flex gap-3 text-sm text-white/60">
                 <Phone size={18} className="text-gold shrink-0" />
                 <span>+34 604 901 667</span>
@@ -253,16 +264,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </h4>
             <div className="space-y-2 text-sm text-white/60">
               <div className="flex justify-between">
-                <span>Lunes - Jueves</span>
+                <span>Miércoles - Sábado</span>
                 <span>10:00 - 22:00</span>
               </div>
               <div className="flex justify-between">
-                <span>Viernes - Sábado</span>
-                <span>10:00 - 00:00</span>
-              </div>
-              <div className="flex justify-between">
                 <span>Domingo</span>
-                <span>10:00 - 20:00</span>
+                <span>10:00 - 14:00</span>
               </div>
             </div>
           </div>
@@ -337,21 +344,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-gold mb-8 text-center">
               Partners
             </h4>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-12 md:gap-20">
-              <div className="h-16 md:h-20 flex items-center">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-8 md:gap-14">
+              <div className="h-20 md:h-24 flex items-center">
                 <img
                   src="/trackmanlogo.png"
                   alt="Trackman"
-                  className="h-full w-auto object-contain opacity-60 hover:opacity-100 transition-opacity"
+                  className="h-full w-auto object-contain opacity-85 hover:opacity-100 transition-opacity"
                 />
               </div>
-              <div className="h-16 md:h-20 flex items-center">
-                <img
-                  src="/heinehen-logo.png"
-                  alt="Heineken"
-                  className="h-full w-auto object-contain opacity-60 hover:opacity-100 transition-opacity"
-                />
-              </div>
+              {partnerBrands.map((brand) => (
+                <div key={brand.name} className="h-16 md:h-20 flex items-center">
+                  <img
+                    src={brand.logo}
+                    alt={brand.name}
+                    className="h-full w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>

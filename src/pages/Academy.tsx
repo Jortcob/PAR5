@@ -79,9 +79,9 @@ const certificationImages = [
 
 const trainingTechnologies = [
   {
-    title: "FlightScope",
-    logo: "/flightscope.png",
-    text: "Radar de medición y análisis del vuelo de bola que permite estudiar parámetros clave del golpe y optimizar el rendimiento del jugador.",
+    title: "TRACKMAN IO",
+    logo: "/trackmanlogo.png",
+    text: "Tecnología de medición y simulación de alto rendimiento que analiza datos de bola y palo en tiempo real para entrenar con precisión, visualizar la trayectoria y acelerar la mejora del jugador.",
   },
   {
     title: "SportBox AI",
@@ -116,12 +116,12 @@ export default function Academy() {
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-5xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="pt-8 md:pt-24"
+              className="pt-8 md:pt-24 lg:col-span-7"
             >
               <div className="flex items-center gap-4 mb-8">
                 <div className="h-px w-12 bg-gold" />
@@ -180,51 +180,13 @@ export default function Academy() {
                 </a>
               </div>
             </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* Instructor - Daniel Herce */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-20 items-start">
-            <div className="lg:col-span-6 xl:col-span-7">
-              <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-4 block">
-                Profesor de la Academia PAR5
-              </span>
-              <h3 className="text-4xl md:text-6xl font-serif text-forest mb-4">
-                Daniel Herce
-              </h3>
-              <p className="text-gold text-[10px] uppercase tracking-[0.25em] font-black mb-8">
-                PGA Professional · Director y Head Coach de Metas Golf Academy
-              </p>
-              <div className="space-y-5 text-mate/70 leading-relaxed mb-8">
-                <p>
-                  Daniel Herce es el profesor de nuestra academia. Profesional
-                  PGA y Técnico Deportivo de Golf por la Real Federación
-                  Española de Golf, aporta a PAR5 una metodología de enseñanza
-                  basada en planificación, análisis técnico y mejora medible.
-                </p>
-                <p>
-                  Su trabajo acompaña a jugadores de todos los niveles, desde
-                  iniciación hasta alto rendimiento, con programas adaptados a
-                  niños, jóvenes, adultos, amateurs y golfistas de competición.
-                </p>
-                <p>
-                  En sus sesiones integra biomecánica, análisis del movimiento y
-                  tecnología aplicada para que cada alumno entienda qué ocurre
-                  en su swing, qué debe cambiar y cómo convertirlo en progreso
-                  real dentro del campo.
-                </p>
-              </div>
-              <Link
-                to="/contacto?asunto=academia"
-                className="kinetic-gradient inline-flex text-white !px-8 !py-3 rounded-full hover:scale-105 transition-transform text-center font-black uppercase tracking-widest text-[10px]"
-              >
-                Solicitar Clase con Daniel
-              </Link>
-            </div>
-            <div className="lg:col-span-6 xl:col-span-5 rounded-[2rem] border border-forest/10 bg-forest p-8 md:p-10 text-white shadow-2xl">
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
+              className="lg:col-span-5 rounded-[2rem] border border-white/10 bg-forest/80 p-8 md:p-10 text-white shadow-2xl backdrop-blur-sm"
+            >
               <span className="text-gold text-[10px] uppercase tracking-[0.35em] font-black mb-4 block">
                 Tecnología aplicada al entrenamiento de golf
               </span>
@@ -255,6 +217,79 @@ export default function Academy() {
                   </div>
                 ))}
               </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Instructor - Daniel Herce */}
+      <section className="py-20 md:py-28 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-20 items-center text-left">
+            <div className="lg:col-span-7">
+              <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-4 block">
+                Profesor de la Academia PAR5
+              </span>
+              <h3 className="text-4xl md:text-6xl font-serif text-forest mb-4">
+                Daniel Herce
+              </h3>
+              <p className="text-gold text-[10px] uppercase tracking-[0.25em] font-black mb-8">
+                PGA Professional · Director y Head Coach de Metas Golf Academy
+              </p>
+              <div className="space-y-5 text-mate/70 leading-relaxed mb-8">
+                <p>
+                  Daniel Herce es el profesor de nuestra academia. Profesional
+                  PGA y Técnico Deportivo de Golf por la Real Federación
+                  Española de Golf, aporta a PAR5 una metodología de enseñanza
+                  basada en planificación, análisis técnico y mejora medible.
+                </p>
+                <p>
+                  Su trabajo acompaña a jugadores de todos los niveles, desde
+                  iniciación hasta alto rendimiento, con programas adaptados a
+                  niños, jóvenes, adultos, amateurs y golfistas de competición.
+                </p>
+                <p>
+                  En sus sesiones integra biomecánica, análisis del movimiento y
+                  tecnología aplicada para que cada alumno entienda qué ocurre
+                  en su swing, qué debe cambiar y cómo convertirlo en progreso
+                  real dentro del campo.
+                </p>
+              </div>
+              <div className="flex flex-col items-start gap-7">
+                <Link
+                  to="/contacto?asunto=academia"
+                  className="kinetic-gradient inline-flex justify-center text-white !px-8 !py-3 rounded-full hover:scale-105 transition-transform text-center font-black uppercase tracking-widest text-[10px] shrink-0"
+                >
+                  Solicitar Clase con Daniel
+                </Link>
+                <div className="w-full max-w-sm overflow-hidden border-y border-forest/10 py-4">
+                  <div className="flex w-max gap-5 animate-[certificationCarousel_22s_linear_infinite] hover:[animation-play-state:paused]">
+                    {[...certificationImages, ...certificationImages].map(
+                      (certification, index) => (
+                        <div
+                          key={`${certification.src}-${index}`}
+                          className="h-14 w-24 shrink-0 flex items-center justify-center"
+                        >
+                          <img
+                            src={certification.src}
+                            alt={certification.alt}
+                            className="max-h-full max-w-full object-contain"
+                            loading="lazy"
+                          />
+                        </div>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-5 flex justify-start lg:justify-end">
+              <img
+                src="/cropped-cropped-IMG_1473-1.png"
+                alt="Metas Golf Academy"
+                className="w-full max-w-sm h-auto object-contain"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
@@ -269,7 +304,7 @@ export default function Academy() {
             </span>
             <h2 className="text-4xl md:text-7xl font-serif text-forest mb-12 leading-tight tracking-tighter text-center lg:text-left">
               Análisis del <br />
-              <span className="italic font-light">Swing Pro</span>
+              <span className="italic font-light">Swing</span>
             </h2>
             <p className="text-lg md:text-xl text-mate/60 font-light mb-16 leading-relaxed text-center lg:text-left">
               En PAR 5 Sevilla hemos encontrado la mezcla perfecta de un
@@ -548,77 +583,6 @@ export default function Academy() {
                   <ChevronRight className="text-white/20 group-hover:text-gold transition-colors transform group-hover:translate-x-1" />
                 </div>
               </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA section - Minimalist & Elitist */}
-      <section className="py-24 md:py-32 xl:py-40 bg-offwhite">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto text-center border-y border-forest/10 py-24 px-4 md:px-0">
-            <h2 className="text-4xl md:text-7xl xl:text-8xl font-serif text-forest mb-12 tracking-tighter leading-tight">
-              Descubra <br />{" "}
-              <span className="text-gold italic font-light">
-                Nuestra Esencia
-              </span>
-            </h2>
-            <p className="text-lg md:text-xl text-mate/40 max-w-2xl mx-auto mb-16 font-light italic">
-              Detrás de cada golpe hay una filosofía. Le invitamos a conocer el
-              origen del proyecto PAR 5 Sevilla y los valores que definen
-              nuestra manera de entender el golf de alto rendimiento.
-            </p>
-            <div className="flex flex-col md:flex-row gap-12 justify-center items-center">
-              <button
-                onClick={() => (window.location.href = "/sobre-nosotros")}
-                className="kinetic-gradient text-white !px-12 !py-6 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20 w-full sm:w-auto"
-              >
-                Saber Más Sobre Nosotros
-              </button>
-              <div className="text-center md:text-left md:border-l md:pl-8 border-forest/10">
-                <p className="text-[10px] uppercase font-black tracking-widest text-forest">
-                  Dirección Técnica
-                </p>
-                <p className="text-[10px] uppercase tracking-widest text-mate/40 italic mt-1 font-medium">
-                  Daniel Herce · PAR5 Academy Sevilla
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications - Daniel Herce */}
-      <section className="py-20 md:py-28 bg-forest text-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto overflow-hidden">
-            <div className="mb-12">
-              <span className="text-gold text-[10px] uppercase tracking-[0.5em] font-black mb-4 block">
-                Certificaciones
-              </span>
-              <h2 className="text-4xl md:text-6xl font-serif tracking-tighter">
-                Formación que sostiene el método
-              </h2>
-            </div>
-
-            <div className="relative">
-              <div className="flex w-max gap-6 animate-[certificationCarousel_26s_linear_infinite] hover:[animation-play-state:paused]">
-                {[...certificationImages, ...certificationImages].map(
-                  (certification, index) => (
-                    <div
-                      key={`${certification.src}-${index}`}
-                      className="h-36 w-56 md:h-44 md:w-72 shrink-0 p-4 flex items-center justify-center"
-                    >
-                      <img
-                        src={certification.src}
-                        alt={certification.alt}
-                        className="max-h-full max-w-full object-contain"
-                        loading="lazy"
-                      />
-                    </div>
-                  ),
-                )}
-              </div>
             </div>
           </div>
         </div>
