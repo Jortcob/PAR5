@@ -12,6 +12,8 @@ const CONSENT_KEY = "par5_cookie_consent";
 const GA_MEASUREMENT_ID =
   import.meta.env.VITE_GA_MEASUREMENT_ID || "G-6XZRWZ9KT4";
 
+type ConsentValue = "accepted" | "rejected";
+
 function loadGoogleAnalytics() {
   if (!GA_MEASUREMENT_ID || document.getElementById("ga-script")) return;
 
@@ -31,10 +33,13 @@ function loadGoogleAnalytics() {
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
   useEffect(() => {
     const consent = localStorage.getItem(CONSENT_KEY);
     if (consent === "accepted") {
+      setAnalyticsEnabled(true);
       loadGoogleAnalytics();
       return;
     }
@@ -42,10 +47,29 @@ export default function CookieConsent() {
     if (!consent) setVisible(true);
   }, []);
 
-  const saveConsent = (value: "accepted" | "rejected") => {
+  useEffect(() => {
+    const openSettings = () => {
+      const consent = localStorage.getItem(CONSENT_KEY);
+      setAnalyticsEnabled(consent === "accepted");
+      setSettingsOpen(true);
+      setVisible(true);
+    };
+
+    window.addEventListener("par5:open-cookie-settings", openSettings);
+    return () =>
+      window.removeEventListener("par5:open-cookie-settings", openSettings);
+  }, []);
+
+  const saveConsent = (value: ConsentValue) => {
     localStorage.setItem(CONSENT_KEY, value);
     setVisible(false);
+    setSettingsOpen(false);
+    setAnalyticsEnabled(value === "accepted");
     if (value === "accepted") loadGoogleAnalytics();
+  };
+
+  const saveSettings = () => {
+    saveConsent(analyticsEnabled ? "accepted" : "rejected");
   };
 
   if (!visible) return null;
@@ -62,6 +86,29 @@ export default function CookieConsent() {
             Utilizamos cookies técnicas necesarias y, solo si usted lo acepta,
             cookies analíticas para medir visitas y mejorar la web.
           </p>
+          {settingsOpen && (
+            <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
+              <label className="flex items-start gap-4">
+                <input
+                  type="checkbox"
+                  checked={analyticsEnabled}
+                  onChange={(event) =>
+                    setAnalyticsEnabled(event.currentTarget.checked)
+                  }
+                  className="mt-1 h-4 w-4 accent-gold"
+                />
+                <span>
+                  <span className="block text-xs font-black uppercase tracking-[0.18em] text-white">
+                    Cookies analíticas
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-white/60">
+                    Permiten medir visitas y uso agregado mediante Google
+                    Analytics con IP anonimizada.
+                  </span>
+                </span>
+              </label>
+            </div>
+          )}
           <Link
             to="/politica-cookies"
             className="mt-3 inline-block text-[10px] font-black uppercase tracking-[0.25em] text-gold hover:text-white"
@@ -70,20 +117,39 @@ export default function CookieConsent() {
           </Link>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
-          <button
-            type="button"
-            onClick={() => saveConsent("rejected")}
-            className="rounded-full border border-white/15 px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white hover:text-white"
-          >
-            Rechazar
-          </button>
-          <button
-            type="button"
-            onClick={() => saveConsent("accepted")}
-            className="rounded-full bg-gold px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-forest transition-colors hover:bg-white"
-          >
-            Aceptar
-          </button>
+          {settingsOpen ? (
+            <button
+              type="button"
+              onClick={saveSettings}
+              className="rounded-full bg-gold px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-forest transition-colors hover:bg-white"
+            >
+              Guardar
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => saveConsent("rejected")}
+                className="rounded-full border border-white/15 px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white hover:text-white"
+              >
+                Rechazar
+              </button>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                className="rounded-full border border-white/15 px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-white hover:text-white"
+              >
+                Configurar
+              </button>
+              <button
+                type="button"
+                onClick={() => saveConsent("accepted")}
+                className="rounded-full bg-gold px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-forest transition-colors hover:bg-white"
+              >
+                Aceptar
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>
