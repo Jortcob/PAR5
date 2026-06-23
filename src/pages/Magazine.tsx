@@ -5,7 +5,8 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import { sendNewsletterSubscription } from "../services/emailService";
-import laraBanner from "../../banner_lara.png";
+
+const laraBanner = "/banner_lara.png";
 
 type MagazineArticle = {
   id: string;

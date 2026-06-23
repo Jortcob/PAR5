@@ -8,7 +8,6 @@ import {
 
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
-import laraBanner from "../../banner_lara.png";
 import { bookingUrl } from "../constants/links";
 
 const getYoutubeEmbedUrl = (value?: string) => {
@@ -49,6 +48,7 @@ const interviewYoutubeEmbedUrl = getYoutubeEmbedUrl(
   import.meta.env.VITE_INTERVIEW_YOUTUBE_URL ||
     "https://youtu.be/whlRQ8KPOXQ",
 );
+const laraBanner = "/banner_lara.png";
 
 const articlesContent = {
   "entrevista-jose-manuel-lara-par5": {

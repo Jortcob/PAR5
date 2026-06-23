@@ -10,10 +10,10 @@ import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import { bookingUrl } from "../constants/links";
-import laraBanner from "../../banner_lara.png";
 
 const whatsappCommunityUrl =
   "https://chat.whatsapp.com/Dipt1yaT94BG2yYbBkWeIG";
+const laraBanner = "/banner_lara.png";
 
 export default function Home() {
   return (

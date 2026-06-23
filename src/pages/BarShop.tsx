@@ -2,11 +2,11 @@ import { motion } from "motion/react";
 import { Coffee, Download, Users, Utensils, Wine } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
-import barHeroImage from "../../banner_bar.jpg";
-import cocktailImage from "../../Coctel_par5.png";
 import { bookingUrl } from "../constants/links";
 
 const barMenuPdfUrl = "/Breakfast%20y%20snacks%20PAR%205.pdf";
+const barHeroImage = "/banner_bar.jpg";
+const cocktailImage = "/Coctel_par5.png";
 
 export default function BarShop() {
   return (
