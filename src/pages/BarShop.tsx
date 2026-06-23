@@ -1,18 +1,19 @@
 import { motion } from "motion/react";
-import { Coffee, Users, Wine, Star } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Coffee, Download, Users, Utensils, Wine } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import barHeroImage from "../../banner_bar.jpg";
 import cocktailImage from "../../Coctel_par5.png";
 import { bookingUrl } from "../constants/links";
 
+const barMenuPdfUrl = "/Breakfast%20y%20snacks%20PAR%205.pdf";
+
 export default function BarShop() {
   return (
     <div className="bg-white min-h-screen">
       <SEO
         title="Bar | PAR5 Sevilla"
-        description="Disfrute de nuestro bar premium en PAR5 Sevilla. La mejor hospitalidad post-golf para celebrar, desconectar y compartir comunidad."
+        description="Disfrute de nuestro bar premium en PAR5 Sevilla, con carta de breakfast y snacks, bebidas y catering D'Vicio para eventos."
         canonical="/bar-shop"
       />
 
@@ -50,12 +51,13 @@ export default function BarShop() {
               "Donde los grandes golpes se celebran y la comunidad se fortalece.
               La esencia social del golf junto a Sevilla."
             </p>
-            <Link
-              to="/contacto"
+            <a
+              href={barMenuPdfUrl}
+              download="Breakfast y snacks PAR 5.pdf"
               className="kinetic-gradient text-white !px-16 !py-5 !text-[11px] uppercase tracking-[0.3em] font-black rounded-full shadow-2xl shadow-gold/20"
             >
-              Conocer el Club
-            </Link>
+              Consulta nuestra carta
+            </a>
           </motion.div>
         </div>
       </section>
@@ -76,7 +78,9 @@ export default function BarShop() {
                 Tras una sesión intensa con TRACKMAN IO, relájese en nuestro
                 espacio lounge. Una selección curada de bebidas, cafés de
                 especialidad y aperitivos premium diseñados para el deportista
-                exigente.
+                exigente. Además, contamos con Catering D'Vicio, uno de los
+                mejores caterings de Sevilla para elevar la experiencia de
+                nuestro bar y sus eventos privados.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 pt-8">
@@ -97,9 +101,9 @@ export default function BarShop() {
                     icon: Users,
                   },
                   {
-                    title: "Eventos Sociales",
-                    desc: "Catas, afterworks y comunidad de golfistas.",
-                    icon: Star,
+                    title: "Catering D'Vicio",
+                    desc: "Una propuesta gastronómica de referencia para eventos y celebraciones.",
+                    icon: Utensils,
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-4">
@@ -116,6 +120,26 @@ export default function BarShop() {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-10 flex flex-col gap-6 border border-white/10 bg-white/5 p-8 shadow-2xl sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-3">
+                  <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-black block">
+                    Consulta nuestra carta
+                  </span>
+                  <p className="text-mate/50 text-sm font-light leading-relaxed">
+                    Consulte nuestra selección de breakfast, snacks y opciones
+                    para acompañar su experiencia en PAR5.
+                  </p>
+                </div>
+                <a
+                  href={barMenuPdfUrl}
+                  download="Breakfast y snacks PAR 5.pdf"
+                  className="inline-flex shrink-0 items-center justify-center gap-3 bg-gold px-8 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-forest transition-all hover:bg-white hover:text-forest"
+                >
+                  <Download size={16} />
+                  Consultar carta
+                </a>
               </div>
             </div>
 
