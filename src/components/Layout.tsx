@@ -4,8 +4,6 @@ import {
   Menu,
   X,
   Instagram,
-  Linkedin,
-  Facebook,
   MapPin,
   Phone,
   Mail,
@@ -18,6 +16,7 @@ import { motion, AnimatePresence } from "motion/react";
 import Logo from "./Logo";
 import CookieConsent from "./CookieConsent";
 import { sendNewsletterSubscription } from "../services/emailService";
+import { bookingUrl } from "../constants/links";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -136,12 +135,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               alt="Trackman"
               className="h-12 md:h-16 w-auto object-contain opacity-85 shrink-0 transition-opacity duration-500"
             />
-            <Link
-              to="/reserva"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="kinetic-gradient reserve-pulse text-white inline-flex items-center justify-center px-5 md:px-8 xl:px-10 py-2.5 md:py-3.5 xl:py-4 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-gold/20"
             >
               Reservar
-            </Link>
+            </a>
             <button
               className={`lg:hidden p-2 rounded-full border transition-all duration-500 ${
                 scrolled || !useTransparentNav
@@ -185,13 +186,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 ))}
                 <hr className="border-forest/5" />
-                <Link
-                  to="/reserva"
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setIsMenuOpen(false)}
                   className="kinetic-gradient text-white text-center py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:scale-105 active:scale-95 transition-transform"
                 >
                   Reservar Ahora
-                </Link>
+                </a>
               </div>
             </motion.div>
           )}
@@ -216,14 +219,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 {
                   Icon: Instagram,
                   url: "https://www.instagram.com/par5golfsevilla/",
-                },
-                {
-                  Icon: Linkedin,
-                  url: "https://linkedin.com/company/par5sevilla",
-                },
-                {
-                  Icon: Facebook,
-                  url: "https://www.facebook.com/par5golfsevilla",
                 },
               ].map((social, i) => (
                 <a
@@ -273,12 +268,32 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </h4>
             <div className="space-y-2 text-sm text-white/60">
               <div className="flex justify-between">
-                <span>Miércoles - Sábado</span>
-                <span>10:00 - 22:00</span>
+                <span>Lunes</span>
+                <span>7:00 - 23:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Martes</span>
+                <span>7:00 - 23:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Miércoles</span>
+                <span>7:00 - 23:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Jueves</span>
+                <span>7:00 - 23:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Viernes</span>
+                <span>7:00 - 23:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Sábado</span>
+                <span>7:00 - 23:00</span>
               </div>
               <div className="flex justify-between">
                 <span>Domingo</span>
-                <span>10:00 - 14:00</span>
+                <span>7:00 - 16:00</span>
               </div>
             </div>
           </div>

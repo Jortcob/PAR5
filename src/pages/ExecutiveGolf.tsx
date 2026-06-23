@@ -7,8 +7,8 @@ import {
   Zap,
   BarChart3,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 const features = [
   {
@@ -68,12 +68,14 @@ export default function ExecutiveGolf() {
               Llegue, juegue, mida y salga. Todo preparado antes de su entrada.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-8">
-              <Link
-                to="/reserva"
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="kinetic-gradient text-white px-16 py-5 rounded-full font-black uppercase tracking-widest text-[11px] shadow-2xl"
               >
                 Reservar Sesión
-              </Link>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -198,12 +200,14 @@ export default function ExecutiveGolf() {
             </span>
           </h2>
           <div className="flex flex-col md:flex-row justify-center gap-8">
-            <Link
-              to="/reserva"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="kinetic-gradient text-white px-20 py-6 rounded-full font-black uppercase tracking-widest text-[11px] hover:scale-105 transition-transform shadow-2xl"
             >
               Ver Disponibilidad Ejecutiva
-            </Link>
+            </a>
           </div>
           <p className="text-mate/30 text-[10px] uppercase font-black tracking-[0.4em]">
             Sesiones sujetas a reserva previa. Plazas limitadas en horas peak.

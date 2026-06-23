@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 export default function Tech() {
   const metrics = [
@@ -193,12 +194,14 @@ export default function Tech() {
               ))}
             </div>
             <div className="pt-10 md:pt-20">
-              <Link
-                to="/contacto"
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="kinetic-gradient text-white inline-block w-full sm:w-auto text-center !px-10 md:!px-20 !py-5 md:!py-6 !text-[11px] uppercase tracking-[0.2em] md:tracking-[0.3em] font-black rounded-full shadow-2xl"
               >
                 Reservar Diagnóstico
-              </Link>
+              </a>
             </div>
           </motion.div>
         </div>

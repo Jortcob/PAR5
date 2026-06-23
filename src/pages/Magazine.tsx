@@ -5,8 +5,30 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import { sendNewsletterSubscription } from "../services/emailService";
+import laraBanner from "../../banner_lara.png";
 
-const articles = [
+type MagazineArticle = {
+  id: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  date: string;
+  author: string;
+  category: string;
+};
+
+const articles: MagazineArticle[] = [
+  {
+    id: "entrevista-jose-manuel-lara-par5",
+    title:
+      "José Manuel Lara en PAR5: una conversación sobre golf, experiencia y alto rendimiento",
+    excerpt:
+      "El golfista valenciano comparte con PAR5 su visión del juego, la evolución del entrenamiento y la importancia de disfrutar cada golpe.",
+    image: laraBanner,
+    date: "22 Jun, 2026",
+    author: "Equipo PAR 5",
+    category: "Entrevista",
+  },
   {
     id: "trackman-io-tecnologia-pga",
     title:
@@ -43,7 +65,7 @@ const articles = [
 ];
 
 const whatsappCommunityUrl =
-  "https://wa.me/34604901667?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+  "https://chat.whatsapp.com/Dipt1yaT94BG2yYbBkWeIG";
 
 function WhatsAppCommunityLink() {
   return (
@@ -184,7 +206,7 @@ export default function Magazine() {
                 className="group/btn inline-flex items-center gap-6 text-gold text-xs font-black uppercase tracking-[0.4em] transition-all"
               >
                 <span className="border-b-2 border-gold/0 group-hover/btn:border-gold transition-all pb-1">
-                  Leer artículo completo
+                  Ver entrevista completa
                 </span>
                 <div className="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center group-hover/btn:bg-gold group-hover/btn:text-white transition-all">
                   <ArrowRight size={20} />

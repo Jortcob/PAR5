@@ -2,11 +2,9 @@ import { motion } from "motion/react";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 export default function Booking() {
-  const golfManagerUrl =
-    import.meta.env.VITE_GOLF_MANAGER_URL || "https://eu.golfmanager.com/par5";
-
   return (
     <div className="pt-32 pb-24 px-6 bg-offwhite min-h-screen">
       <SEO
@@ -50,7 +48,7 @@ export default function Booking() {
               <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href={golfManagerUrl}
+                href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="kinetic-gradient text-white px-16 py-8 rounded-full text-xs font-extrabold uppercase tracking-[0.3em] transition-all shadow-2xl shadow-gold/30 flex items-center gap-4"

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Sparkles, Trophy, Users } from "lucide-react";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 const values = [
   {
@@ -197,13 +197,15 @@ export default function About() {
               desconectar durante una hora. Bienvenido a PAR5, donde el golf se
               convierte en experiencia.
             </p>
-            <Link
-              to="/reserva"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="kinetic-gradient inline-flex items-center justify-center gap-3 rounded-full px-10 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-white shadow-2xl shadow-gold/20 transition-transform hover:scale-105 active:scale-95"
             >
               Reserva tu experiencia
               <ArrowRight size={16} />
-            </Link>
+            </a>
           </div>
         </section>
       </main>

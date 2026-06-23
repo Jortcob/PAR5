@@ -9,6 +9,7 @@ type ContactMessage = {
   name: string;
   lastName: string;
   email: string;
+  phone: string;
   address: string;
   subject: string;
   message: string;
@@ -95,6 +96,7 @@ export const sendContactMessage = async ({
   name,
   lastName,
   email,
+  phone,
   address,
   subject,
   message,
@@ -137,6 +139,8 @@ export const sendContactMessage = async ({
         last_name: lastName,
         user_email: email,
         from_email: email,
+        phone,
+        user_phone: phone,
         address,
         user_address: address,
         reply_to: email,

@@ -2,18 +2,82 @@ import { useParams, Link } from "react-router-dom";
 import { motion, useScroll, useSpring } from "motion/react";
 import {
   ArrowLeft,
-  Clock,
   User,
-  Share2,
   Instagram,
-  Linkedin,
-  Facebook,
 } from "lucide-react";
 
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
+import laraBanner from "../../banner_lara.png";
+import { bookingUrl } from "../constants/links";
+
+const getYoutubeEmbedUrl = (value?: string) => {
+  const rawValue = value?.trim();
+
+  if (!rawValue) {
+    return undefined;
+  }
+
+  const getEmbedUrl = (videoId: string) =>
+    `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`;
+
+  if (/^[a-zA-Z0-9_-]{11}$/.test(rawValue)) {
+    return getEmbedUrl(rawValue);
+  }
+
+  try {
+    const url = new URL(rawValue);
+    const hostname = url.hostname.replace(/^www\./, "");
+    const pathParts = url.pathname.split("/").filter(Boolean);
+    const videoId =
+      hostname === "youtu.be"
+        ? pathParts[0]
+        : url.searchParams.get("v") ??
+          (["embed", "shorts", "live"].includes(pathParts[0])
+            ? pathParts[1]
+            : undefined);
+
+    return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+      ? getEmbedUrl(videoId)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+const interviewYoutubeEmbedUrl = getYoutubeEmbedUrl(
+  import.meta.env.VITE_INTERVIEW_YOUTUBE_URL ||
+    "https://youtu.be/whlRQ8KPOXQ",
+);
 
 const articlesContent = {
+  "entrevista-jose-manuel-lara-par5": {
+    title:
+      "José Manuel Lara en PAR5: una conversación sobre golf, experiencia y alto rendimiento",
+    image: laraBanner,
+    poster: "/entrevista-jose-manuel-lara-poster.png",
+    videoEmbedUrl: interviewYoutubeEmbedUrl,
+    date: "22 Jun, 2026",
+    author: "Equipo PAR 5",
+    category: "Entrevista",
+    content: `
+      <p>PAR5 recibe a <strong>José Manuel Lara</strong>, una de las voces más respetadas del golf español, para una entrevista en la que experiencia, técnica y pasión por el juego se encuentran en un mismo lugar.</p>
+
+      <p>La conversación recorre la mirada de un profesional que conoce el golf desde dentro: la exigencia de competir, la importancia de entrenar con criterio y el valor de mantener una relación honesta con cada golpe.</p>
+
+      <h2>Una mirada profesional al golf actual</h2>
+      <p>En un entorno donde la tecnología permite medir con precisión lo que antes solo se intuía, Lara aporta una perspectiva esencial: los datos ayudan, pero el jugador sigue necesitando sensibilidad, rutina y comprensión real de su propio juego.</p>
+
+      <blockquote>"Es espectacular contar con la última tecnología posible como lo es TRACKMAN IO."</blockquote>
+
+      <h2>PAR5 como punto de encuentro</h2>
+      <p>Esta entrevista forma parte de la vocación de PAR5 por acercar la cultura del golf a Sevilla: reunir a jugadores, profesionales y aficionados en torno a conversaciones que inspiran y elevan la forma de entrenar, competir y disfrutar del deporte.</p>
+
+      <blockquote>"El golf indoor en Sevilla abre muchas más posibilidades a esos fans que buscan jugar sin tener que depender del clima o del trayecto hacia un campo."</blockquote>
+
+      <p>Le invitamos a ver la entrevista completa y descubrir una reflexión serena, directa y profundamente golfista sobre lo que significa crecer dentro de este deporte.</p>
+    `,
+  },
   "trackman-io-tecnologia-pga": {
     title:
       "TRACKMAN IO: Por qué los profesionales del PGA Tour confían en esta tecnología",
@@ -95,6 +159,8 @@ const articlesContent = {
 export default function Article() {
   const { id } = useParams();
   const article = articlesContent[id as keyof typeof articlesContent];
+  const articleVideoEmbedUrl =
+    article && "videoEmbedUrl" in article ? article.videoEmbedUrl : undefined;
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -242,14 +308,6 @@ export default function Article() {
                         Icon: Instagram,
                         url: "https://www.instagram.com/par5golfsevilla/",
                       },
-                      {
-                        Icon: Linkedin,
-                        url: "https://linkedin.com/company/par5sevilla",
-                      },
-                      {
-                        Icon: Facebook,
-                        url: "https://www.facebook.com/par5golfsevilla",
-                      },
                     ].map((social, i) => (
                       <a
                         key={i}
@@ -288,6 +346,20 @@ export default function Article() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
+            {articleVideoEmbedUrl && (
+              <div className="mb-16 xl:mb-24 overflow-hidden bg-forest shadow-[0_40px_90px_-30px_rgba(5,59,46,0.45)] border border-forest/10">
+                <iframe
+                  title={article.title}
+                  src={articleVideoEmbedUrl}
+                  className="w-full aspect-video object-cover bg-forest"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            )}
+
             <div
               className="article-content"
               dangerouslySetInnerHTML={{ __html: article.content }}
@@ -324,14 +396,6 @@ export default function Article() {
                     {
                       Icon: Instagram,
                       url: "https://www.instagram.com/par5golfsevilla/",
-                    },
-                    {
-                      Icon: Linkedin,
-                      url: "https://linkedin.com/company/par5sevilla",
-                    },
-                    {
-                      Icon: Facebook,
-                      url: "https://www.facebook.com/par5golfsevilla",
                     },
                   ].map((social, i) => (
                     <a
@@ -373,12 +437,14 @@ export default function Article() {
                 en Sevilla.
               </p>
               <div className="pt-10">
-                <Link
-                  to="/reserva"
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block bg-gold text-white px-20 py-8 rounded-full text-xs font-black uppercase tracking-[0.4em] hover:bg-white hover:text-forest transition-all duration-500 shadow-2xl shadow-gold/20 active:scale-95"
                 >
                   Reservar sesión
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>

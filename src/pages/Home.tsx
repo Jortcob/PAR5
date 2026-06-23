@@ -9,9 +9,11 @@ import {
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
+import laraBanner from "../../banner_lara.png";
 
 const whatsappCommunityUrl =
-  "https://wa.me/34604901667?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+  "https://chat.whatsapp.com/Dipt1yaT94BG2yYbBkWeIG";
 
 export default function Home() {
   return (
@@ -65,12 +67,14 @@ export default function Home() {
               />
             </div>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Link
-                to="/reserva"
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="kinetic-gradient inline-flex items-center justify-center text-white !px-12 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20 transition-all duration-500 hover:scale-110 hover:-translate-y-1 hover:shadow-gold/40 active:scale-95"
               >
                 Reservar Ahora
-              </Link>
+              </a>
               <Link
                 to="/tarifas"
                 className="btn-outline !border-white/20 !text-white hover:!bg-white hover:!text-forest !px-12 !py-5 !text-[11px] backdrop-blur-sm"
@@ -173,7 +177,7 @@ export default function Home() {
                 title: "Golfista Pro",
                 icon: Trophy,
                 desc: "Optimice su handicap con TRACKMAN IO y sesiones de alta eficiencia en nuestros simuladores de elite.",
-                to: "/reserva",
+                to: bookingUrl,
                 cta: "Reservar Sesión",
                 img: "/Press_release_photo.jpg",
               },
@@ -211,12 +215,23 @@ export default function Home() {
                   <p className="text-white/60 text-sm leading-relaxed mb-10 font-light min-h-[4rem] flex items-center justify-center line-clamp-3">
                     {card.desc}
                   </p>
-                  <Link
-                    to={card.to}
-                    className="w-full py-4 bg-white/10 hover:bg-gold hover:text-forest border border-white/20 hover:border-gold transition-all rounded-full text-[9px] uppercase tracking-widest font-black text-white"
-                  >
-                    {card.cta}
-                  </Link>
+                  {card.to.startsWith("http") ? (
+                    <a
+                      href={card.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-4 bg-white/10 hover:bg-gold hover:text-forest border border-white/20 hover:border-gold transition-all rounded-full text-[9px] uppercase tracking-widest font-black text-white"
+                    >
+                      {card.cta}
+                    </a>
+                  ) : (
+                    <Link
+                      to={card.to}
+                      className="w-full py-4 bg-white/10 hover:bg-gold hover:text-forest border border-white/20 hover:border-gold transition-all rounded-full text-[9px] uppercase tracking-widest font-black text-white"
+                    >
+                      {card.cta}
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             ))}
@@ -241,12 +256,14 @@ export default function Home() {
               <span className="text-gold italic">estándar de oro</span> <br />{" "}
               del ocio en Sevilla.
             </h2>
-            <Link
-              to="/reserva"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary !bg-gold !text-white hover:!bg-white hover:!text-forest !px-20 !py-6 !text-[10px] shadow-2xl shadow-gold/20"
             >
               Reservar lugar
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -302,10 +319,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
               {
-                id: "trackman-io-tecnologia-pga",
-                title: "TRACKMAN IO: Tecnología PGA",
-                category: "Tecnología",
-                img: "c3d6d873-5691-4760-9459-b8825eec22fd.png",
+                id: "entrevista-jose-manuel-lara-par5",
+                title: "José Manuel Lara en PAR5",
+                category: "Entrevista",
+                img: laraBanner,
               },
               {
                 id: "beneficios-golf-indoor",

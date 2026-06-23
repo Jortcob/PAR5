@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Check, Info } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 export default function Rates() {
   const memberships = [
@@ -13,7 +14,8 @@ export default function Rates() {
       features: [
         "Acceso a tarifa socio",
         "10% en comidas y bebidas",
-        "Prioridad en eventos",
+        "Análisis biomecánico",
+        "Prioridad en eventos y competiciones",
       ],
     },
     {
@@ -23,7 +25,8 @@ export default function Rates() {
       features: [
         "Acceso a tarifa socio",
         "10% en comidas y bebidas",
-        "Prioridad en eventos",
+        "Análisis biomecánico",
+        "Prioridad en eventos y competiciones",
         "Acceso anticipado",
         "2h simulador al mes",
       ],
@@ -174,6 +177,17 @@ export default function Rates() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="text-center">
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kinetic-gradient inline-flex items-center justify-center text-white px-14 py-5 rounded-full text-[10px] font-black uppercase tracking-[0.3em] shadow-2xl shadow-gold/20 hover:scale-105 active:scale-95 transition-all"
+              >
+                Reservar hora
+              </a>
             </div>
           </motion.div>
         </div>

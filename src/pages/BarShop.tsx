@@ -1,7 +1,11 @@
 import { motion } from "motion/react";
 import { Coffee, Users, Wine, Star } from "lucide-react";
 import { Link } from "react-router-dom";
+import Logo from "../components/Logo";
 import SEO from "../components/SEO";
+import barHeroImage from "../../banner_bar.jpg";
+import cocktailImage from "../../Coctel_par5.png";
+import { bookingUrl } from "../constants/links";
 
 export default function BarShop() {
   return (
@@ -14,6 +18,15 @@ export default function BarShop() {
 
       {/* Hero Section */}
       <section className="relative min-h-[680px] xl:h-screen flex items-center bg-forest overflow-hidden pt-28 pb-20 xl:py-0">
+        <div className="absolute inset-0">
+          <img
+            src={barHeroImage}
+            className="h-full w-full object-cover opacity-45 grayscale-[35%]"
+            alt="Bar PAR5"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-slate-900/65 via-forest/45 to-forest/85" />
+          <div className="absolute inset-0 bg-forest/20" />
+        </div>
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -24,12 +37,14 @@ export default function BarShop() {
             <span className="text-gold text-[10px] uppercase tracking-[0.6em] font-black mb-10 block">
               Hospitality
             </span>
-            <h1 className="text-6xl md:text-8xl xl:text-9xl font-serif text-white mb-10 leading-[0.95] tracking-tighter">
-              Bar <br />&{" "}
-              <span className="text-gold italic font-light italic text-5xl md:text-7xl xl:text-8xl">
-                Comunidad
+            <h1 className="mb-10 flex flex-col items-center justify-center gap-5 md:flex-row md:gap-8">
+              <span className="font-serif text-6xl leading-none tracking-tighter text-white md:text-8xl xl:text-9xl">
+                Bar
               </span>
-              .
+              <Logo
+                className="h-14 w-auto drop-shadow-2xl md:h-20 xl:h-24"
+                variant="light"
+              />
             </h1>
             <p className="text-white/60 text-xl font-light leading-relaxed max-w-2xl mx-auto mb-16 italic">
               "Donde los grandes golpes se celebran y la comunidad se fortalece.
@@ -107,10 +122,9 @@ export default function BarShop() {
             <div className="lg:w-1/2 relative">
               <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden shadow-2xl relative z-10">
                 <img
-                  src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80"
+                  src={cocktailImage}
                   className="w-full h-full object-cover"
-                  alt="Bar Interior"
-                  referrerPolicy="no-referrer"
+                  alt="Coctel PAR5"
                 />
               </div>
               <div className="absolute -top-12 -right-12 w-80 h-80 bg-gold/10 rounded-full blur-[100px] -z-10"></div>
@@ -140,12 +154,14 @@ export default function BarShop() {
             </span>
           </h2>
           <div className="flex flex-col sm:flex-row gap-8 justify-center">
-            <Link
-              to="/reserva"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="kinetic-gradient text-white !px-20 !py-6 !text-[11px] uppercase tracking-[0.3em] font-black rounded-full shadow-2xl shadow-gold/20"
             >
               Reservar Tiempo
-            </Link>
+            </a>
           </div>
           <p className="text-mate/30 text-[10px] uppercase font-black tracking-[0.4em]">
             Visítenos en Calle Averroes, 1, 41900 Vega de Triana, Sevilla.

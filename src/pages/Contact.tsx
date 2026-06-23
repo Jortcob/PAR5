@@ -54,6 +54,7 @@ export default function Contact() {
         name: String(formData.get("name") || ""),
         lastName: String(formData.get("lastName") || ""),
         email: String(formData.get("email") || ""),
+        phone: String(formData.get("phone") || ""),
         address: String(formData.get("address") || ""),
         subject: String(formData.get("subject") || ""),
         message: String(formData.get("message") || ""),
@@ -66,11 +67,11 @@ export default function Contact() {
       console.error("No se pudo enviar el formulario de contacto:", error);
       setFormError(
         error instanceof Error &&
-          error.message.includes("ConfiguraciÛn de correo incompleta")
-          ? "El correo no est· configurado todavÌa. Revise las variables de EmailJS."
+          error.message.includes("Configuraci√≥n de correo incompleta")
+          ? "El correo no est√° configurado todav√≠a. Revise las variables de EmailJS."
           : error instanceof Error
             ? error.message
-            : "Revise la configuraciÛn de EmailJS.",
+            : "Revise la configuraci√≥n de EmailJS.",
       );
       setFormStatus("error");
       setTimeout(() => setFormStatus("idle"), 5000);
@@ -239,15 +240,26 @@ export default function Contact() {
                   </div>
                   <div className="space-y-3">
                     <label className="text-[10px] uppercase font-black tracking-widest text-forest/40 ml-4">
-                      Direcci√≥n
+                      Tel√©fono
                     </label>
                     <input
-                      name="address"
-                      type="text"
+                      name="phone"
+                      type="tel"
                       required
                       className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
                     />
                   </div>
+                </div>
+                <div className="space-y-3">
+                  <label className="text-[10px] uppercase font-black tracking-widest text-forest/40 ml-4">
+                    Direcci√≥n
+                  </label>
+                  <input
+                    name="address"
+                    type="text"
+                    required
+                    className="w-full bg-offwhite border-none rounded-2xl py-4 px-6 text-forest focus:ring-2 focus:ring-gold outline-none transition-all"
+                  />
                 </div>
                 <div className="space-y-3">
                   <label className="text-[10px] uppercase font-black tracking-widest text-forest/40 ml-4">
@@ -262,6 +274,7 @@ export default function Contact() {
                     <option>Dar de alta en la academia</option>
                     <option>Empresas & Eventos</option>
                     <option>Alta de Socio</option>
+                    <option>Alta de Socio PLUS</option>
                     <option>Problemas con mi reserva</option>
                   </select>
                 </div>

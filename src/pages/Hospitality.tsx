@@ -8,8 +8,8 @@ import {
   Clock,
   MapPin,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 export default function Hospitality() {
   return (
@@ -134,12 +134,14 @@ export default function Hospitality() {
             y disfrute del estándar PAR 5.
           </p>
           <div className="pt-8 relative z-10">
-            <Link
-              to="/reserva"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary !bg-gold !text-white hover:!bg-white hover:!text-forest !px-16 !py-5"
             >
               Reservar con Beneficio
-            </Link>
+            </a>
           </div>
         </section>
       </div>

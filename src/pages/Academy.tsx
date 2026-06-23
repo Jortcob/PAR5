@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Target, Users, Zap, ChevronRight, Award, X } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
+import { bookingUrl } from "../constants/links";
 
 const academyInsightCards = [
   {
@@ -39,8 +40,7 @@ const academyInsightCards = [
 ];
 
 const whatsappCommunityUrl =
-  import.meta.env.VITE_WHATSAPP_COMMUNITY_URL ||
-  "https://wa.me/34604901667?text=Hola%2C%20quiero%20unirme%20a%20la%20comunidad%20de%20WhatsApp%20de%20PAR5";
+  "https://chat.whatsapp.com/Dipt1yaT94BG2yYbBkWeIG";
 
 const certificationImages = [
   {
@@ -147,12 +147,14 @@ export default function Academy() {
                 progreso es visible desde la primera sesión.
               </p>
               <div className="flex flex-wrap gap-8 items-center">
-                <Link
-                  to="/contacto"
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="kinetic-gradient text-white !px-12 !py-5 !text-[11px] uppercase tracking-[0.2em] font-black rounded-full shadow-2xl shadow-gold/20"
                 >
                   Mejorar su Swing
-                </Link>
+                </a>
                 <a
                   href={whatsappCommunityUrl}
                   target="_blank"
@@ -256,12 +258,14 @@ export default function Academy() {
                 </p>
               </div>
               <div className="flex flex-col items-start gap-7">
-                <Link
-                  to="/contacto?asunto=academia"
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="kinetic-gradient inline-flex justify-center text-white !px-8 !py-3 rounded-full hover:scale-105 transition-transform text-center font-black uppercase tracking-widest text-[10px] shrink-0"
                 >
                   Solicitar Clase con Daniel
-                </Link>
+                </a>
                 <div className="w-full max-w-sm overflow-hidden border-y border-forest/10 py-4">
                   <div className="flex w-max gap-5 animate-[certificationCarousel_22s_linear_infinite] hover:[animation-play-state:paused]">
                     {[...certificationImages, ...certificationImages].map(
@@ -454,8 +458,10 @@ export default function Academy() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto">
             {/* Group Classes - Large Card Link */}
-            <Link
-              to="/contacto?asunto=academia"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="col-span-12 md:col-span-8 group relative overflow-hidden rounded-[2.5rem] xl:rounded-[4rem] bg-white/5 border border-white/10 p-8 md:p-12 xl:p-16 flex flex-col justify-between hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl"
             >
               <img
@@ -503,7 +509,7 @@ export default function Academy() {
                   <ChevronRight size={24} />
                 </div>
               </div>
-            </Link>
+            </a>
 
             {/* Private Sessions - Vertical Card Link */}
             <Link

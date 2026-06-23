@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_EMAILJS_PUBLIC_KEY: string;
   readonly VITE_WHATSAPP_COMMUNITY_URL?: string;
   readonly VITE_GA_MEASUREMENT_ID?: string;
+  readonly VITE_INTERVIEW_YOUTUBE_URL?: string;
 }
 
 interface ImportMeta {
