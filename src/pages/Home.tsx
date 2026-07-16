@@ -11,8 +11,7 @@ import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import { bookingUrl } from "../constants/links";
 
-const whatsappCommunityUrl =
-  "https://chat.whatsapp.com/Dipt1yaT94BG2yYbBkWeIG";
+const whatsappCommunityUrl = "https://chat.whatsapp.com/Dipt1yaT94BG2yYbBkWeIG";
 const laraBanner = "/banner_lara.png";
 
 export default function Home() {
@@ -33,7 +32,7 @@ export default function Home() {
           className="absolute inset-0 w-full h-full object-cover z-0 opacity-40 grayscale-[30%]"
         >
           <source
-            src="/Titleist _ The Choice of the World s Best_1080p(1).mp4"
+            src="/loopvideo.mp4"
             type="video/mp4"
           />
         </video>
