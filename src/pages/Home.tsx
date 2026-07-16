@@ -57,7 +57,7 @@ export default function Home() {
             </h1>
             <p className="text-white/70 text-lg md:text-xl mb-14 font-light max-w-2xl mx-auto leading-relaxed">
               Simuladores TRACKMAN IO y Ocio Premium en nuestras instalaciones
-              en <span className="text-white font-bold">Vega de Triana</span>.
+              en <span className="text-white font-bold">Vega del Rey</span>.
             </p>
             <div className="mb-12 flex justify-center">
               <img
@@ -408,7 +408,7 @@ export default function Home() {
               Encuéntrenos
             </h2>
             <p className="text-[#101820]/70 font-light mb-8">
-              Calle Averroes, 1, 41900, Vega de Triana, Sevilla
+              Calle Averroes, 1, 41900, Vega del Rey, Sevilla
             </p>
             <a
               href="https://maps.app.goo.gl/t4Ue7UVSDSg7bqcH6"

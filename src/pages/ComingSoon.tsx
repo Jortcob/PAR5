@@ -74,7 +74,7 @@ export default function ComingSoon() {
 
           <p className="text-lg md:text-2xl text-white/70 mb-16 font-light max-w-2xl mx-auto leading-relaxed">
             Estamos preparando una experiencia premium con tecnologia TrackMan,
-            academia, eventos y comunidad en Vega de Triana.
+            academia, eventos y comunidad en Vega del Rey.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
@@ -178,7 +178,7 @@ export default function ComingSoon() {
               <Instagram size={20} />
             </a>
             <a
-              href="mailto:info@par5golf.es"
+              href="mailto:info@par5.es"
               className="text-white/40 hover:text-gold transition-colors"
             >
               <Mail size={20} />
@@ -191,7 +191,7 @@ export default function ComingSoon() {
             className="flex items-center gap-3 text-white/30 hover:text-gold transition-all text-[9px] uppercase tracking-[0.3em] font-black bg-white/5 px-6 py-3 rounded-full border border-white/5"
           >
             <MapPin size={14} className="text-gold" />
-            Calle Averroes, 1, Vega de Triana, Sevilla
+            Calle Averroes, 1, Vega del Rey, Sevilla
           </a>
         </motion.div>
 

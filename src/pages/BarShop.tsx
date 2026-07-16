@@ -1,10 +1,15 @@
 import { motion } from "motion/react";
-import { Coffee, Download, Users, Utensils, Wine } from "lucide-react";
+import { Coffee, Eye, Users, Utensils, Wine } from "lucide-react";
 import Logo from "../components/Logo";
 import SEO from "../components/SEO";
 import { bookingUrl } from "../constants/links";
 
 const barMenuPdfUrl = "/Breakfast%20y%20snacks%20PAR%205.pdf";
+const barMenuPublicUrl =
+  "https://par5.es/Breakfast%20y%20snacks%20PAR%205.pdf";
+const barMenuQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=12&format=svg&data=${encodeURIComponent(
+  barMenuPublicUrl,
+)}`;
 const barHeroImage = "/banner_bar.jpg";
 const cocktailImage = "/Coctel_par5.png";
 
@@ -54,7 +59,7 @@ export default function BarShop() {
             <a
               href={barMenuPdfUrl}
               download="Breakfast y snacks PAR 5.pdf"
-              className="kinetic-gradient text-white !px-16 !py-5 !text-[11px] uppercase tracking-[0.3em] font-black rounded-full shadow-2xl shadow-gold/20"
+              className="kinetic-gradient inline-flex w-full max-w-xs items-center justify-center rounded-full px-8 py-4 text-center text-[10px] font-black uppercase leading-tight tracking-[0.18em] text-white shadow-2xl shadow-gold/20 sm:w-auto sm:max-w-none sm:!px-16 sm:!py-5 sm:!text-[11px] sm:tracking-[0.3em]"
             >
               Consulta nuestra carta
             </a>
@@ -122,7 +127,7 @@ export default function BarShop() {
                 ))}
               </div>
 
-              <div className="mt-10 flex flex-col gap-6 border border-white/10 bg-white/5 p-8 shadow-2xl sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-10 grid grid-cols-1 gap-8 border border-white/10 bg-white/5 p-8 shadow-2xl sm:grid-cols-[1fr_auto] sm:items-center">
                 <div className="space-y-3">
                   <span className="text-gold text-[10px] uppercase tracking-[0.4em] font-black block">
                     Consulta nuestra carta
@@ -132,32 +137,55 @@ export default function BarShop() {
                     para acompañar su experiencia en PAR5.
                   </p>
                 </div>
-                <a
-                  href={barMenuPdfUrl}
-                  download="Breakfast y snacks PAR 5.pdf"
-                  className="inline-flex shrink-0 items-center justify-center gap-3 bg-gold px-8 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-forest transition-all hover:bg-white hover:text-forest"
-                >
-                  <Download size={16} />
-                  Consultar carta
-                </a>
+                <div className="flex flex-col items-stretch gap-4 sm:items-end">
+                  <a
+                    href={barMenuPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full max-w-full items-center justify-center gap-3 bg-gold px-6 py-4 text-center text-[10px] font-black uppercase leading-tight tracking-[0.16em] text-forest transition-all hover:bg-white hover:text-forest sm:w-auto sm:px-8 sm:tracking-[0.25em]"
+                  >
+                    <Eye size={16} className="shrink-0" />
+                    Consultar carta
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="lg:w-1/2 relative">
-              <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden shadow-2xl relative z-10">
+            <div className="lg:w-1/2">
+              <div className="relative">
+                <div className="aspect-[4/5] rounded-[2.5rem] xl:rounded-[4rem] overflow-hidden shadow-2xl relative z-10">
+                  <img
+                    src={cocktailImage}
+                    className="w-full h-full object-cover"
+                    alt="Coctel PAR5"
+                  />
+                </div>
+                <div className="absolute -top-12 -right-12 w-80 h-80 bg-gold/10 rounded-full blur-[100px] -z-10"></div>
+                <div className="absolute -bottom-10 -left-10 glass-card p-12 max-w-sm z-20 shadow-2xl border border-white/20">
+                  <p className="text-xl font-serif text-forest italic leading-relaxed">
+                    "El ambiente perfecto para comentar la jugada con amigos. Un
+                    centro social de referencia."
+                  </p>
+                </div>
+              </div>
+              <a
+                href={barMenuPublicUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir la carta de PAR5"
+                className="mt-16 flex items-center justify-center gap-4 rounded-3xl !bg-white p-4 shadow-xl transition-transform hover:scale-[1.02] sm:ml-auto sm:w-fit sm:flex-col sm:gap-3 sm:text-center"
+              >
                 <img
-                  src={cocktailImage}
-                  className="w-full h-full object-cover"
-                  alt="Coctel PAR5"
+                  src={barMenuQrUrl}
+                  alt="QR para abrir la carta de PAR5"
+                  className="h-24 w-24 shrink-0 rounded-xl !bg-white sm:h-32 sm:w-32"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
                 />
-              </div>
-              <div className="absolute -top-12 -right-12 w-80 h-80 bg-gold/10 rounded-full blur-[100px] -z-10"></div>
-              <div className="absolute -bottom-10 -left-10 glass-card p-12 max-w-sm z-20 shadow-2xl border border-white/20">
-                <p className="text-xl font-serif text-forest italic leading-relaxed">
-                  "El ambiente perfecto para comentar la jugada con amigos. Un
-                  centro social de referencia."
-                </p>
-              </div>
+                <span className="text-[9px] font-black uppercase leading-relaxed tracking-[0.25em] !text-forest/60">
+                  Escanear carta
+                </span>
+              </a>
             </div>
           </div>
         </div>
@@ -188,7 +216,7 @@ export default function BarShop() {
             </a>
           </div>
           <p className="text-mate/30 text-[10px] uppercase font-black tracking-[0.4em]">
-            Visítenos en Calle Averroes, 1, 41900 Vega de Triana, Sevilla.
+            Visítenos en Calle Averroes, 1, 41900 Vega del Rey, Sevilla.
           </p>
         </motion.div>
       </section>

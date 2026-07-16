@@ -14,9 +14,9 @@ export default function AvisoLegal() {
         </p>
         <p>NIF/CIF: B27542232.</p>
         <p>
-          Domicilio: Calle Averroes, 1, 41900, Vega de Triana, Sevilla.
+          Domicilio: Calle Averroes, 1, 41900, Vega del Rey, Sevilla.
         </p>
-        <p>Email: info@par5golf.es.</p>
+        <p>Email: info@par5.es.</p>
         <p>Teléfono: +34 604 901 667.</p>
         <p>
           Datos registrales: pendiente de incorporar por el titular si la entidad

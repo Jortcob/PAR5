@@ -248,7 +248,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <MapPin size={18} className="text-gold shrink-0" />
                 <span>
                   Calle Averroes, 1, <br />
-                  41900, Vega de Triana, Sevilla
+                  41900, Vega del Rey, Sevilla
                 </span>
               </a>
               <div className="flex gap-3 text-sm text-white/60">
@@ -257,7 +257,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex gap-3 text-sm text-white/60">
                 <Mail size={18} className="text-gold shrink-0" />
-                <span>info@par5golf.es</span>
+                <span>info@par5.es</span>
               </div>
             </div>
           </div>

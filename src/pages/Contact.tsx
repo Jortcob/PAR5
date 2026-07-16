@@ -141,7 +141,7 @@ export default function Contact() {
                   </h4>
                   <p className="text-mate/40 text-sm font-light leading-relaxed font-sans">
                     Calle Averroes, 1, 41900 <br />
-                    Vega de Triana, Sevilla
+                    Vega del Rey, Sevilla
                   </p>
                 </div>
               </div>

@@ -51,46 +51,6 @@ function ScrollToTop() {
   return null;
 }
 
-function InitialOfferPopup() {
-  const [open, setOpen] = useState(true);
-
-  if (!open) return null;
-
-  return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-forest/20 px-6 backdrop-blur-md">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-gold p-8 text-center text-forest md:p-12 offer-pulse">
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-forest/10 text-forest transition-colors hover:bg-forest hover:text-white"
-          aria-label="Cerrar oferta inicial"
-        >
-          ×
-        </button>
-        <div className="space-y-5">
-          <span className="block text-[10px] font-black uppercase tracking-[0.5em] opacity-60">
-            Oferta inicial
-          </span>
-          <h2 className="font-serif text-4xl leading-tight tracking-tighter md:text-6xl">
-            25 primeros socios al 50%
-          </h2>
-          <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
-            Acceso anticipado
-          </p>
-          <a
-            href="https://forms.par5.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block rounded-full bg-forest px-10 py-4 text-[10px] font-black uppercase tracking-[0.25em] text-white transition-all hover:bg-white hover:text-forest"
-          >
-            Inscribite
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function NavigateToCommunityArticle() {
   const { id } = useParams();
   return <Navigate to={`/comunidad/${id || ""}`} replace />;
@@ -126,7 +86,6 @@ export default function App() {
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Layout>
-            <InitialOfferPopup />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/academia" element={<Academy />} />
